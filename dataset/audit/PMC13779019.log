@@ -1,9 +1,0 @@
-PMC13779019  splitter v1.1  [in_vivo]
-  CONTEXT    Introduction                                     3p  sec-type=intro
-  CONTEXT    Materials and methods                            8p  sec-type=materials|methods
-  ANSWER     Results                                         25p  sec-type=results
-  ANSWER     Discussion                                       6p  sec-type=discussion
-
-context 904w / answers 2964w
-
-LEAK FLAGS (0):
