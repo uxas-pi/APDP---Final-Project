@@ -1,0 +1,32 @@
+{
+  "paper_id": "PMC12947705",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a single-centre Asian cross-sectional cohort (2013 subjects; NMR serum metabolomics on a subset), lean and overweight MASLD patients showed distinct lipoprotein subclass signatures versus matched controls: lean MASLD was marked by altered HDL (mostly decreased) and VLDL (increased) subclasses, overweight MASLD by increased LDL/VLDL/IDL and decreased small dense LDL/HDL subclasses, with random forest OOB accuracy ~77-79% and AUC>0.7 for 29 (lean) and 37 (overweight) lipoproteins.",
+    "direction": "mixed",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors speculate lean MASLD relates to difficulty forming HDL-associated subclasses and insulin-resistance-driven VLDL overproduction/HDL clearance, while overweight MASLD progresses via excessive LDL subclass generation; they say causal links need further study.",
+    "null_results": [
+      "Total cholesterol and APOB were elevated in MASLD groups but differences were not statistically significant.",
+      "Platelet counts: lean and overweight MASLD vs lean healthy controls not significantly different.",
+      "Only UA (not creatinine) was increased in overweight MASLD vs controls.",
+      "Conventional clinical lipid parameters had low diagnostic rate on ROC analysis.",
+      "Differential lipoproteins shared by lean and overweight groups showed heightened diagnostic value only in the lean group.",
+      "In the overweight group, only VLDL subclasses correlated (positively) with ALT; fewer correlations than in lean group."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "low",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "Our findings suggest that overweight and lean MASLD represent two distinct diseases, each with a unique mechanism and a unique lipid profile. | HDL subclasses represent promising candidate biomarkers for lean MASLD, whereas LDL subclasses may serve as distinctive biomarkers for overweight MASLD within the same population.",
+    "hypothesis_supported": "No explicit hypothesis; the paper 'hypothesized that the unique pathogenic mechanism of lean MASLD may be related to its difficulty in forming HDL-associated subclasses' and concluded lipoprotein signatures differ by phenotype; authors flag lack of external validation."
+  },
+  "notes": "CORPUS FLAG: human clinical metabolomics study of MASLD (cross-sectional), labelled in_vivo; no GLP-1R content. Guess: off_topic (human_clinical). Direction is mixed because multiple lipoprotein subclasses go up and down; low confidence in direction/hypothesis since no defined primary outcome or stated hypothesis. Some long table paragraphs shortened in my reading; narrative was complete.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:32+00:00"
+}

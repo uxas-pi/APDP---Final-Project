@@ -1,0 +1,20 @@
+PMC12623517  splitter v1.1  [cell_mech]
+  ANSWER     Key Summary Points                               0p  title
+  CONTEXT    Introduction                                     3p  title
+  CONTEXT    Methods                                          8p  title
+  ANSWER     Results                                         17p  title
+  ANSWER     Discussion                                       6p  title
+  ANSWER     Conclusion                                       1p  title
+  DROP       Supplementary Information                        2p  drop-pattern
+  DROP       Acknowledgments                                  1p  sec-type=ack
+  DROP       Author Contributions                             1p  drop-pattern
+  DROP       Funding                                          1p  drop-pattern
+  DROP       Data Availability                                1p  drop-pattern
+  DROP       Declarations                                     3p  drop-pattern
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  2p  sec-type=associated-data
+
+context 499w / answers 1195w
+
+LEAK FLAGS (1):
+  [p-value] Statistical significance was set at p < 0.05.

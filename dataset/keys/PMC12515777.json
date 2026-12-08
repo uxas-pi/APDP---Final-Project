@@ -1,0 +1,30 @@
+{
+  "paper_id": "PMC12515777",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In 20 adults with type 1 diabetes, percentage HbA1c was not associated with absolute haemoglobin mass (Hbmass) (r=0.05, p=0.81), whereas absolute HbA1c in grams (and HbA1c scaled to body mass or BSA) was strongly correlated with Hbmass (r=0.88; 0.71; 0.78).",
+    "direction": "mixed",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors state that percentage HbA1c normalizes Hbmass differences (glycated fraction independent of Hbmass), while absolute HbA1c correlates with Hbmass because it is mathematically derived as percentage HbA1c times absolute Hbmass.",
+    "null_results": [
+      "Percentage HbA1c not significantly associated with absolute Hbmass (r=0.05, p=0.81).",
+      "No significant difference between HbA1c and GMI for percentage or absolute values (p=0.49, 0.57, 0.62, 0.60).",
+      "Absolute and scaled HbA1c not significantly correlated with percentage TBR (p=0.36, 0.15) or TIR (p=0.08, 0.06).",
+      "GMI significant only for scaled values vs TAR; other GMI correlations not significant."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "low",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "'Pearson correlation analysis revealed no statistically significant association between percentage HbA1c and Hbmass in g (r = 0.05, p = 0.81). In contrast, HbA1c and Hbmass, both in g, were significantly correlated (r = 0.88, p < 0.0001).'",
+    "hypothesis_supported": "'This study investigated the association between HbA1c and haemoglobin mass in adults with T1D. Our results indicated that the percentage HbA1c is independent of the absolute Hbmass... HbA1c expressed as an absolute value... is directly proportional.' No explicit hypothesis; aim met."
+  },
+  "notes": "OFF-TOPIC: human physiological/clinical measurement study in T1D (HbA1c vs haemoglobin mass); not GLP-1R and not an animal study (labelled in_vivo). GLP-1RA mentioned only in passing. Direction is mixed (no association for percentage, positive for absolute), so direction is a judgement; hypothesis_supported is a judgement as no hypothesis is stated. Authors note small sample/underpowered and the absolute-HbA1c correlation is partly mathematical (derived from the product).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:05+00:00"
+}

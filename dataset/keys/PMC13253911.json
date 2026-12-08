@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13253911",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a post hoc analysis of 1479 semaglutide-treated SUSTAIN-6 participants (T2D, all with hypertension and heart failure per table), the magnitude of weight loss over the first 56 weeks (none/gain, <5%, 5-10%, >10%) was not associated with MACE during weeks 56-104 (19 events; chi2 P=0.73; age/sex-adjusted ORs 1.68, 1.13, 1.06 vs no loss, all NS).",
+    "direction": "no_change",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors suggest, hedged, that weight-independent mechanisms may explain semaglutide's CV benefit (direct vascular/myocardial effects, plaque stability, anti-inflammatory, anti-thrombotic/neurohormonal modulation); not tested.",
+    "null_results": [
+      "MACE incidence did not differ across weight loss categories (X2=1.31, P=0.73).",
+      "Weight loss <5% vs no loss/gain: OR 1.68 (0.46-6.17), P=0.66.",
+      "Weight loss 5-10%: OR 1.13 (0.25-5.10), P=0.77.",
+      "Weight loss >10%: OR 1.06 (0.17-6.49), P=0.95.",
+      "Improvements in cardiometabolic risk factors did not translate into MACE differences across categories."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "The 3-point MACE event rates (including MI, ischemic stroke, and CV-related death) did not differ across weight loss categories (X2 = 1.31; P = 0.73). | In this post hoc analysis of SUSTAIN-6, weight reduction during the first year of semaglutide treatment was not associated with the incidence of MACE.",
+    "hypothesis_supported": "Key summary: 'This post hoc analysis asked whether the magnitude of predefined weight loss achieved... influenced the subsequent risk of MACE'; answer was no association. Authors say the study was not powered (only 19 events), results hypothesis-generating."
+  },
+  "notes": "CORPUS FLAG: human clinical post hoc trial analysis (SUSTAIN-6), labelled in_vivo. Hypothesis was a question rather than a directional prediction; 'yes' means the question was answered (null). Very low event count (19) so absence of association is underpowered; authors interpret it as benefit independent of weight loss anyway (an inference beyond a null result). Table 1 text shows 100% heart failure and hypertension, which looks odd for SUSTAIN-6 but is as extracted.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:38+00:00"
+}

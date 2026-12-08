@@ -1,0 +1,12 @@
+PMC12947705  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     5p  sec-type=intro
+  ANSWER     Results                                         50p  sec-type=results
+  ANSWER     Discussion                                      13p  sec-type=discussion
+  ANSWER     Limitations of this study                        1p  title
+  CONTEXT    Methods                                         20p  sec-type=methods
+
+context 1450w / answers 4430w
+
+LEAK FLAGS (2):
+  [p-value] Statistical analyses of clinical data were conducted using a two-tailed significance threshold of p < 0.05.
+  [p-value] In all cases, statistical significance was set at p < 0.05.

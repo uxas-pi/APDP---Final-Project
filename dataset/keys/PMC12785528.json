@@ -1,0 +1,27 @@
+{
+  "paper_id": "PMC12785528",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a real-world service evaluation of 1403 semaglutide-treated patients across 42 GP practices in a deprived English region (2019-2024), semaglutide prescribing peaked in 2022 (446) then fell to 63 by 2024, mean HbA1c fell 10.8 mmol/mol and weight 4.8%, 61% had discontinued by 2024, locally reported ADR rate (1.85%) was far above national (0.21%) yet well below trial rates, and prescribing was highest in the most deprived practices.",
+    "direction": "mixed",
+    "hypothesis_supported": "yes",
+    "mechanism": null,
+    "null_results": [
+      "No clear association found between socioeconomic status and treatment response (HbA1c/weight)."
+    ],
+    "unexpected": "Authors note the low proportion of White British patients prescribed semaglutide (41% vs 82% of region) 'warrants further investigation', and that findings 'challenge assumptions that newer therapies are disproportionately accessed by affluent groups'; ADR incidence was lower than expected locally and nationally versus the literature."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "low",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "'The mean baseline HbA1c was 74.7 mmol/mol, falling to 63.9 mmol/mol... Mean body weight decreased from 91.4 kg to 87.0 kg, representing a 4.8% reduction.' 'semaglutide prescribing... peaking in 2022 with 446 prescriptions, then declined sharply to 63 prescriptions by 2024.'",
+    "hypothesis_supported": "Descriptive service evaluation; no stated hypothesis. Conclusions: 'prescribing patterns in the area studied were in general agreement with national patterns, and the incidence of ADRs... was lower than expected both locally and nationally.'"
+  },
+  "notes": "CORPUS FLAG: human real-world pharmacoepidemiology/prescribing service evaluation, labelled in_vivo; not animal. No hypothesis, so hypothesis_supported is a judgement. Several co-equal findings (prescribing trend, efficacy, ADR underreporting, deprivation); direction is mixed. Authors cannot attribute HbA1c/weight change solely to semaglutide (no dose, comorbidity or concomitant medication data). Results report 1.85% ADR locally vs 0.21% nationally, discussion also says 0.20% and 'ninefold'.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:12+00:00"
+}

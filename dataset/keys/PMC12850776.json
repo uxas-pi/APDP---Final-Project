@@ -1,0 +1,30 @@
+{
+  "paper_id": "PMC12850776",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a first-in-human single-arm pilot (n=27 enrolled, 25 treated) of radiofrequency vapor ablation (RFVA) duodenal mucosal ablation in type 2 diabetes, the procedure was technically successful in 100% with no serious adverse events and complete mucosal healing at 4 weeks, and HbA1c fell by 0.9%, 1.2% and 0.8% at 4, 12 and 24 weeks versus baseline.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors hypothesize (not tested) that benefit arises from altered interaction between proximal intestine and enteral glucose, affecting hepatic gluconeogenesis and insulin sensitivity (via glucose receptors, gluconeogenesis, bile acid signaling or transcriptomic changes) rather than long-term structural injury.",
+    "null_results": [
+      "No significant change in HbA1c during the run-in period (-0.1%, P=.482).",
+      "Median number of oral antidiabetic drugs did not change from screening (1).",
+      "No significant difference in HbA1c change between the 180 J and 200 J cohorts (study insufficiently powered for dose response).",
+      "No episodes of hypoglycemia, no SAEs; no major AE differences between dose cohorts."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "We demonstrated in this first-in-human, prospective, pilot trial that the RFVA system is a safe, well-tolerated, and easy to perform procedure for DMA. | we observed a significant reduction in HbA1c of 0.9% ..., 1.2% ..., and 0.8% ... at 4, 12, and 24 weeks, respectively, compared with baseline.",
+    "hypothesis_supported": "We demonstrated that DMA using RFVA is a safe and well-tolerated procedure ... Preliminary efficacy data are encouraging (pilot not adequately powered for primary efficacy; open-label, no control group)."
+  },
+  "notes": "CORPUS FLAG: human clinical device (endoscopic duodenal ablation) pilot, labelled in_vivo; not GLP-1R pharmacology (GLP-1RAs only discussed as possible combination). Primary aim was safety/feasibility (met); efficacy is exploratory and uncontrolled, hence medium confidence on hypothesis_supported. Direction refers to HbA1c.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:15+00:00"
+}

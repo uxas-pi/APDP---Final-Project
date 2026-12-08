@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC13608073",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In 140 adults with type 2 diabetes in Lima, Peru wearing accelerometers and CGM for 14 days, days with 10 min/day more MVPA than a person's own average had 0.27 percentage-point lower 24 h glucose CV (95% CI -0.45 to -0.09), and days with 10 min more sedentary time had 0.05 pp higher CV; secondary CGM metrics (higher TIR, lower TAR) moved concordantly.",
+    "direction": "mixed",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors cite only general biological plausibility (insulin-independent muscle glucose uptake during activity and improved post-exercise insulin sensitivity), explicitly not assessed in this study.",
+    "null_results": [
+      "Neither MVPA nor sedentary time showed a statistically detectable association with time below range (TBR).",
+      "None of the eight lagged (next-day) tests remained significant after Benjamini-Hochberg correction (minimum FDR q=0.061).",
+      "Exploratory associations for light physical activity and accelerometer-defined sedentary breaks with CV were statistically inconclusive."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "medium",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "On days when MVPA was 10 min/day higher than a participant's own monitoring-period average, a daily 24 h CV was, on average, 0.27 percentage points lower (95% CI: -0.45 to -0.09; Holm-adjusted p = 0.006). On days when accelerometer-defined sedentary time was 10 min/day higher..., a daily CV was, on average, 0.05 percentage points higher.",
+    "hypothesis_supported": "Conclusion: 'higher daily MVPA was associated with lower 24 h within-day glycemic variability and a more favorable concurrent CGM profile, whereas greater accelerometer-defined sedentary time showed the opposite pattern.' No explicit hypothesis; lagged analyses not significant."
+  },
+  "notes": "CORPUS FLAG: human observational free-living cohort (Peru), labelled in_vivo; no GLP-1R content (GLP-1 only a baseline medication covariate). Off_topic. Direction is 'mixed' because the two co-primary exposures act in opposite directions on CV (MVPA lowers CV, sedentary raises it); effects are small and authors stress they are modest and not causal. Hypothesis_supported is a judgement as none is stated.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:55+00:00"
+}

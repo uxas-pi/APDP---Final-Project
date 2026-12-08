@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC11166981",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "in_silico",
+  "slots": {
+    "primary_finding": "Re-analysis of public transcriptomic/proteomic datasets from spaceflown mice (NASA GeneLab RR-1, 37 days; skin datasets) and astronauts (JAXA CFE, 120 days; Inspiration4) showed that insulin and estrogen signaling and insulin-resistance gene sets are altered by spaceflight; in mouse liver insulin and estrogen receptor signaling were predicted inhibited (z = -3.772 and -5.859) with predicted insulin resistance and hepatic steatosis.",
+    "direction": "mixed",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors propose that disrupted insulin and estrogen signaling in liver (downregulated INSR/AKT, impaired estrogen-driven mitochondrial complex I/ATP synthase expression) may underlie hepatic steatosis, insulin resistance and mitochondrial dysfunction in spaceflight; in soleus, reduced IRS2 may contribute to reduced protein synthesis and atrophy.",
+    "null_results": [
+      "Genes in estrogen/insulin signaling and insulin resistance overlapped less than 10% with DEGs at R+1 in Inspiration4 PBMCs.",
+      "In Inspiration4 PBMC data there was not a strong sex difference in pathway enrichment scores across cells.",
+      "Downregulation of FBXO32 (Atrogin-1) and TRIM63 in soleus suggests muscle atrophy is not caused by increased protein degradation."
+    ],
+    "unexpected": "Authors call the liver steatosis prediction 'particularly striking' given the previously reported increased liver mass; also note opposite insulin responses in soleus (inhibited) vs EDL (activated), and that tissue-level results varied with mission, duration, strain and diet."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "low",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Overall, from our analysis, the liver was the most impacted organ by spaceflight, with the highest number of DEGs, alongside insulin and estrogen receptor signaling predicted to be inhibited (z-scores: -3.772 and -5.859, respectively). | In conclusion, we find insulin and estrogen signaling are altered during and after spaceflight in rodents and people.",
+    "hypothesis_supported": "Consistent with past reports ... we find that gene expression changes related to insulin signaling occur in spaceflown rodents and humans. Further, we find that estrogen signaling gene expression changes also occur in both spaceflown rodents and humans. (No explicit hypothesis stated; exploratory.)"
+  },
+  "notes": "CORPUS FLAG: labelled in_vivo but is a computational re-analysis of public spaceflight omics data (mouse and human); not GLP-1R pharmacology. GLP1R appears only as one gene upregulated post-flight in astronaut cfRNA. Likely off-topic for a GLP-1R corpus (guess in_silico; arguably off_topic). Direction is mixed because pathways were inhibited in liver but activated in some muscles and varied by tissue/time. No explicit hypothesis, so hypothesis_supported is a judgement call.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:30+00:00"
+}

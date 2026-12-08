@@ -1,0 +1,11 @@
+PMC13360501  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     4p  sec-type=intro
+  CONTEXT    Materials and methods                           13p  title
+  ANSWER     Results                                         17p  sec-type=results
+  ANSWER     Discussion                                       6p  sec-type=discussion
+  DROP       Supplementary Material                           2p  sec-type=supplementary-material
+
+context 2030w / answers 3834w
+
+LEAK FLAGS (1):
+  [effect claim] massiliensis significantly reduced body weight gain and effectively improved metabolic disorders in diet-induced obesity (DIO) mice.

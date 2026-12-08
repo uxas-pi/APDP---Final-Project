@@ -1,0 +1,13 @@
+PMC11116921  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     3p  title
+  CONTEXT    Research Design and Methods                     13p  title
+  ANSWER     Results                                         11p  title
+  ANSWER     Conclusions                                     10p  title
+  DROP       (untitled)                                       1p  untitled
+  DROP       Article Information                              5p  sec-type=ack
+  DROP       Funding Statement                                1p  drop-pattern
+  DROP       References                                       0p  sec-type=ref-list
+
+context 1379w / answers 2411w
+
+LEAK FLAGS (0):

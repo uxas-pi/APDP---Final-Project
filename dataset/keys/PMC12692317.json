@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC12692317",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "animal_in_vivo",
+  "slots": {
+    "primary_finding": "In HFD/STZ-induced T2DM mice, intravenous human umbilical cord MSCs combined with ginsenoside 20(R)-Rg3 lowered blood glucose more than HUCMSCs alone (about 9.1 vs 13.7 mmol/L vs 28.1 in untreated T2DM mice), improved OGTT/ITT, HOMA-IR and HOMA-beta, liver/kidney/lipid markers, islet number and insulin-positive area, and reduced apoptosis.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors propose complementary/synergistic action (HUCMSC repair and immune modulation plus Rg3 anti-inflammatory/metabolic effects), 'likely mediated through activation of the PI3K/Akt signaling pathway', based on RNA-seq enrichment only and not validated causally.",
+    "null_results": [
+      "No Rg3-monotherapy group was included, so synergy could not be formally confirmed (stated limitation).",
+      "PCR changes in target genes were not corroborated at protein or histological level.",
+      "HUCMSC-alone group showed only a modest increase in insulin-positive area ratio and only partial HOMA improvements."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Combination therapy with ginsenoside 20(R)-Rg3 and HUCMSCs significantly reduced blood glucose levels, ameliorated islet damage, boosted the population of islet β-cells, improved hepatic and renal glucose metabolism, and enhanced insulin sensitivity in a mouse model of T2DM.",
+    "hypothesis_supported": "Conclusion as above; discussion: 'The combination of 20(R)-Rg3 with HUCMSCs represents a promising approach' but 'the absence of an Rg3-alone cohort precludes definitive confirmation that the combination yields true synergy'."
+  },
+  "notes": "Not a GLP-1R study (GLP-1RAs only mentioned in background); the corpus label in_vivo is correct for being an animal study but topic is T2DM cell therapy. Direction = decrease refers to blood glucose/insulin resistance (primary outcome); other endpoints (islets, insulin) increase. 'Synergy' claim weakly supported given no Rg3-alone arm, hence medium on hypothesis_supported. Results text is somewhat internally loose (e.g. figure legends mislabelled).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:16+00:00"
+}

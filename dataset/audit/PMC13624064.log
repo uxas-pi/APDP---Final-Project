@@ -1,0 +1,15 @@
+PMC13624064  splitter v1.1  [in_vivo]
+  UNMATCHED  Key messages                                     5p  no rule
+  CONTEXT    Introduction                                     5p  sec-type=intro
+  CONTEXT    Methods                                         11p  sec-type=methods
+  ANSWER     Results                                         13p  sec-type=results
+  ANSWER     Discussion                                      16p  sec-type=discussion
+  ANSWER     Limitations                                      6p  title
+  ANSWER     Conclusions                                      4p  sec-type=conclusions
+
+context 783w / answers 2706w
+
+LEAK FLAGS (1):
+  [effect claim] Cardiovascular disease (CVD) remains the leading cause of mortality worldwide despite major advances in risk-factor management and preventive cardiology (
+
+Lp(a) differs fundamenta

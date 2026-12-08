@@ -1,0 +1,32 @@
+{
+  "paper_id": "PMC10782753",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a meta-analysis of 11 large RCTs (73,927 participants; 3 finerenone, 8 GLP-1RA trials) in type 2 diabetes, finerenone and GLP-1RA each reduced MACE risk by 13% (HR 0.87 for both), with ~14% reduction confined to patients with established ASCVD; finerenone reduced hospitalization for heart failure (HR 0.78) while GLP-1RA did not significantly (HR 0.91, P=0.056), and GLP-1RA alone reduced MI, stroke and CV death.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors say mechanisms are unclear/uncertain; for GLP-1RA they speculate (hedged) weight loss, blood pressure lowering, glycaemia improvement, reduced myocardial damage/epicardial fat, natriuresis and anti-inflammatory effects; for finerenone, anti-inflammatory, anti-fibrotic, anti-remodeling MR antagonism.",
+    "null_results": [
+      "Neither drug class reduced MACE in patients without established ASCVD (HR 0.93, 95% CI 0.85-1.02, P=0.12).",
+      "GLP-1RA did not significantly reduce hospitalization for heart failure (HR 0.91, P=0.056).",
+      "Finerenone had no effect on myocardial infarction (HR 0.90, P=0.34), stroke or cardiovascular death.",
+      "GLP-1RA did not reduce MACE in patients with baseline eGFR <60.",
+      "GLP-1RA did not reduce HHF or HHF/CV death composite in patients with HF history.",
+      "Finerenone did not reduce composite of HHF or CV death in patients with HF history (HR 0.82, P=0.162)."
+    ],
+    "unexpected": "Authors note GLP-1RA's kidney effect (even excluding macroalbuminuria) is comparable to finerenone, in contrast to another meta-analysis."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Compared with placebo, finerenone decreased the risk of MACE by 13% (HR, 0.87...). Treatment with GLP1-RA did significantly reduce the risk of MACE by 13% (HR, 0.87; 95% CI, 0.83-0.92). | In conclusion, finerenone and GLP1-RA lead to a risk reduction in MACE to a similar extent in patients with established ASCVD.",
+    "hypothesis_supported": "Discussion: 'The present meta-analysis confirms the benefits of finerenone and GLP1-RA in reducing the risk of MACE by approximately 14% in patients with pre-existing ASCVD.' No explicit hypothesis stated; the open question (benefit by ASCVD status) was answered."
+  },
+  "notes": "CORPUS FLAG: human RCT meta-analysis (finerenone vs GLP-1RA), labelled in_vivo; not an animal study, not GLP-1R pharmacology per se. Several co-equal findings (MACE, HHF, renal); foregrounded conclusion is similar MACE benefit in ASCVD and HHF advantage of finerenone. No stated hypothesis, so hypothesis_supported is a judgement. Results text claims 'GLP1-RA is probably superior to finerenone' for kidney outcomes while conclusion says finerenone preferred for HHF.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:27+00:00"
+}

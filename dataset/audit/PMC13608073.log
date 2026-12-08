@@ -1,0 +1,20 @@
+PMC13608073  splitter v1.1  [in_vivo]
+  CONTEXT    1. Introduction                                  5p  title
+  CONTEXT    2. Materials and Methods                        33p  title
+  ANSWER     3. Results                                      24p  title
+  ANSWER     4. Discussion                                   13p  title
+  ANSWER     5. Conclusions                                   2p  title
+  DROP       Supplementary Materials                          1p  drop-pattern
+  DROP       Author Contributions                             1p  drop-pattern
+  DROP       Institutional Review Board Statement             1p  drop-pattern
+  DROP       Informed Consent Statement                       1p  drop-pattern
+  DROP       Data Availability Statement                      1p  drop-pattern
+  DROP       Conflicts of Interest                            1p  drop-pattern
+  DROP       Funding Statement                                1p  drop-pattern
+  DROP       Footnotes                                        1p  sec-type=fn-group
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  1p  sec-type=associated-data
+
+context 3062w / answers 3095w
+
+LEAK FLAGS (0):

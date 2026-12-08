@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC12156012",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a target-trial emulation using French GP data (14,383 older adults with type 2 diabetes; 110 sequential trials), de-intensifying hypoglycaemic drugs (sulfonylureas/glinides/insulin) was associated with a higher 3-month risk of all-cause death or hospital admission (adjusted RR 1.33, 95% CI 1.22-1.43; standardised RD 0.97%).",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors suggest the association may be partly a deleterious effect of de-intensification (e.g. hyperglycaemia-related events), but mainly caution it may reflect confounding by indication (frail or end-of-life patients are more likely to be de-prescribed).",
+    "null_results": [
+      "No significant association between de-intensification and hospital admissions at 12 months (RR 1.08, 95% CI 0.99-1.11).",
+      "No association with pneumopathy (negative-control outcome) at 3 or 12 months (RR 0.99, 95% CI 0.96-1.02).",
+      "Some subgroups showed non-significant associations (those with the widest CIs)."
+    ],
+    "unexpected": "Results diverge slightly from prior observational studies reporting null or non-significant associations of de-intensification with hospitalisation or mortality."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Hypoglycaemic drug de-intensification was associated with increased risk of all-cause death or hospital admissions at 3 months [adjusted RR, 1.33 (95% CI, 1.22-1.43)].",
+    "hypothesis_supported": "Aim was to assess the association between de-intensification and clinical outcomes; no directional hypothesis stated. 'found hypoglycaemic drug de-intensification associated with a significant increase in modest risk of hospital admissions or all-cause death at 3 and 12 months.'"
+  },
+  "notes": "CORPUS FLAG: human observational cohort (French primary care), labelled in_vivo; not GLP-1R pharmacology. GLP-1RA appears only as a baseline covariate. Closest guess: off_topic (human_clinical, diabetes-related but no GLP-1R). Direction refers to risk of death/admission with de-intensification. hypothesis_supported is a judgement as no hypothesis is stated; authors heavily hedge causal interpretation.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:53+00:00"
+}

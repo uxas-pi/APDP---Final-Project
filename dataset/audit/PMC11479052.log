@@ -1,0 +1,12 @@
+PMC11479052  splitter v1.1  [in_vivo]
+  CONTEXT    1. Introduction                                  3p  sec-type=intro
+  CONTEXT    2. Methods                                       5p  sec-type=methods
+  ANSWER     3. Results                                       5p  sec-type=results
+  ANSWER     4. Discussion                                    6p  sec-type=discussion
+  ANSWER     5. Conclusions                                   1p  sec-type=conclusions
+
+context 496w / answers 879w
+PROBLEMS: too short (1375w)
+
+LEAK FLAGS (1):
+  [p-value] The level of statistical significance was set at p < 0.05 for two tails.

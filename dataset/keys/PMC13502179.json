@@ -1,0 +1,32 @@
+{
+  "paper_id": "PMC13502179",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In the EXSCEL trial proteomics substudy (exenatide vs placebo in T2DM; validated in CHS and PROMISE), a LASSO-derived plasma protein score predicted MACE better than clinical models (AUROC 0.75 vs 0.69; 0.79 combined), led by tetranectin (lower = higher risk) and fibulin-1 (higher = higher risk); exenatide lowered the protein score and raised tetranectin versus placebo, and a decrease in score was associated with lower subsequent MACE (HR 0.68 per SD).",
+    "direction": "mixed",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors hypothesise GLP-1 RA modifies inflammatory activation (complement pathway enrichment), reducing atherothrombotic progression, with effects mostly weight-loss independent; tetranectin is proposed to reflect residual atherosclerosis/intracardiac fibrosis (marker, not causal). Explicitly hypothesis-generating.",
+    "null_results": [
+      "Fibulin-1 was not significantly modified by GLP-1 RA treatment after 1 year.",
+      "Fibulin-1 was not associated with MACE in CHS or PROMISE, nor with ASCVD/CAD in validation cohorts.",
+      "Mendelian randomization showed no association of tetranectin or fibulin-1 with MACE or CAD (all P > 0.05), i.e. not causal.",
+      "Tetranectin not significantly associated with MACE in the CHS T2DM subset (HR 0.85, P = 0.21), possibly due to sample size.",
+      "No baseline differences in BMI, LDL-C, HbA1c or creatinine between participants with and without MACE; MACE rate did not differ between exenatide (14.7%) and placebo (14.8%).",
+      "Protein score could not be assessed in PROMISE due to platform differences."
+    ],
+    "unexpected": "Authors note no overlap between their prioritised proteins and prior T2DM proteomics MACE studies (attributed to smaller samples/targeted methods); PROMISE tetranectin OR of 0.08 for T2DM vs non-T2DM described as 'Interestingly'; some reported numbers in text look internally inconsistent (e.g., AUPRC ordering 0.40 vs 0.46 labelled protein-only vs combined)."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "medium",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "'Penalized regression models ... demonstrated high predictive performance for MACE (AUROC 0.75)' | 'the LASSO model demonstrated higher discrimination of MACE than the clinical model (AUROC 0.75 vs. 0.69, P < 0.05), and added to a clinical model (clinical plus protein: AUROC of 0.79)' | 'the protein score decreased and tetranectin levels increased in the treatment arm compared with the placebo arm (P = 0.005 and P = 0.002).'",
+    "hypothesis_supported": "Conclusion: 'we identified a novel protein score highly discriminative of MACE, which outperformed the use of clinical factors alone. This protein score and tetranectin alone was also predictive of MACE in broader populations and modifiable by a GLP-1 RA.' Fibulin-1 parts and causal tests were negative."
+  },
+  "notes": "CORPUS FLAG: human clinical trial secondary proteomic biomarker study (EXSCEL exenatide trial), labelled in_vivo; GLP-1RA is the intervention but the paper is mostly a biomarker prediction study, not GLP-1R pharmacology (still GLP-1-relevant). Several co-equal findings (prediction score; tetranectin/fibulin-1; GLP-1RA modification; MR null; pathways). Direction mixed: protein score predicts MACE (higher score = higher risk), GLP-1RA decreases score, tetranectin increases. No explicit hypothesis stated; judged from conclusion.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:43+00:00"
+}

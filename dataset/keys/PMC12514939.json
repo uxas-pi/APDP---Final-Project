@@ -1,0 +1,36 @@
+{
+  "paper_id": "PMC12514939",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In 241 cognitively unimpaired ADNI participants, higher BMI and higher estimated blood volume were associated with lower plasma Alzheimer's biomarkers (p-Tau217, GFAP, NfL), attenuated biomarker-amyloid PET associations (consistent with dilution), and with BMI-specific cutoffs improving amyloid PET classification; blood volume effects were generally stronger than BMI effects.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Blood-dilution effect: individuals with larger body size/blood volume have lower circulating biomarker concentrations for the same underlying pathology, independent of brain amyloid burden.",
+    "null_results": [
+      "No significant differences in amyloid PET SUVR or amyloid positivity across normal weight, overweight and obese groups.",
+      "No significant group differences in Abeta42/40, p-Tau181 or GFAP across BMI groups at baseline (Table 1).",
+      "Adding BMI or BV as covariate or interaction terms gave little to no improvement in AUC for predicting amyloid PET positivity (no significant AUC changes).",
+      "Adding BMI or BV as independent covariates had little impact on BBM-PET SUVR associations; BV itself was not associated with PET SUVR.",
+      "Stratification by BV gave inconsistent AUC differences (neither median significantly different).",
+      "Differences in AUC between BMI/BV subgroups and full cohort were generally not significant.",
+      "Using full-cohort thresholds vs group-specific thresholds increased misclassification but differences were not significant.",
+      "In amyloid-positive participants (n=75), no significant associations between changes in BMI or BV and changes in any BBM (except Abeta42/40 Roche with BMI).",
+      "Differences in prediction errors/RMSE between BMI-decline and stable groups were mostly not significant within 95% CIs; BV decline group did not have significantly lower BV at follow-up.",
+      "Education and APOE e4 differences across BMI groups were not significant; p-Tau217 Fujirebio/Alzpath/Janssen only marginal."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "medium",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "This study highlights the impact of BMI and BV on BBMs, particularly p-Tau217 and NfL, due to dilution effects... Stratifying BBM cutoffs by BMI improved amyloid PET classification, reducing misclassification rates.",
+    "hypothesis_supported": "No explicit hypothesis; 'we found that BMI and BV associate dynamically with BBMs... providing evidence that these associations are, in part, due to dilution effects.' Classification improvements only significant for some BBMs, so arguably partial."
+  },
+  "notes": "CORPUS FLAG: human cohort study (ADNI) of BMI/blood volume and Alzheimer's blood biomarkers, labelled in_vivo; essentially off-topic for GLP-1R/diabetes (GLP-1RA use mentioned only once as a possible cause of weight loss in discussion); it is obesity-adjacent via BMI. Direction: biomarkers decrease with higher BMI/BV, but diverse outcomes (misclassification increases) so medium confidence. Hypothesis_supported a judgement call (strong for dilution, only partly significant for classification gains).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:15+00:00"
+}

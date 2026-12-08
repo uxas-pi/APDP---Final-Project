@@ -1,0 +1,16 @@
+PMC13745121  splitter v1.1  [in_vivo]
+  CONTEXT    METHODS                                         16p  title
+  ANSWER     RESULTS                                         19p  title
+  ANSWER     DISCUSSION                                      10p  title
+  ANSWER     CONCLUSIONS                                      1p  title
+  UNMATCHED  Sources of Funding                               1p  no rule
+  DROP       Disclosures                                      1p  drop-pattern
+  DROP       Supporting information                           3p  drop-pattern
+  DROP       Acknowledgments                                  2p  sec-type=ack
+  DROP       (untitled)                                       4p  untitled
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  3p  sec-type=associated-data
+
+context 702w / answers 2672w
+
+LEAK FLAGS (0):

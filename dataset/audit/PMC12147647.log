@@ -1,0 +1,17 @@
+PMC12147647  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     3p  title
+  CONTEXT    Material and methods                            15p  title
+  ANSWER     Results                                         27p  title
+  ANSWER     Discussion                                       6p  title
+  ANSWER     Conclusion                                       1p  title
+  DROP       Compliance with ethics requirement               1p  drop-pattern
+  DROP       Declaration of competing interest                1p  drop-pattern
+
+context 2835w / answers 9992w
+
+LEAK FLAGS (5):
+  [finding verb] Following the inhibition of the enterohepatic FXR-FGF15 signaling cascade, we observed heightened BA synthesis, reduced liver cholesterol accumulation, diminished activation of the
+  [effect size] This environment encompassed a 12-hour light–dark cycle, maintained at a temperature range of 20–22 °C, alongside a relative humidity level of 45 ± 5 %.
+  [effect size] This environment encompassed a 12-hour light–dark cycle, maintained at a temperature range of 20–22 °C, alongside a relative humidity level of 45 ± 5 %.
+  [p-value] p < 0.05 were delineated as CAGs (n = 122).
+  [p-value] Unless otherwise specified, statistical significance to lipid and glucose metabolism-related parameters and pro-inflammatory mediators in plasma, BAs and gut microbiota were conduc

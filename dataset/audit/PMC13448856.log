@@ -1,0 +1,19 @@
+PMC13448856  splitter v1.1  [cell_mech]
+  CONTEXT    Introduction                                     3p  title
+  CONTEXT    Materials and Methods                           21p  title
+  ANSWER     Results                                         24p  title
+  ANSWER     Discussion                                      15p  title
+  ANSWER     Conclusions                                      1p  title
+  DROP       Author Contributions                             1p  drop-pattern
+  DROP       Funding                                          1p  drop-pattern
+  DROP       Conflicts of Interest                            1p  drop-pattern
+  DROP       Supporting information                          21p  drop-pattern
+  DROP       Acknowledgements                                 1p  sec-type=ack
+  DROP       (untitled)                                       2p  untitled
+  DROP       Data Availability Statement                      1p  drop-pattern
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                 22p  sec-type=associated-data
+
+context 989w / answers 2576w
+
+LEAK FLAGS (0):

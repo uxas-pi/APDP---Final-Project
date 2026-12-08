@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13545350",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a TriNetX retrospective cohort of propensity-matched US patients with resistant hypertension and overweight/obesity (4,153 per group), initiating GLP-1RAs (semaglutide or tirzepatide) as fourth-line therapy was associated with ~40% lower risk of MACE than initiating MRAs (HR 0.63, 95% CI 0.52-0.78), with lower all-cause mortality (HR 0.34), MAKE and AKI, despite a smaller BP reduction.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors suggest effects may partially be mediated by sustained weight reduction, and that GLP-1RAs may have pleiotropic benefits beyond weight loss and diabetes control (natriuresis, vasodilation, anti-inflammatory, sympathetic suppression cited from literature); not tested.",
+    "null_results": [
+      "Systolic BP change at week 12 did not differ significantly between GLP-1RA (-5.7 mmHg) and MRA (-6.3 mmHg) groups (P=0.63); diastolic also not different (P=0.28).",
+      "No substantial differences between tirzepatide and semaglutide for primary and secondary outcomes (only non-significant tendencies).",
+      "Gastrointestinal adverse events numerically more frequent with GLP-1RA but not significantly different (HR 1.15, P=0.24).",
+      "Negative control analyses (vitamin C exposure; traumatic subdural hematoma, skin cancer, headache, conjunctivitis outcomes) showed no meaningful associations.",
+      "Concurrent GLP-1RA+MRA initiation showed only a directionally favorable, non-definitive MACE association."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "patients in the GLP-1RA group experienced a significantly lower incidence of MACE than those in the MRA group (3.5% vs 5.9%; log-rank P < 0.001) ... approximately 40% lower risk of MACE (HR 0.63, 95% CI 0.52-0.78).",
+    "hypothesis_supported": "Conclusion: 'GLP-1RA use was associated with lower risks of cardiovascular and kidney outcomes compared with MRA use in this observational study ... GLP-1RAs may be considered as a potential alternative or complementary therapeutic option'. No explicit hypothesis statement; observational, causality not established."
+  },
+  "notes": "HUMAN retrospective real-world cohort (TriNetX) labelled 'in_vivo'; not an animal study. GLP-1R-class drugs are the exposure but analysis is clinical comparative effectiveness. Authors say MRAs produced larger BP reduction in discussion while results show NS difference in week-12 BP change; flagged as an internal tension. No 'unexpected' explicitly flagged (they mention counterintuitive subgroup rates may arise from baseline differences).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:40:10+00:00"
+}

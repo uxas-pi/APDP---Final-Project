@@ -1,0 +1,32 @@
+{
+  "paper_id": "PMC13508203",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "Using non-contrast WEPCAST MRI in 28 older adults (12 with T2D and obesity, 16 controls), the T2D group had higher blood-brain barrier water permeability-surface area product (PS 158.8 vs 124.8 mL/100g/min, P=0.001) and extraction fraction without a difference in global CBF; PS correlated positively with HbA1c and inversely with TMT-B and FAS executive scores.",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors suggest chronic hyperglycemia and insulin resistance (with dyslipidemia/statins) compromise BBB integrity, via paracellular, AQP4-mediated transcellular and blood-CSF-barrier water exchange contributions; these are interpretive and hypothesis-generating, not tested.",
+    "null_results": [
+      "Global cerebral blood flow did not differ between groups (P=0.426).",
+      "Venous transit time (VTT) did not differ between groups.",
+      "Mean arterial pressure did not differ between groups.",
+      "No significant group differences in RBANS Visuospatial, Delayed Memory, Language, FAS, and several other tests; TMT-B only trend-level (P=0.066).",
+      "PS associations with D-KEFS Switching (P=0.071) and Interference (P=0.193) not significant; HDL-PS (P=0.053) and HOMA-IR-E (P=0.053) borderline.",
+      "Statin use difference between groups not significant (P=0.136)."
+    ],
+    "unexpected": "Total cholesterol and LDL were inversely associated with PS (lower in T2D group, likely statin/metabolic effect), which authors interpret cautiously as possibly protective."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "PS was higher in the T2D group (P = 0.001, g = 1.10), representing a large effect size. | This study provides the first evidence that older adults with T2D and obesity exhibit elevated BBB water permeability-surface area, as measured by non-contrast WEPCAST MRI.",
+    "hypothesis_supported": "Conclusion: PS was linked to chronic glycemic burden and to executive function, suggesting altered cerebrovascular water exchange may be an early pathological mechanism; but authors say results are 'hypothesis-generating', exploratory, with no multiple-comparison correction and n=28."
+  },
+  "notes": "CORPUS FLAG: human MRI case-control study (BBB water permeability in T2D), labelled in_vivo; no GLP-1R content in results. No explicit hypothesis; 'yes' judged from the aim of testing PS elevation in T2D; downstream associations are exploratory so medium confidence. Results text also reports cognitive deficits in T2D (a co-equal finding). Table 1 note: lipid values lower in T2D, likely statin effect.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:51+00:00"
+}

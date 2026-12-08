@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13075421",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a 6-month single-site VA primary care pilot of a Diabetes Staging System (DSS), implementation was feasible and generally accepted by providers; among 14 analysed patients all were prescribed an SGLT2i or GLP-1 RA at baseline (12 SGLT2i, 2 GLP-1a), 13/14 remained on therapy at 6 months, and weight, BP and A1C modestly decreased (A1C 7.7% to 7.4%), with no statistical testing.",
+    "direction": "increase",
+    "hypothesis_supported": "partial",
+    "mechanism": null,
+    "null_results": [
+      "GFR remained stable (64 to 64 mL/min).",
+      "No statistical analysis was performed (n=14, no control group), so no effects were statistically confirmed.",
+      "Only 14 of 46 staged patients attended a study visit (32 did not), so most of the planned cohort was not analysed.",
+      "Provider feedback also reported limited perceived impact due to time constraints, inconsistent use and minimal workflow integration; opinions on training materials were mixed.",
+      "Weight, BP and A1C changes were only 'modest'."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "low",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "Our pilot study demonstrated that implementing the DSS in the VA primary care clinic workflow is feasible and generally well accepted by providers. | there was a trend of increased prescribing of SGLT2i/GLP-1a... compared to baseline.",
+    "hypothesis_supported": "'The DSS appears to be feasible and was well-accepted by most study providers despite real world implementation challenges that contributed to patient attrition. Although the analytic cohort was small, modest improvement in guideline concordant DM2 care was noted.' No explicit hypothesis; feasibility partly met, efficacy unproven."
+  },
+  "notes": "CORPUS FLAG: human implementation/feasibility pilot (VA primary care), labelled in_vivo; not animal, not GLP-1R pharmacology (SGLT2i/GLP-1 RA prescribing rates only). Direction is a judgement call: the primary outcome is feasibility/acceptability (no direction); prescribing of SGLT2i/GLP-1a increased (descriptively, 4.8% rise in provider panels) hence 'increase', low confidence. Heavy attrition (14/59) and no stats.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:31+00:00"
+}

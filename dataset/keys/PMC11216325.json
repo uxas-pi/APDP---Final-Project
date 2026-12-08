@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC11216325",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a genotype-first recall study of 9 idiopathic hypogonadotropic hypogonadism patients carrying rare deleterious FGFR1 variants vs 27 noncarrier controls, carriers showed higher fasting insulin/C-peptide, higher HOMA-IR, lower insulin sensitivity (SI) and higher first/second-phase insulin secretion on FSIGT, with similar disposition index; common FGFR1 variants (rs3925, rs10101096) were also associated with higher T2D prevalence in the MGBB biobank.",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors attribute the insulin resistance to defective FGFR1 signaling per se (not body composition), and speculate (without testing) that FGF21-FGFR1-beta-klotho signaling is the primary pathway, possibly via adipose tissue/browning and beta-cell function.",
+    "null_results": [
+      "No difference in BMI between FGFR1 carriers and controls (28.5 vs 26.1, P=.233).",
+      "No difference in lean mass, HbA1c, or fasting hyperglycemia between groups.",
+      "No differences in glucose effectiveness (SG).",
+      "Disposition index was similar between groups.",
+      "Testosterone levels in male carriers did not differ from controls."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "high"
+  },
+  "evidence": {
+    "primary_finding": "FGFR1-mutation carriers demonstrated higher fasting insulin and C-peptide levels compared to noncarrier controls. In addition, insulin sensitivity, as calculated by the SI and HOMA-SI, was lower and insulin resistance, as shown by the HOMA-IR, was higher in the FGFR1-mutation carriers.",
+    "hypothesis_supported": "'We show that participants with rare heterozygous deleterious FGFR1 SNVs demonstrate higher insulin/C-peptide response to glucose and higher insulin resistance compared to noncarriers... human genetic evidence of the critical role of FGFR1 signaling in glucose homeostasis.'"
+  },
+  "notes": "CORPUS FLAG: human genetics/physiology study of FGFR1 and glucose metabolism; not GLP-1R. GLP-1 mentioned only in passing in discussion (FSIGT would miss incretin effects). Classified off_topic (diabetes-related but not GLP-1R). Direction 'increase' refers to insulin/insulin resistance; insulin sensitivity decreased. Small n=9 carriers; controls were older (47 vs 32 y).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:52+00:00"
+}

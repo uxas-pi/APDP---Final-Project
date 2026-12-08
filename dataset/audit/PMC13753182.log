@@ -1,0 +1,23 @@
+PMC13753182  splitter v1.1  [cell_mech]
+  CONTEXT    Introduction                                     3p  title
+  UNMATCHED  Patient presentation                             4p  no rule
+  UNMATCHED  Screening and diagnosis                          2p  no rule
+  UNMATCHED  Management considerations                        2p  no rule
+  UNMATCHED  Treatment of MDD–SUD                             6p  no rule
+  ANSWER     Discussion                                       3p  title
+  ANSWER     Conclusion                                       1p  title
+  DROP       Acknowledgments                                  1p  sec-type=ack
+  DROP       Funding Statement                                1p  drop-pattern
+  DROP       Footnotes                                        2p  sec-type=fn-group
+  DROP       Data availability statement                      1p  drop-pattern
+  DROP       Author contributions                             1p  drop-pattern
+  DROP       Conflict of interest                             2p  drop-pattern
+  UNMATCHED  Generative AI statement                          2p  no rule
+  UNMATCHED  Publisher’s note                                 1p  no rule
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  1p  sec-type=associated-data
+
+context 69w / answers 802w
+PROBLEMS: too short (871w), context too thin (69w)
+
+LEAK FLAGS (0):

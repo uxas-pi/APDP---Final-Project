@@ -1,0 +1,28 @@
+{
+  "paper_id": "PMC11102179",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "animal_in_vivo",
+  "slots": {
+    "primary_finding": "In five purpose-bred cats given a subcutaneous OKV-119 implant releasing exenatide for ~84 days, plasma exenatide stayed above 1 ng/ml to Day 70, and four of five cats reduced caloric intake and lost weight (mean 0.54 kg by Day 112, plateauing after Day 28), with no apparent systemic drug-related adverse effects.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Weight loss with GLP-1RAs is attributed to reduced energy intake from decreased appetite, thought to result from direct and indirect effects on the brain.",
+    "null_results": [
+      "Cat 5 (the largest cat) showed no change in food consumption or body weight from Day 0 to Day 28 and gained 6.2% from Day 28 to Day 112.",
+      "No signs of licking/scratching or inflammation at the implant site; no other apparent systemic drug-related adverse effects (tolerability, not an efficacy null)."
+    ],
+    "unexpected": "Authors state it remains unclear why the largest of the five cats did not reduce intake or lose weight."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "From Day 0 to Day 28 reduced caloric intake was observed immediately following insertion of the OKV-119 implant in Cats 1-4... mean decline in body weight from Day 0 to Day 112 was 0.54 kg (range 0.39-0.63 kg). | Four of five cats in this study were observed to reduce their caloric intake and subsequently lose weight when exposed to exenatide.",
+    "hypothesis_supported": "Aim was feasibility of long-duration exenatide release in cats; 'exenatide plasma concentrations ranging from 1.5 ng/ml to 4 ng/ml are sufficient for inducing weight loss in most cats.' No explicit hypothesis stated; 4/5 responded."
+  },
+  "notes": "Cat study with n=5, no control group. No explicit hypothesis; 'yes' is a judgement (feasibility/weight-loss effect seen in most cats). Category in_vivo matches (animal study, cats).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:46+00:00"
+}

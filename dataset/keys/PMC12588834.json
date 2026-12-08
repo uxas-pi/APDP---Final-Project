@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC12588834",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In 1143 very old German adults (mean age 84; 55% women) followed ~6 years, frailty and diabetes together raised all-cause mortality similarly in both sexes (HR ~3.4), but a significant additive interaction between diabetes and frailty (RERI 1.32, 0-2.65) was found in women only, because single-condition HRs were lower in women (frail only 1.81 vs 2.52; diabetes only 1.25 ns vs 1.56 in men).",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors only speculate on sex differences in shared pathways (chronic inflammation/CRP, insulin resistance, adiposity vs muscle loss, sarcopenia, myostatin), explicitly calling for further research; they also say the interaction probably reflects lower baseline mortality in women with one condition.",
+    "null_results": [
+      "Non-frail diabetic women had no significant mortality increase (HR 1.25, 95% CI 0.76-2.06).",
+      "In men, survival depended on frailty but not on diabetes (Kaplan-Meier).",
+      "No additive interaction between diabetes and frailty in men.",
+      "Sensitivity analysis adjusting for age of diabetes onset (duration proxy) gave consistent results (no change).",
+      "Distribution of combined diabetes/frailty categories was similar between sexes; CVD prevalence in men high regardless of diabetes status."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "In conclusion, our findings demonstrate an additive interaction between diabetes and frailty on all-cause mortality in women, but not in men. | For those with both frailty and diabetes, mortality risk was similarly elevated in both sexes with 3.39 (2.19-5.24) in women and 3.42 (2.28-5.14) in men.",
+    "hypothesis_supported": "Discussion: 'In women, there was a notable indication of additive interaction between diabetes and frailty on mortality risk (RERI: 1.32 [0-2.65])'; no explicit hypothesis stated, RERI CI lower bound is 0 (borderline)."
+  },
+  "notes": "CORPUS FLAG: human cohort (very old German adults), labelled in_vivo; no GLP-1R content. Off_topic. Direction 'increase' = mortality risk. RERI CI touches 0, so authors' 'notable indication' is hedged; hypothesis_supported is a judgement as no hypothesis is stated.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:09+00:00"
+}

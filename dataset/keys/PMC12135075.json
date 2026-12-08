@@ -1,0 +1,30 @@
+{
+  "paper_id": "PMC12135075",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In the DEAN randomised placebo-controlled trial of 154 Chinese adults with biopsy-confirmed MASH, 48 weeks of dapagliflozin (an SGLT2 inhibitor) increased the proportion with MASH improvement without worsening of fibrosis (53% vs 30%; RR 1.73, P=0.006), and also MASH resolution (23% vs 8%) and fibrosis improvement (45% vs 20%).",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors say the mechanism of SGLT2 inhibitors on MASH is largely unknown; they suggest effects may be largely mediated by weight loss (for MASH improvement/resolution, not fibrosis) and possibly systemic metabolic reprogramming/negative energy balance plus direct effects.",
+    "null_results": [
+      "Weight loss did not mediate the effect of dapagliflozin on fibrosis improvement (mediation analysis).",
+      "Adverse events including hypoglycaemia, ketoacidosis, UTI and genital pruritus were mostly mild and did not differ from placebo.",
+      "No age or sex differences in the effect on MASH improvement.",
+      "No interaction across sites."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "high"
+  },
+  "evidence": {
+    "primary_finding": "The proportion of participants in whom MASH improvement was reached with no worsening of fibrosis at week 48 was 53% (41/78) in the dapagliflozin group, and 30% (23/76) in the placebo group (risk ratio 1.73 (95% CI 1.16 to 2.58); P=0.006).",
+    "hypothesis_supported": "48 weeks of treatment with dapagliflozin led to a significant MASH improvement without worsening of fibrosis, as compared with placebo. | These results support the potential for dapagliflozin to provide benefit to patients with MASH and liver fibrosis."
+  },
+  "notes": "CORPUS FLAG: human RCT of an SGLT2 inhibitor (dapagliflozin) in MASH, labelled in_vivo; not GLP-1R related (GLP-1RAs mentioned only as comparators in discussion), so off_topic. No explicit hypothesis sentence but trial aim met.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:51+00:00"
+}

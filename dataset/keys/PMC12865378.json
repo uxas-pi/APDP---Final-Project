@@ -1,0 +1,25 @@
+{
+  "paper_id": "PMC12865378",
+  "category_given": "cell_mech",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "Peptidomics of paired human liver transplant samples (n=6) identified a NAMPT-derived peptide, HLTP1, which when given intravenously to mice with hepatic ischemia-reperfusion injury reduced liver damage (lower ALT/AST, necrosis, apoptosis, neutrophil/macrophage infiltration, IL-6/TNF-alpha) and improved AML12 hepatocyte survival after hypoxia/reoxygenation.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "HLTP1 inhibits JNK phosphorylation (IL-17/MAPK pathway by RNA-seq), thereby reducing hepatocyte apoptosis; anisomycin (JNK agonist) rescue reversed HLTP1 protection in vitro and in vivo; docking suggests possible direct JNK binding (-9.1 kcal/mol), which authors say is not definitive proof.",
+    "null_results": [],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "high"
+  },
+  "evidence": {
+    "primary_finding": "HLTP1 was found to significantly mitigate HIRI. ... Serum ALT and AST levels were significantly reduced following HLTP1 treatment. | HLTP1 attenuates HIRI by reducing apoptosis through the inhibition of JNK phosphorylation.",
+    "hypothesis_supported": "In summary, this study identifies HLTP1 as the first human liver transplantation-derived micropeptide that protects against HIRI. We demonstrate that HLTP1 directly targets the JNK pathway, inhibiting phosphorylation and subsequent apoptosis."
+  },
+  "notes": "CORPUS FLAG: not a GLP-1R/diabetes/obesity study (hepatic ischemia-reperfusion injury peptide); liraglutide appears only as a literature example. Given category cell_mech; work is mixed mouse in vivo + AML12 cells + human peptidomics, corpus_category_guess set to off_topic; methodologically it is mixed mouse in vivo/cell/human peptidomics. TEXT INCONSISTENCY: results say 83 down/380 up peptides, discussion says 380 down/83 up. Conclusion says 'directly targets' JNK while discussion says direct binding is only a computational hypothesis. No null results were reported (no explicit non-significant findings).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:26+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13652385",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "in_silico",
+  "slots": {
+    "primary_finding": "A retrospective evaluation of an AI digital-twin model for type 2 diabetes therapy selection (guideline-based plus CGM-derived glucodynamics) found real-world dual HbA1c and weight targets were met in 51.2% (131/256) of cases, rising to 58% (21/36) with common features and 65% (22/34) with glucodynamics where outcomes coincided with AI recommendations; the 9.8% mean outcome gain versus guidelines was not statistically significant (P=.48).",
+    "direction": "increase",
+    "hypothesis_supported": "partial",
+    "mechanism": null,
+    "null_results": [
+      "Permutation test: mean outcome gain of AI vs guidelines 9.8% (P=.48) and 24.3% in complex patients (P=.41) - not statistically significant.",
+      "Acceptance of AI recommendations was not related to total daily insulin dose or physician role (GP vs specialist).",
+      "Without glucodynamics, only 26 of 53 recommendations (49.1%) were significant, and tailoring capacity may be reduced (limited by sample size).",
+      "No simple model could be distilled from Shapley values across 23 factors.",
+      "Authors state physiological mechanism of the example case's evolution is not clearly understood and confounding cannot be excluded."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "medium",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "the model achieved the dual optimization target in 65% (22/34) of cases when including glucodynamics parameters ... and in 58% (21/36) when those were left out. [vs] 51.2% (131/256) in the test set; permutation test observed mean outcome gain was 9.8% (P=.48).",
+    "hypothesis_supported": "Conclusion: 'These findings do not establish statistically significant clinical benefits but support the feasibility of this approach.'; 56.5% of 69 deviating recommendations had significant digital twins."
+  },
+  "notes": "IN SILICO / clinical decision-support (AI digital twin model with CGM glucodynamics, plus usability study with physicians) labelled 'in_vivo'; not an animal study. GLP-1 RAs appear only as one drug class among recommended therapies (GLP-1 RA, SGLT2i, metformin, insulin); not GLP-1R pharmacology. Study objective is feasibility so 'partial'. The gain is retrospective and not significant, so direction 'increase' (proportion hitting targets) is low-to-medium confidence. Results section contains usability study findings (physicians often did not follow AI), which differ in emphasis from the discussion.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:40:19+00:00"
+}

@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC12591649",
+  "category_given": "cell_mech",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a retrospective cohort of 649 chest-pain patients in an emergency department observation unit (EDOU), 36.4% of those with known/new hypertension and 25.0% of those with known/new diabetes received no treatment during the EDOU stay or the following year, and only 32.0% of known diabetics had an HbA1c measured within one year.",
+    "direction": "not_applicable",
+    "hypothesis_supported": "yes",
+    "mechanism": null,
+    "null_results": [
+      "Hypertension treatment at one year did not differ by race (63.2% White vs 64.0% non-White, P = .93) or sex (60.2% men vs 65.8% women, P = .23).",
+      "Diabetes treatment at one year did not differ by race (75.5% vs 74.6%, P = 1.0) or sex (79.8% men vs 72.1% women, P = .26).",
+      "Adjusted treatment rates remained similar between race and sex groups."
+    ],
+    "unexpected": "Authors note diabetes treatment was 8% higher in men than women but not statistically significant, possibly due to modest sample size."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "medium",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "'Untreated hypertension occurred in 36.4% (189/519) ... In addition, untreated diabetes was observed in 25.0% (56/224) ... just 32.0% (65/203) of patients with known diabetes had a HbA1c measurement within one year.'",
+    "hypothesis_supported": "'This study demonstrates substantial rates of untreated hypertension and diabetes and reveals the potential for ED-initiated preventive cardiovascular care.' No explicit hypothesis stated (descriptive)."
+  },
+  "notes": "CORPUS FLAG: labelled cell_mech but is a retrospective human clinical cohort (emergency medicine); not GLP-1R related. Direction is not_applicable (descriptive prevalence of untreated conditions, no intervention effect); medium confidence because a schema direction could be debated. hypothesis_supported is judgement as no hypothesis is stated. Mechanism null: none proposed.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:01+00:00"
+}

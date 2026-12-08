@@ -1,0 +1,19 @@
+PMC13323676  splitter v1.1  [cell_mech]
+  CONTEXT    Introduction                                     1p  title
+  CONTEXT    Methods                                          2p  title
+  ANSWER     Results                                          5p  title
+  ANSWER     Discussion                                       5p  title
+  DROP       Acknowledgements                                 1p  sec-type=ack
+  DROP       Abbreviations                                   12p  drop-pattern
+  DROP       Author contribution                              1p  drop-pattern
+  DROP       Funding                                          1p  drop-pattern
+  DROP       Data availability                                1p  drop-pattern
+  DROP       Declarations                                     3p  drop-pattern
+  DROP       Footnotes                                        2p  sec-type=fn-group
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  1p  sec-type=associated-data
+
+context 63w / answers 1050w
+PROBLEMS: too short (1113w), context too thin (63w)
+
+LEAK FLAGS (0):

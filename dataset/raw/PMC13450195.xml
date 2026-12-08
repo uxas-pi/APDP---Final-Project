@@ -1,0 +1,367 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article xml:lang="en" article-type="research-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Cureus</journal-id><journal-id journal-id-type="iso-abbrev">Cureus</journal-id><journal-id journal-id-type="pmc-domain-id">2757</journal-id><journal-id journal-id-type="pmc-domain">cureus</journal-id><journal-id journal-id-type="nlm-id">101596737</journal-id><journal-title-group><journal-title>Cureus</journal-title></journal-title-group><issn pub-type="epub">2168-8184</issn><?publisher_abbrev cureusinc?><publisher><publisher-name>Cureus Inc.</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC13450195</article-id><article-id pub-id-type="pmcid-ver">PMC13450195.1</article-id><article-id pub-id-type="pmcaid">13450195</article-id><article-id pub-id-type="pmcaiid">13450195</article-id><article-id pub-id-type="pmid">42569561</article-id><article-id pub-id-type="doi">10.7759/cureus.112276</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Internal Medicine</subject></subj-group><subj-group><subject>Endocrinology/Diabetes/Metabolism</subject></subj-group><subj-group><subject>Gastroenterology</subject></subj-group></article-categories><title-group><article-title>Assessment of Gastric Myoelectrical Activity in Patients With Type 2 Diabetes Mellitus Using Electrogastrography</article-title></title-group><contrib-group><contrib contrib-type="editor"><name name-style="western"><surname>Muacevic</surname><given-names initials="A">Alexander</given-names></name></contrib><contrib contrib-type="editor"><name name-style="western"><surname>Adler</surname><given-names initials="JR">John R</given-names></name></contrib></contrib-group><contrib-group><contrib contrib-type="author" corresp="yes"><name name-style="western"><surname>Bharti</surname><given-names initials="V">Vivek</given-names></name><xref rid="aff-1" ref-type="aff">1</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Pandey</surname><given-names initials="S">Subodh</given-names></name><xref rid="aff-1" ref-type="aff">1</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Raghuvanshi</surname><given-names initials="SS">Somnath S</given-names></name><xref rid="aff-2" ref-type="aff">2</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Raghuwanshi</surname><given-names initials="G">Gourav</given-names></name><xref rid="aff-1" ref-type="aff">1</xref></contrib></contrib-group><aff id="aff-1">
+<label>1</label>
+Physiology, Gandhi Medical College, Bhopal, IND </aff><aff id="aff-2">
+<label>2</label>
+General Medicine, Gandhi Medical College, Bhopal, IND </aff><author-notes><corresp id="cor1">
+Vivek Bharti <email>vivek.bharti2050@gmail.com</email>
+</corresp></author-notes><pub-date date-type="pub" publication-format="electronic"><day>8</day><month>7</month><year>2026</year></pub-date><pub-date date-type="collection" publication-format="electronic"><month>7</month><year>2026</year></pub-date><volume>18</volume><issue>7</issue><issue-id pub-id-type="pmc-issue-id">516750</issue-id><elocation-id>e112276</elocation-id><history><date date-type="accepted"><day>7</day><month>7</month><year>2026</year></date></history><pub-history><event event-type="pmc-release"><date><day>08</day><month>07</month><year>2026</year></date></event><event event-type="pmc-live"><date><day>08</day><month>08</month><year>2026</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2026-08-24 08:25:17.600"><day>24</day><month>08</month><year>2026</year></date></event></pub-history><permissions><copyright-statement>Copyright © 2026, Bharti et al.</copyright-statement><copyright-year>2026</copyright-year><copyright-holder>Bharti et al.</copyright-holder><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>This is an open access article distributed under the terms of the Creative Commons Attribution License CC-BY 4.0., which permits unrestricted use, distribution, and reproduction in any medium, provided the original author and source are credited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="cureus-0018-00000112276.pdf"><?pdf-name cureus-0018-00000112276.pdf?><?pdf-size 451857?><?pdf-md5 2107f944b8d6ba1b7a244aa77ec649a3?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:d970/13450195/2107f944b8d6/cureus-0018-00000112276.pdf?></self-uri><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://cureus.com/articles/504358-assessment-of-gastric-myoelectrical-activity-in-patients-with-type-2-diabetes-mellitus-using-electrogastrography">This article is available from https://cureus.com/articles/504358-assessment-of-gastric-myoelectrical-activity-in-patients-with-type-2-diabetes-mellitus-using-electrogastrography</self-uri><abstract><p>Background</p><p>Gastric motility problems are a commonly overlooked complication of type 2 diabetes mellitus (T2DM). Diabetic autonomic neuropathy and dysfunction of the interstitial cells of Cajal are believed to be the main underlying mechanisms. Electrogastrography (EGG) is a simple, noninvasive method for studying gastric electrical activity. There are limited data on gastric electrical abnormalities in Indian patients with T2DM. This study was designed to estimate the prevalence of such abnormalities and to examine whether they are related to long-term glycemic control and duration of diabetes.</p><p>Methods</p><p>This cross-sectional observational study was conducted at the Department of Physiology, Gandhi Medical College, Bhopal. A total of 130 adult patients with T2DM were enrolled. Surface EGG was recorded using a BIOPAC MP36 data acquisition system (BIOPAC Systems Inc., Goleta, CA, USA) before and after a standardized test meal. Gastric slow waves were classified as bradygastria (0.5 to &lt;2 cpm), normogastria (2 to 4 cpm), or tachygastria (&gt;4 to 9 cpm) using a delta T-based wave-count method applied over a standardized 22-minute analyzable window. Dominant frequency (DF), dominant power, instability coefficients, and power ratio were also calculated. Abnormal gastric electrical rhythm (AGER) was defined as normogastria of 70% or less, DF outside the 2 to 4 cpm range, or a postprandial PR of 1 or less. Spearman correlation was used to assess associations between EGG parameters and HbA1c and duration of diabetes.</p><p>Results</p><p>The mean age of participants was 49.91 ± 9.28 years, and the mean HbA1c was 9.92 ± 2.62%. AGER was found in 92.3% of participants before the meal and in 91.5% after the meal. The proportion of normogastria was markedly low (preprandial, 39.5%; postprandial, 46.6%), whereas bradygastria was high (preprandial, 44.4%; postprandial, 38.3%). Despite these rhythm abnormalities, DF remained within the normal range in both states (2.80 and 3.00 cpm). Instability coefficients were elevated (0.57 preprandial and 0.54 postprandial) and were comparable to values reported in diabetic gastroparesis. No significant correlation was found between any EGG parameter and HbA1c or duration of diabetes (all p &gt; 0.05).</p><p>Conclusions</p><p>Most patients with T2DM in this study showed substantial subclinical gastric myoelectrical dysfunction, even in the absence of GI symptoms. This included markedly reduced normogastria, elevated bradygastria, and unstable pacemaker activity. No significant association was observed between EGG parameters and HbA1c or reported duration of diabetes. These findings raise the possibility that factors other than long-term glycemic control and disease duration may contribute to gastric myoelectrical dysfunction in T2DM. Further controlled longitudinal studies are needed to explore this.</p></abstract><kwd-group kwd-group-type="author"><kwd>autonomic neuropathy</kwd><kwd>diabetic gastroparesis</kwd><kwd>electrogastrography</kwd><kwd>gastric dysrhythmia</kwd><kwd>gastric emptying</kwd><kwd>gastric motility</kwd><kwd>gastric slow waves</kwd><kwd>gastroparesis</kwd><kwd>glycated hemoglobin</kwd><kwd>type 2 diabetes mellitus</kwd></kwd-group><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec sec-type="intro"><title>Introduction</title><p>In India, diabetes mellitus (DM) has become a major public health problem. Around 89.8 million adults between 20 and 79 years of age are currently affected [<xref rid="REF1" ref-type="bibr">1</xref>]. A large proportion of the population is also in the prediabetic stage. About 13.9% have impaired glucose tolerance, and 11.7% have impaired fasting glucose. Both conditions carry a significant risk of progressing to type 2 DM (T2DM). More concerning is that nearly 43.0% of people with diabetes in India, approximately 38.6 million individuals, remain undiagnosed [<xref rid="REF1" ref-type="bibr">1</xref>]. Because hyperglycemia often goes untreated for years, it eventually leads to serious complications. Chronic elevation of blood glucose damages the nervous system and blood vessels, contributing to both microvascular and macrovascular complications [<xref rid="REF2" ref-type="bibr">2</xref>,<xref rid="REF3" ref-type="bibr">3</xref>].</p><p>One complication that does not receive sufficient attention is disturbed gastric motility. There is a bidirectional relationship between glycemic control and gastric emptying. Hyperglycemia can delay gastric emptying, while delayed gastric emptying can further worsen glycemic control [<xref rid="REF4" ref-type="bibr">4</xref>]. Autonomic neuropathy and chronic hyperglycemia are considered major factors responsible for the disruption of normal gastric function in diabetes [<xref rid="REF4" ref-type="bibr">4</xref>,<xref rid="REF5" ref-type="bibr">5</xref>]. Increasing evidence suggests that gastric electrical abnormalities may occur even before the development of clinically evident gastroparesis [<xref rid="REF5" ref-type="bibr">5</xref>,<xref rid="REF6" ref-type="bibr">6</xref>].</p><p>Electrogastrography (EGG) is a noninvasive technique used to record gastric electrical activity through electrodes placed on the abdominal skin [<xref rid="REF7" ref-type="bibr">7</xref>]. The technique was first described by Alvarez in 1922 [<xref rid="REF5" ref-type="bibr">5</xref>,<xref rid="REF8" ref-type="bibr">8</xref>]. EGG records gastric slow waves, which are rhythmic electrical signals generated by the interstitial cells of Cajal (ICC), the pacemaker cells of the stomach [<xref rid="REF9" ref-type="bibr">9</xref>]. Abnormal gastric electrical activity detected on EGG is believed to reflect underlying disturbances in gastroduodenal physiology [<xref rid="REF6" ref-type="bibr">6</xref>]. Because it is safe, simple, and relatively inexpensive, EGG has become an important tool in gastric motility research [<xref rid="REF7" ref-type="bibr">7</xref>].</p><p>In patients with T2DM, abnormal gastric electrical patterns are being increasingly reported. Several studies have demonstrated associations between EGG dysrhythmias and glycemic parameters such as fasting blood glucose and HbA1c [<xref rid="REF5" ref-type="bibr">5</xref>]. Meta-analyses have also shown reduced normogastria and increased bradygastria in patients with gastroparesis compared with healthy controls [<xref rid="REF10" ref-type="bibr">10</xref>].</p><p>However, data regarding subclinical gastric electrical abnormalities among Indian patients with T2DM remain limited. Unlike previous studies that evaluated dominant frequency (DF), percentage normogastria, or power ratio (PR) individually, the present study used a combined assessment of these complementary electrogastrographic parameters to provide a more comprehensive evaluation of gastric electrical rhythm in patients with T2DM.</p><p>The primary objective of this study was to determine the prevalence of abnormal gastric electrical rhythm (AGER) in patients with T2DM using EGG. The secondary objective was to assess whether EGG parameters were associated with HbA1c levels and duration of diabetes.</p></sec><sec sec-type="materials|methods"><title>Materials and methods</title><p>Study design and participants</p><p>This study was carried out at the Department of Physiology in collaboration with the Endocrinology Clinic, Gandhi Medical College, Bhopal. A total of 130 patients diagnosed with T2DM were enrolled. All participants were 18 years of age or older. The study was approved by the Institutional Ethics Committee, Gandhi Medical College, Bhopal (approval 90/IEC/2024, dated May 6, 2024). Written informed consent was obtained from every participant before enrollment. All EGG recordings, preprocessing, and signal analyses were performed by a single investigator using a standardized protocol to ensure methodological consistency.</p><p>The sample size was calculated using the following formula:</p><p>
+<inline-formula>
+<tex-math id="M17861138701644957"><?equation-image-name M17861138701644957.gif?><?equation-image-status READY?><?equation-image-md5 27e0d07a74493956c5982e5fbf338929?><?equation-image-cloudpmc-urn urn:cdn:blobs/d970/13450195/27e0d07a7449/M17861138701644957.gif?>\begin{document}n = \frac{z^{2}p(1-p)}{d^{2}},\end{document}</tex-math>
+</inline-formula>
+</p><p>where z = 1.96 (95% confidence level), p = 9.6% (prevalence of T2DM in India, based on published data [<xref rid="REF11" ref-type="bibr">11</xref>]), and d = 0.05 (desired precision of 5%). This yielded a minimum sample size of 134, which was rounded up to 140. Since EGG-specific prevalence data for Indian patients with T2DM were not available at the time of study design, the diabetes prevalence figure was used as a pragmatic estimate. Of the 140 participants initially screened, 10 were excluded because recent laboratory reports were unavailable. The final study sample comprised 130 participants, all of whom had complete glycemic and EGG data.</p><p>Inclusion criteria</p><p>Adult patients (≥18 years) with a confirmed diagnosis of T2DM attending the Endocrinology Clinic at Gandhi Medical College, Bhopal, who were willing to participate and underwent EGG after an overnight fast of at least six hours, with restriction of liquids, including water, for at least two hours before the procedure and without taking any medications during the preceding six hours, were included in the study.</p><p>Exclusion criteria</p><p>Patients were excluded if they were unwilling to provide consent or had a cardiac pacemaker, GI malignancy, gastroesophageal reflux disease, inflammatory bowel disease, pregnancy, or a history of major abdominal surgery.</p><p>Clinical evaluation</p><p>Each participant was informed about the study procedure in detail. A general physical examination was performed to confirm eligibility. Demographic details, relevant medical history, and anthropometric measurements, including height, weight, and BMI, were recorded. Written informed consent for EGG was then obtained.</p><p>Drug History</p><p>In our clinic, the most commonly prescribed antidiabetic medications were metformin, glimepiride, gliclazide, pioglitazone, repaglinide, and dapagliflozin. None of the participants were receiving GLP-1 receptor agonists, DPP-4 inhibitors, proton pump inhibitors, or prokinetic agents that could potentially influence gastric motility.</p><p>Electrogastrographic recording</p><p>EGG was recorded using a BIOPAC MP36 data acquisition system (BIOPAC Systems Inc., Goleta, CA, USA) with Biopac Student Lab Pro software. Participants were asked to lie comfortably in the supine position at room temperature. They were instructed to relax and avoid movement during recording to minimize artifacts [<xref rid="REF5" ref-type="bibr">5</xref>,<xref rid="REF6" ref-type="bibr">6</xref>]. EGG signals were recorded at a sampling rate of 10 Hz. A band-pass filter of 0.016-0.3 Hz was used to isolate gastric slow-wave activity. Each recording session lasted 30 minutes [<xref rid="REF7" ref-type="bibr">7</xref>].</p><p>Patient preparation</p><p>All participants fasted for at least six hours before the procedure. Liquids, including water, were restricted for at least two hours before recording [<xref rid="REF4" ref-type="bibr">4</xref>]. Metallic jewelry was removed to avoid electrical interference [<xref rid="REF5" ref-type="bibr">5</xref>,<xref rid="REF8" ref-type="bibr">8</xref>]. The abdominal skin was cleaned with spirit swabs to reduce skin impedance and improve electrode contact [<xref rid="REF4" ref-type="bibr">4</xref>,<xref rid="REF6" ref-type="bibr">6</xref>].</p><p>Electrode placement</p><p>Disposable Ag/AgCl surface electrodes were placed on the abdomen [<xref rid="REF5" ref-type="bibr">5</xref>,<xref rid="REF6" ref-type="bibr">6</xref>]. The active positive electrode was placed on the midline, halfway between the xiphoid process and the umbilicus [<xref rid="REF4" ref-type="bibr">4</xref>,<xref rid="REF9" ref-type="bibr">9</xref>]. The active negative electrode was placed at approximately 45° from the positive electrode along the left midclavicular line [<xref rid="REF4" ref-type="bibr">4</xref>]. The reference electrode was placed in the left lower quadrant near the left costal margin [<xref rid="REF4" ref-type="bibr">4</xref>,<xref rid="REF5" ref-type="bibr">5</xref>].</p><p>Test meal</p><p>After completion of the fasting recording, participants were provided with a standardized test meal consisting of 38 g of oats (3.3 g protein, 26.6 g carbohydrates, 3.5 g sugars, 3.8 g dietary fiber, 2.9 g fat; total energy, 138 kcal) along with 250 mL of water. Participants were asked to finish the meal within 10 minutes, after which postprandial EGG recording was performed for 30 minutes.</p><p>Signal processing</p><p>Raw EGG signals were processed using AcqKnowledge software (BIOPAC Systems Inc.). A digital band-pass filter with cutoff frequencies of 0.016 to 0.3 Hz was applied to isolate gastric slow-wave activity [<xref rid="REF7" ref-type="bibr">7</xref>]. This filter covers the physiological gastric frequency range of approximately 1 to 18 cpm, which includes normogastria (2 to 4 cpm), bradygastria (0.5 to &lt;2 cpm), and tachygastria (&gt;4 to 9 cpm) [<xref rid="REF4" ref-type="bibr">4</xref>-<xref rid="REF8" ref-type="bibr">8</xref>]. The upper cutoff of 0.3 Hz helped exclude cardiac and respiratory signal contamination [<xref rid="REF8" ref-type="bibr">8</xref>].</p><p>The Fast Fourier transform was applied to the filtered signal to obtain the frequency spectrum. DF was defined as the frequency with the maximum spectral power within the gastric range [<xref rid="REF4" ref-type="bibr">4</xref>-<xref rid="REF6" ref-type="bibr">6</xref>,<xref rid="REF8" ref-type="bibr">8</xref>]. Power spectral density analysis was performed, and dominant power (DP) was defined as the maximum power at the DF [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF4" ref-type="bibr">4</xref>]. The percentages of normogastria, bradygastria, and tachygastria, along with DF and DP, were calculated separately for preprandial and postprandial recordings.</p><p>Following signal processing, the EGG data were exported from AcqKnowledge to Microsoft Excel (Microsoft Corporation, Redmond, WA, USA). The software generated delta T values, which represent the time interval in seconds between successive slow-wave peaks. These were converted to cpm using the following formula:</p><p>
+<inline-formula>
+<tex-math id="M17861138701791549"><?equation-image-name M17861138701791549.gif?><?equation-image-status READY?><?equation-image-md5 be606dbd75ebbdb0db04b1752ad65bc2?><?equation-image-cloudpmc-urn urn:cdn:blobs/d970/13450195/be606dbd75eb/M17861138701791549.gif?>\begin{document}\mathrm{CPM} = \frac{60}{\Delta T}\end{document}</tex-math>
+</inline-formula>
+</p><p>Each slow wave was then classified as bradygastria (0.5 to &lt;2 cpm), normogastria (2 to 4 cpm), or tachygastria (&gt;4 to 9 cpm) based on its cpm value, using a spreadsheet formula applied uniformly across all recordings. Raw EGG recordings were visually reviewed for artifacts such as movement-related disturbances, abrupt baseline shifts, and signal interruptions. Segments affected by these artifacts were removed before analysis. Because artifact trimming and signal smoothing resulted in minor variations in analyzable recording duration across participants, wave counting and rhythm classification were performed over a standardized 22-minute analyzable window from each 30-minute recording. This approach ensured consistency and comparability of EGG analysis across all participants. The percentage of each rhythm type was calculated as the number of waves in that category divided by the total wave count over the 22-minute window.</p><p>Normal gastric electrical rhythm (NGER) and AGER</p><p>In the present study, NGER was defined using a combined assessment of established electrogastrographic parameters. Participants were considered to have NGER when all of the following criteria were fulfilled: DF within 2 to 4 cpm, normogastria comprising &gt;70% of the total recording duration [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF7" ref-type="bibr">7</xref>,<xref rid="REF9" ref-type="bibr">9</xref>], and a postprandial PR &gt;1, reflecting normal augmentation of gastric electrical activity following meal intake [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF7" ref-type="bibr">7</xref>]. PR was calculated as the ratio of postprandial to preprandial DP [<xref rid="REF6" ref-type="bibr">6</xref>].</p><p>Previous studies have used DF, percentage normogastria, or PR individually as markers of normal or abnormal gastric myoelectrical activity [<xref rid="REF4" ref-type="bibr">4</xref>,<xref rid="REF5" ref-type="bibr">5</xref>,<xref rid="REF9" ref-type="bibr">9</xref>]. However, in the present study, these complementary parameters were evaluated together to provide a more comprehensive assessment of gastric electrical rhythm. Participants who failed to meet one or more of these criteria were classified as having AGER.</p><p>Statistical analysis</p><p>Data were analyzed using the Numiqo online statistics calculator (Numiqo Team, numiqo e.U., Graz, Austria) [<xref rid="REF12" ref-type="bibr">12</xref>]. All continuous variables were tested for normality. Since the data were nonnormally distributed, nonparametric tests were used throughout. The Shapiro-Wilk test was used to assess normality. The Wilcoxon signed-rank test was used to compare preprandial and postprandial EGG parameters. Spearman rank correlation was used to assess associations between EGG parameters and HbA1c and duration of diabetes. Normally distributed continuous variables are expressed as mean ± SD and nonnormally distributed variables as median with IQR. Categorical variables are expressed as frequencies and percentages. A p-value &lt;0.05 was considered statistically significant. Since multiple EGG parameters were tested, these findings should be interpreted as exploratory.</p></sec><sec sec-type="results"><title>Results</title><p>Demographic and clinical characteristics</p><p>A total of 130 patients were studied. The mean age was 49.91 ± 9.28 years. The mean body weight was 67.64 ± 11.10 kg, and the mean height was 161.20 ± 8.56 cm, giving a mean BMI of 25.92 ± 2.93 kg/m². The mean systolic blood pressure was 129.28 ± 4.46 mmHg, and the mean diastolic blood pressure was 84.28 ± 4.39 mmHg.</p><p>Glycemic profile</p><p>Glycemic values were elevated across all parameters. The mean RBS was 221.03 ± 75.18 mg/dL, the mean PPBS was 261.25 ± 87.48 mg/dL, and the mean FBS was 173.69 ± 65.77 mg/dL. The mean HbA1c was 9.92 ± 2.62%, indicating poor long-term glycemic control in most participants. The mean duration of diabetes was 5.72 ± 4.53 years.</p><p>Gastric electrical rhythm classification</p><p>As shown in Figure <xref rid="FIG1" ref-type="fig">1</xref>, in the preprandial state, AGER was observed in 120 participants (92.3%). Only 10 participants (7.7%) had NGER. After the meal, the proportion with NGER increased marginally to 11 participants (8.5%), whereas AGER persisted in 119 participants (91.5%). Only one participant had NGER in both the preprandial and postprandial states. These findings indicate that postprandial normalization of gastric electrical activity was minimal in this cohort.</p><fig position="anchor" fig-type="figure" id="FIG1" orientation="portrait"><label>Figure 1</label><caption><title>Gastric electrical rhythm classification in T2DM patients (N = 130)</title><p>N represents the total study population, whereas n represents the number of participants within each subgroup.</p><p>AGER, abnormal gastric electrical rhythm; NGER, normal gastric electrical rhythm; T2DM, type 2 diabetes mellitus</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="cureus-0018-00000112276-i01.jpg"><?image-name cureus-0018-00000112276-i01.jpg?><?image-size 28650?><?image-md5 8fcfb51376132c297fc56729cd0d34ad?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1791?><?image-original-width 3000?><?image-scaled-height 448?><?image-scaled-width 750?><?image-cloudpmc-urn urn:cdn:blobs/d970/13450195/8fcfb5137613/cureus-0018-00000112276-i01.jpg?><?thumb-name cureus-0018-00000112276-i01.gif?><?thumb-size 2841?><?thumb-md5 ec1f79a188aafecbd7838d2651f3b114?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 134?><?thumb-cloudpmc-urn urn:cdn:blobs/d970/13450195/ec1f79a188aa/cureus-0018-00000112276-i01.gif?></graphic></fig><p>GI symptoms</p><p>Table <xref rid="TAB1" ref-type="table">1</xref> summarizes the GI symptoms reported by the participants. Of the 130 individuals included in the study, 54 (41.5%) did not report any symptoms, whereas 76 (58.5%) experienced at least one GI complaint. The most frequently reported symptom was early satiety, affecting 52 participants (40.0%). Reduced appetite was reported by 28 participants (21.5%), and postprandial fullness was reported by 22 participants (16.9%). Some participants experienced more than one symptom simultaneously. Overall, the pattern of symptoms was similar in male and female participants. GI symptoms were summarized using descriptive statistics.</p><table-wrap position="float" id="TAB1" orientation="portrait"><label>Table 1</label><caption><title>Distribution of GI symptoms among study participants</title><p>Data are presented as the number of participants (n) and percentage (%). N represents the total study population. Several participants reported more than one symptom simultaneously.</p></caption><table frame="hsides" rules="groups"><tbody><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Symptom category
+</td><td rowspan="1" colspan="1">
+Male (n = 74)
+</td><td rowspan="1" colspan="1">
+Female (n = 56)
+</td><td rowspan="1" colspan="1">
+Total (N = 130)
+</td><td rowspan="1" colspan="1">
+Percentage (%)
+</td></tr><tr><td rowspan="1" colspan="1">
+No symptoms
+</td><td rowspan="1" colspan="1">
+30
+</td><td rowspan="1" colspan="1">
+24
+</td><td rowspan="1" colspan="1">
+54
+</td><td rowspan="1" colspan="1">
+41.5
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Early satiety
+</td><td rowspan="1" colspan="1">
+28
+</td><td rowspan="1" colspan="1">
+24
+</td><td rowspan="1" colspan="1">
+52
+</td><td rowspan="1" colspan="1">
+40.0
+</td></tr><tr><td rowspan="1" colspan="1">
+Postprandial fullness
+</td><td rowspan="1" colspan="1">
+14
+</td><td rowspan="1" colspan="1">
+8
+</td><td rowspan="1" colspan="1">
+22
+</td><td rowspan="1" colspan="1">
+16.9
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Bloating
+</td><td rowspan="1" colspan="1">
+8
+</td><td rowspan="1" colspan="1">
+10
+</td><td rowspan="1" colspan="1">
+18
+</td><td rowspan="1" colspan="1">
+13.8
+</td></tr><tr><td rowspan="1" colspan="1">
+Decreased appetite
+</td><td rowspan="1" colspan="1">
+16
+</td><td rowspan="1" colspan="1">
+12
+</td><td rowspan="1" colspan="1">
+28
+</td><td rowspan="1" colspan="1">
+21.5
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Constipation
+</td><td rowspan="1" colspan="1">
+10
+</td><td rowspan="1" colspan="1">
+7
+</td><td rowspan="1" colspan="1">
+17
+</td><td rowspan="1" colspan="1">
+13.1
+</td></tr><tr><td rowspan="1" colspan="1">
+Increased appetite
+</td><td rowspan="1" colspan="1">
+4
+</td><td rowspan="1" colspan="1">
+2
+</td><td rowspan="1" colspan="1">
+6
+</td><td rowspan="1" colspan="1">
+4.6
+</td></tr></tbody></table></table-wrap><p>Comparison of preprandial and postprandial EGG parameters</p><p>Table <xref rid="TAB2" ref-type="table">2</xref> shows the preprandial and postprandial EGG parameters. Significant postprandial changes were observed in DF, DP, normogastria, bradygastria, and the instability coefficient of dominant power (IC-DP; all p &lt; 0.05). Tachygastria and IC-DF did not change significantly after the meal.</p><table-wrap position="float" id="TAB2" orientation="portrait"><label>Table 2</label><caption><title>Comparison of preprandial and postprandial EGG parameters in T2DM patients (N = 130)</title><p>Data are expressed as median (Q1-Q3). p-values were obtained using the Wilcoxon signed-rank test. Statistical significance was defined as p &lt; 0.05.</p><p>DF, dominant frequency; DP, dominant power; EGG, electrogastrography; IC-DF, instability coefficient of dominant frequency; IC-DP, instability coefficient of dominant power; T2DM, type 2 diabetes mellitus</p></caption><table frame="hsides" rules="groups"><tbody><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+EGG parameter
+</td><td rowspan="1" colspan="1">
+Preprandial median (Q1-Q3)
+</td><td rowspan="1" colspan="1">
+Postprandial median (Q1-Q3)
+</td><td rowspan="1" colspan="1">
+p-value
+</td><td rowspan="1" colspan="1">
+95% CI (pre-post)
+</td></tr><tr><td rowspan="1" colspan="1">
+DF (cpm)
+</td><td rowspan="1" colspan="1">
+2.8 (2.13-3.00)
+</td><td rowspan="1" colspan="1">
+3.0 (2.50-3.30)
+</td><td rowspan="1" colspan="1">
+&lt;0.001
+</td><td rowspan="1" colspan="1">
+-0.30 to -0.15
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+DP (mV)²/Hz)
+</td><td rowspan="1" colspan="1">
+0.001 (0.0004-0.004)
+</td><td rowspan="1" colspan="1">
+0.003 (0.0009-0.008)
+</td><td rowspan="1" colspan="1">
+&lt;0.001
+</td><td rowspan="1" colspan="1">
+-0.00235 to -0.00100
+</td></tr><tr><td rowspan="1" colspan="1">
+Normogastria (%)
+</td><td rowspan="1" colspan="1">
+39.5 (28.05-52.15)
+</td><td rowspan="1" colspan="1">
+46.6 (30.23-58.18)
+</td><td rowspan="1" colspan="1">
+&lt;0.001
+</td><td rowspan="1" colspan="1">
+-7.93 to -3.30
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Bradygastria (%)
+</td><td rowspan="1" colspan="1">
+44.4 (28.43-60.60)
+</td><td rowspan="1" colspan="1">
+38.3 (25.00-54.05)
+</td><td rowspan="1" colspan="1">
+&lt;0.001
+</td><td rowspan="1" colspan="1">
+2.61 to 7.98
+</td></tr><tr><td rowspan="1" colspan="1">
+Tachygastria (%)
+</td><td rowspan="1" colspan="1">
+12.0 (5.38-17.20)
+</td><td rowspan="1" colspan="1">
+12.35 (6.42-18.64)
+</td><td rowspan="1" colspan="1">
+0.42
+</td><td rowspan="1" colspan="1">
+-1.705 to 1.20
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+IC-DF
+</td><td rowspan="1" colspan="1">
+0.57 (0.47-0.72)
+</td><td rowspan="1" colspan="1">
+0.54 (0.45-0.64)
+</td><td rowspan="1" colspan="1">
+0.05
+</td><td rowspan="1" colspan="1">
+-0.01 to 0.07
+</td></tr><tr><td rowspan="1" colspan="1">
+IC-DP
+</td><td rowspan="1" colspan="1">
+0.31 (0.22-0.45)
+</td><td rowspan="1" colspan="1">
+0.34 (0.25-0.46)
+</td><td rowspan="1" colspan="1">
+0.003
+</td><td rowspan="1" colspan="1">
+-0.045 to -0.010
+</td></tr></tbody></table></table-wrap><p>Figure <xref rid="FIG2" ref-type="fig">2</xref> shows the preprandial and postprandial gastric rhythm distribution. </p><fig position="anchor" fig-type="figure" id="FIG2" orientation="portrait"><label>Figure 2</label><caption><title>Preprandial and postprandial gastric rhythm distribution in T2DM patients (N = 130)</title><p>Data are expressed as the median percentage (%) of normogastria, bradygastria, and tachygastria across the study participants.</p><p>T2DM, type 2 diabetes mellitus</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="cureus-0018-00000112276-i02.jpg"><?image-name cureus-0018-00000112276-i02.jpg?><?image-size 32227?><?image-md5 664bbe6aef3293158c4bf44c4840605f?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1688?><?image-original-width 3000?><?image-scaled-height 422?><?image-scaled-width 750?><?image-cloudpmc-urn urn:cdn:blobs/d970/13450195/664bbe6aef32/cureus-0018-00000112276-i02.jpg?><?thumb-name cureus-0018-00000112276-i02.gif?><?thumb-size 2769?><?thumb-md5 4aeca51de9b3b9d5835d10a86c904a38?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 142?><?thumb-cloudpmc-urn urn:cdn:blobs/d970/13450195/4aeca51de9b3/cureus-0018-00000112276-i02.gif?></graphic></fig><p>Table <xref rid="TAB3" ref-type="table">3</xref> presents the results of the Spearman correlation analysis. No statistically significant correlation was found between any EGG parameter and either HbA1c or duration of diabetes. This finding was consistent for both the preprandial and postprandial values of DF, DP, normogastria, bradygastria, tachygastria, and PR (all p &gt; 0.05).</p><table-wrap position="float" id="TAB3" orientation="portrait"><label>Table 3</label><caption><title>Spearman rank correlation of EGG parameters with HbA1c and duration of diabetes (N = 130)</title><p>Correlation analysis was performed using the Spearman rank correlation test. Statistical significance was defined as p &lt; 0.05. None of the correlations were statistically significant.</p><p>DF, dominant frequency (mHz); DP, dominant power (mV²/Hz); EGG, electrogastrography; PR, power ratio; rho, Spearman rank correlation coefficient</p></caption><table frame="hsides" rules="groups"><tbody><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+EGG parameter
+</td><td rowspan="1" colspan="1">
+Duration of diabetes (rho)
+</td><td rowspan="1" colspan="1">
+Duration of diabetes (p-value)
+</td><td rowspan="1" colspan="1">
+HbA1c (rho)
+</td><td rowspan="1" colspan="1">
+HbA1c (p-value)
+</td></tr><tr><td rowspan="1" colspan="1">
+Preprandial DF
+</td><td rowspan="1" colspan="1">
+0.055
+</td><td rowspan="1" colspan="1">
+0.536
+</td><td rowspan="1" colspan="1">
+0.162
+</td><td rowspan="1" colspan="1">
+0.066
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Postprandial DF
+</td><td rowspan="1" colspan="1">
+0.04
+</td><td rowspan="1" colspan="1">
+0.656
+</td><td rowspan="1" colspan="1">
+0.102
+</td><td rowspan="1" colspan="1">
+0.248
+</td></tr><tr><td rowspan="1" colspan="1">
+Preprandial DP
+</td><td rowspan="1" colspan="1">
+-0.015
+</td><td rowspan="1" colspan="1">
+0.862
+</td><td rowspan="1" colspan="1">
+0.119
+</td><td rowspan="1" colspan="1">
+0.177
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Postprandial DP
+</td><td rowspan="1" colspan="1">
+-0.003
+</td><td rowspan="1" colspan="1">
+0.97
+</td><td rowspan="1" colspan="1">
+0.103
+</td><td rowspan="1" colspan="1">
+0.246
+</td></tr><tr><td rowspan="1" colspan="1">
+Preprandial normogastria (%)
+</td><td rowspan="1" colspan="1">
+0.056
+</td><td rowspan="1" colspan="1">
+0.53
+</td><td rowspan="1" colspan="1">
+0.036
+</td><td rowspan="1" colspan="1">
+0.688
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Postprandial normogastria (%)
+</td><td rowspan="1" colspan="1">
+-0.016
+</td><td rowspan="1" colspan="1">
+0.857
+</td><td rowspan="1" colspan="1">
+0.11
+</td><td rowspan="1" colspan="1">
+0.212
+</td></tr><tr><td rowspan="1" colspan="1">
+Preprandial tachygastria (%)
+</td><td rowspan="1" colspan="1">
+-0.019
+</td><td rowspan="1" colspan="1">
+0.834
+</td><td rowspan="1" colspan="1">
+0.014
+</td><td rowspan="1" colspan="1">
+0.871
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Postprandial tachygastria (%)
+</td><td rowspan="1" colspan="1">
+0.083
+</td><td rowspan="1" colspan="1">
+0.35
+</td><td rowspan="1" colspan="1">
+-0.066
+</td><td rowspan="1" colspan="1">
+0.453
+</td></tr><tr><td rowspan="1" colspan="1">
+Preprandial bradygastria (%)
+</td><td rowspan="1" colspan="1">
+-0.03
+</td><td rowspan="1" colspan="1">
+0.733
+</td><td rowspan="1" colspan="1">
+0.001
+</td><td rowspan="1" colspan="1">
+0.995
+</td></tr><tr style="background-color:#ccc"><td rowspan="1" colspan="1">
+Postprandial bradygastria (%)
+</td><td rowspan="1" colspan="1">
+-0.005
+</td><td rowspan="1" colspan="1">
+0.958
+</td><td rowspan="1" colspan="1">
+-0.074
+</td><td rowspan="1" colspan="1">
+0.406
+</td></tr><tr><td rowspan="1" colspan="1">
+PR
+</td><td rowspan="1" colspan="1">
+-0.011
+</td><td rowspan="1" colspan="1">
+0.901
+</td><td rowspan="1" colspan="1">
+0.016
+</td><td rowspan="1" colspan="1">
+0.858
+</td></tr></tbody></table></table-wrap></sec><sec sec-type="discussion"><title>Discussion</title><p>Gastric rhythm analysis</p><p>To put the findings of this study into context, it is helpful to consider what has been reported in healthy individuals. Fasting normogastria of 80.38% (95% CI: 76.88-84.04%) and postprandial normogastria of 83.65% have been reported in healthy individuals [<xref rid="REF10" ref-type="bibr">10</xref>], with bradygastria of 9.08% preprandially and 7.70% postprandially, and tachygastria of 6.00% preprandially and 4.87% postprandially [<xref rid="REF10" ref-type="bibr">10</xref>]. In another study, preprandial normogastria of 91.6% and postprandial normogastria of 83.3% were reported in healthy controls, with preprandial bradygastria and tachygastria of 3.5% each [<xref rid="REF5" ref-type="bibr">5</xref>]. Mean preprandial and postprandial normogastria of 87.5% and 90.4%, respectively, have also been reported [<xref rid="REF6" ref-type="bibr">6</xref>]. In patients with T2DM, preprandial and postprandial normogastria of 54.1% and 48.9%, bradygastria of 20.4% and 24.5%, and tachygastria of 17.6% and 22.2%, respectively, have been documented [<xref rid="REF3" ref-type="bibr">3</xref>]. The values observed in the present study were in the same direction but more pronounced (Figure <xref rid="FIG2" ref-type="fig">2</xref>).</p><p>In this cohort, normogastria was only 39.5% preprandially and 46.6% postprandially. Bradygastria was 44.4% preprandially and 38.3% postprandially. Tachygastria was 12.0% preprandially and 12.35% postprandially. Although normogastria and bradygastria showed statistically significant improvement after the meal, the changes were modest and remained well below normal values. Tachygastria did not change significantly after eating (p = 0.42), indicating no postprandial modulation of high-frequency rhythm in this group.</p><p>Taken together, these findings point to substantial impairment of gastric electrical regulation in T2DM. Under normal conditions, eating activates vagal and hormonal pathways that bring the gastric slow-wave frequency toward 3 cpm, reduce dysrhythmias, and coordinate gastric contractions [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF4" ref-type="bibr">4</xref>,<xref rid="REF13" ref-type="bibr">13</xref>]. In the present cohort, these normal postprandial physiological responses appeared to be impaired. The most likely explanation is damage to the autonomic nerve supply of the stomach, reduced vagal tone, and loss of ICC function, all of which disrupt the organized electrical activity required for effective gastric motility [<xref rid="REF13" ref-type="bibr">13</xref>,<xref rid="REF14" ref-type="bibr">14</xref>].</p><p>One notable finding was that 41.5% of participants were completely asymptomatic despite significant AGER on EGG. This finding is clinically relevant because it suggests that a substantial proportion of patients with T2DM have significant gastric electrical dysfunction without recognizable symptoms. Symptom-based screening alone would therefore fail to identify many of these patients.</p><p>DF</p><p>The DF increased from 2.80 cpm (2.13-3.00) preprandially to 3.00 cpm (2.50-3.30) postprandially. This change was statistically significant (p &lt; 0.001). Both values remained within the normal gastric range of 2 to 4 cpm [<xref rid="REF9" ref-type="bibr">9</xref>]. Similar DF values have been reported in healthy individuals. Median fasting and postprandial DF values of 2.90 and 3.03 cpm, respectively, have been documented [<xref rid="REF10" ref-type="bibr">10</xref>]. Mean preprandial and postprandial DF values of 2.7 ± 0.2 cpm and 2.9 ± 0.2 cpm, respectively, have also been reported [<xref rid="REF6" ref-type="bibr">6</xref>]. Median preprandial and postprandial DF values of 2.8 and 3.0 cpm, respectively, have likewise been observed [<xref rid="REF5" ref-type="bibr">5</xref>].</p><p>Thus, the DF observed in patients with T2DM in the present study appears similar to that reported in healthy individuals. However, DF alone may not adequately reflect overall gastric electrical stability. A normal DF does not necessarily indicate normal gastric electrical activity because it represents only the frequency at which maximum spectral power occurs. It provides no information about the proportion of time during which the stomach maintains a normal rhythm [<xref rid="REF7" ref-type="bibr">7</xref>,<xref rid="REF8" ref-type="bibr">8</xref>]. Even when slow waves are generated at a normal frequency, their propagation and stability may be disrupted by conduction abnormalities, ectopic pacemaker activity, or spatial dysrhythmias [<xref rid="REF15" ref-type="bibr">15</xref>]. In T2DM, diabetic autonomic neuropathy (DAN) and ICC damage are likely contributors [<xref rid="REF3" ref-type="bibr">3</xref>]. The markedly reduced normogastria observed in the present study despite a normal DF illustrates this dissociation.</p><p>Instability of gastric electrical rhythm</p><p>The instability of the gastric pacemaker was assessed using IC-DF and IC-DP. IC-DF was 0.57 (IQR: 0.47-0.72) preprandially and 0.54 (IQR: 0.46-0.66) postprandially. IC-DP was 0.31 (IQR: 0.22-0.45) preprandially and 0.34 (IQR: 0.25-0.47) postprandially. These values indicate substantial variability in both the frequency and power of gastric electrical activity.</p><p>The instability coefficient measures how much the DF varies over time. Lower values indicate a stable, well-coordinated rhythm, whereas higher values indicate an irregular and dysrhythmic rhythm [<xref rid="REF7" ref-type="bibr">7</xref>,<xref rid="REF9" ref-type="bibr">9</xref>]. In healthy individuals, IC-DF is low. A preprandial IC-DF of 0.37 ± 0.24 has been reported in healthy controls, compared with 0.60 ± 0.19 preprandially and 0.57 ± 0.21 postprandially in patients with diabetic gastroparesis [<xref rid="REF15" ref-type="bibr">15</xref>]. The values in the present study (0.57 preprandially and 0.54 postprandially) are very close to those reported in diabetic gastroparesis. This suggests a similar degree of pacemaker dysfunction even in patients with T2DM without confirmed gastroparesis.</p><p>These findings also explain the apparent contradiction observed with DF. Although DF remained within the normal range, the elevated IC-DF indicates that this frequency was not maintained consistently [<xref rid="REF8" ref-type="bibr">8</xref>,<xref rid="REF9" ref-type="bibr">9</xref>]. Frequent fluctuations between normal and abnormal rhythm patterns may have occurred. This likely explains why normogastria was only 39.5% preprandially despite a normal DF. Residual ICC may still generate slow waves at near-normal frequencies, but the overall pacemaker network may be disrupted by DAN and microvascular changes, resulting in rhythm instability and poor electromechanical coupling [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF4" ref-type="bibr">4</xref>].</p><p>PR</p><p>When participants were categorized according to PR, 116 (89.2%) had a PR of ≥1, whereas 14 (10.8%) had a PR of &lt;1. Among those with a PR of &lt;1, the mean was 0.55 ± 0.29, and the median was 0.60 (0.28-0.80). Among those with a PR of ≥1, the mean was 2.26 ± 1.30, and the median was 2.0 (1.2-2.7).</p><p>PR is the ratio of postprandial to preprandial DP [<xref rid="REF9" ref-type="bibr">9</xref>]. In healthy individuals, a PR &gt;1 reflects normal postprandial augmentation of gastric electrical activity, which requires intact vagal reflexes and preserved gastric contractile function [<xref rid="REF9" ref-type="bibr">9</xref>]. The 10.8% of participants with a PR &lt;1 showed a blunted postprandial response. This finding is generally associated with delayed gastric emptying, advanced DAN, and ICC dysfunction in T2DM [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF13" ref-type="bibr">13</xref>].</p><p>The more notable finding was that 89.2% of participants had a PR of ≥1 despite a postprandial normogastria of only 46.6%. This suggests that although the electrical activity increased in amplitude after the meal, it remained poorly coordinated. Two mechanisms may explain this observation. First, gastric distension after eating reduces the distance between the stomach and the surface electrodes, which can artificially increase signal amplitude and produce a falsely elevated PR even when gastric contractions are weak [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF9" ref-type="bibr">9</xref>]. Second, EGG reflects total gastric electrical activity rather than coordinated contractions alone [<xref rid="REF9" ref-type="bibr">9</xref>]. In T2DM, meal ingestion may trigger disorganized patterns of bradygastria and tachygastria that increase signal amplitude without producing effective gastric emptying [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF7" ref-type="bibr">7</xref>].</p><p>Thus, a PR &gt;1 in most participants should not be interpreted as evidence of normal gastric function. Rather, it indicates increased electrical amplitude without corresponding improvement in coordination, which is consistent with underlying DAN and ICC dysfunction.</p><p>Relationship with HbA1c and duration of diabetes</p><p>No statistically significant correlation was found between HbA1c and any of the EGG parameters, including normogastria, bradygastria, tachygastria, DF, and PR, in either the preprandial or postprandial state (p &gt; 0.05) [<xref rid="REF3" ref-type="bibr">3</xref>]. Similarly, no significant correlation was found between the duration of diabetes and any EGG parameter [<xref rid="REF3" ref-type="bibr">3</xref>]. These findings suggest that gastric myoelectrical abnormalities may not be closely related to long-term glycemic control or duration of diabetes. However, longitudinal studies are needed to better understand these relationships. It is possible that factors such as DAN and dysfunction of the ICC contribute to these abnormalities, although this hypothesis requires confirmation in prospective studies.</p><p>This is an important finding from a pathophysiological perspective. Once the gastric neuromuscular apparatus has undergone structural damage due to DAN and ICC loss, the resulting electrical instability may persist regardless of current glycemic control or disease duration [<xref rid="REF3" ref-type="bibr">3</xref>,<xref rid="REF4" ref-type="bibr">4</xref>]. Improving glycemic control may not reverse this damage once it has occurred.</p><p>Clinical implications and dietary management</p><p>The EGG findings showed a modest but significant postprandial increase in normogastria and a reduction in bradygastria. This suggests that the gastric pacemaker, although substantially impaired, still retains some responsiveness to a small meal. This observation is consistent with the rationale underlying dietary advice commonly provided for diabetic gastric dysfunction, such as consuming small, frequent meals and avoiding high-fat and high-fiber foods [<xref rid="REF2" ref-type="bibr">2</xref>]. Prospective studies that evaluate dietary interventions alongside gastric emptying measurements are needed to determine whether these strategies improve EGG parameters.</p><p>Limitations</p><p>This study has several limitations. A matched healthy control group was not included; therefore, EGG values were compared with published normative data from previous studies. Differences in ethnicity, methodology, and analytical techniques across studies may limit direct comparisons. Gastric rhythm was assessed using a delta T-based wave-count method rather than power spectral density analysis, which may limit comparability with other EGG studies. As this was a cross-sectional study, causal or temporal relationships between T2DM and gastric myoelectrical abnormalities could not be established. Detailed information regarding medication dosage, duration, and combination therapy was not systematically collected. The most commonly prescribed antidiabetic medications in our clinic were metformin, glimepiride, gliclazide, pioglitazone, repaglinide, and dapagliflozin, and none of the participants were receiving GLP-1 receptor agonists. However, the potential influence of other medications on the EGG findings cannot be completely excluded. Sex-disaggregated analysis of EGG parameters was not performed because of the exploratory nature of the study. Future studies should include matched healthy Indian controls, use power spectral density-based rhythm analysis, examine sex-based differences in gastric myoelectrical activity, and use validated symptom assessment tools such as the GCSI to investigate the relationship between EGG findings and symptom severity.</p></sec><sec sec-type="conclusions"><title>Conclusions</title><p>This study found that abnormal gastric myoelectrical rhythm was present in more than 90% of the patients with T2DM. The main features were reduced normogastria, elevated bradygastria, and unstable pacemaker activity. Instability coefficients were comparable to those reported in diabetic gastroparesis. A substantial proportion of participants were completely asymptomatic, indicating that symptom-based assessment alone is insufficient to detect gastric dysfunction in T2DM. No significant correlation was found between EGG parameters and HbA1c or duration of diabetes. Larger prospective studies incorporating detailed assessment of autonomic neuropathy, medication use, and gastric emptying are required to further investigate these relationships. These findings raise the possibility that factors beyond glycemic control and disease duration contribute to gastric myoelectrical dysfunction. EGG appears to be a useful noninvasive tool for detecting subclinical gastric myoelectrical dysfunction in T2DM, but controlled studies including matched healthy controls and gastric emptying data are needed before any screening recommendations can be made. The modest postprandial improvement in normogastria and bradygastria suggests that small, frequent meals may help reduce GI symptoms in this population.</p></sec></body><back><fn-group content-type="conflict"><title>Disclosures</title><fn fn-type="COI-statement"><p><bold>Human subjects:</bold> Informed consent for treatment and open access publication was obtained or waived by all participants in this study. Institutional Ethics Committee, Gandhi Medical College, Bhopal issued approval 90/IEC/2024.</p><p><bold>Animal subjects:</bold> All authors have confirmed that this study did not involve animal subjects or tissue.</p><p><bold>Conflicts of interest:</bold> In compliance with the ICMJE uniform disclosure form, all authors declare the following:</p><p><bold>Payment/services info:</bold> All authors have declared that no financial support was received from any organization for the submitted work.</p><p><bold>Financial relationships:</bold> All authors have declared that they have no financial relationships at present or within the previous three years with any organizations that might have an interest in the submitted work.</p><p><bold>Other relationships:</bold> All authors have declared that there are no other relationships or activities that could appear to have influenced the submitted work.</p></fn></fn-group><fn-group content-type="other"><title>Author Contributions</title><fn fn-type="other"><p><bold>Concept and design:</bold>  Vivek Bharti, Subodh Pandey, Somnath S. Raghuvanshi</p><p><bold>Acquisition, analysis, or interpretation of data:</bold>  Vivek Bharti, Subodh Pandey, Somnath S. Raghuvanshi, Gourav Raghuwanshi</p><p><bold>Drafting of the manuscript:</bold>  Vivek Bharti, Subodh Pandey, Somnath S. Raghuvanshi, Gourav Raghuwanshi</p><p><bold>Critical review of the manuscript for important intellectual content:</bold>  Vivek Bharti, Subodh Pandey, Somnath S. Raghuvanshi, Gourav Raghuwanshi</p><p><bold>Supervision:</bold>  Subodh Pandey, Somnath S. Raghuvanshi</p></fn></fn-group><ref-list><title>References</title><ref id="REF1"><label>1</label><element-citation publication-type="journal"><article-title>IDF Diabetes Atlas 11th edition 2025: global prevalence and projections for 2050</article-title><source>Nephrol Dial Transplant</source><person-group>
+<name name-style="western"><surname>Duncan</surname><given-names>BB</given-names></name>
+<name name-style="western"><surname>Magliano</surname><given-names>DJ</given-names></name>
+<name name-style="western"><surname>Boyko</surname><given-names>EJ</given-names></name>
+</person-group><fpage>7</fpage><lpage>9</lpage><volume>41</volume><year>2025</year><pub-id pub-id-type="pmid">40874767</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/ndt/gfaf177</pub-id></element-citation></ref><ref id="REF2"><label>2</label><element-citation publication-type="journal"><article-title>Diabetic gastroparesis</article-title><source>Endocr Rev</source><person-group>
+<name name-style="western"><surname>Bharucha</surname><given-names>AE</given-names></name>
+<name name-style="western"><surname>Kudva</surname><given-names>YC</given-names></name>
+<name name-style="western"><surname>Prichard</surname><given-names>DO</given-names></name>
+</person-group><fpage>1318</fpage><lpage>1352</lpage><volume>40</volume><year>2019</year><uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://academic.oup.com/edrv/article-abstract/40/5/1318/5487986">https://academic.oup.com/edrv/article-abstract/40/5/1318/5487986</uri><pub-id pub-id-type="pmid">31081877</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1210/er.2018-00161</pub-id><pub-id pub-id-type="pmcid">PMC6736218</pub-id></element-citation></ref><ref id="REF3"><label>3</label><element-citation publication-type="journal"><article-title>Analysis of gastric electrical rhythm in patients with type 2 diabetes mellitus</article-title><source>Endocrine</source><person-group>
+<name name-style="western"><surname>Wang</surname><given-names>X</given-names></name>
+<name name-style="western"><surname>Ma</surname><given-names>L</given-names></name>
+<name name-style="western"><surname>Jiang</surname><given-names>M</given-names></name>
+<etal/>
+</person-group><fpage>612</fpage><lpage>619</lpage><volume>86</volume><year>2024</year><pub-id pub-id-type="pmid">38861116</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s12020-024-03908-y</pub-id><pub-id pub-id-type="pmcid">PMC11489290</pub-id></element-citation></ref><ref id="REF4"><label>4</label><element-citation publication-type="journal"><article-title>Electrogastrography: methodology, validation and applications</article-title><source>J Neurogastroenterol Motil</source><person-group>
+<name name-style="western"><surname>Yin</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Chen</surname><given-names>JD</given-names></name>
+</person-group><fpage>5</fpage><lpage>17</lpage><volume>19</volume><year>2013</year><pub-id pub-id-type="pmid">23350042</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.5056/jnm.2013.19.1.5</pub-id><pub-id pub-id-type="pmcid">PMC3548127</pub-id></element-citation></ref><ref id="REF5"><label>5</label><element-citation publication-type="journal"><article-title>Electrogastrography in adults and children: the strength, pitfalls, and clinical significance of the cutaneous recording of the gastric electrical activity</article-title><source>Biomed Res Int</source><person-group>
+<name name-style="western"><surname>Riezzo</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Russo</surname><given-names>F</given-names></name>
+<name name-style="western"><surname>Indrio</surname><given-names>F</given-names></name>
+</person-group><fpage>282757</fpage><volume>2013</volume><year>2013</year><pub-id pub-id-type="pmid">23762836</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1155/2013/282757</pub-id><pub-id pub-id-type="pmcid">PMC3677658</pub-id></element-citation></ref><ref id="REF6"><label>6</label><element-citation publication-type="journal"><article-title>Transcutaneous multichannel electrogastrography: normal parameters in a Brazilian population</article-title><source>Arq Gastroenterol</source><person-group>
+<name name-style="western"><surname>Carvalho</surname><given-names>NS</given-names></name>
+<name name-style="western"><surname>Baima</surname><given-names>DC</given-names></name>
+<name name-style="western"><surname>Barbuti</surname><given-names>RC</given-names></name>
+<name name-style="western"><surname>Carvalho</surname><given-names>PJ</given-names></name>
+<name name-style="western"><surname>Rezende Filho</surname><given-names>J</given-names></name>
+<name name-style="western"><surname>Navarro-Rodriguez</surname><given-names>T</given-names></name>
+</person-group><fpage>428</fpage><lpage>433</lpage><volume>57</volume><year>2020</year><pub-id pub-id-type="pmid">33331476</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1590/S0004-2803.202000000-78</pub-id></element-citation></ref><ref id="REF7"><label>7</label><element-citation publication-type="journal"><article-title>Abnormal initiation and conduction of slow-wave activity in gastroparesis, defined by high-resolution electrical mapping</article-title><source>Gastroenterology</source><person-group>
+<name name-style="western"><surname>O'Grady</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Angeli</surname><given-names>TR</given-names></name>
+<name name-style="western"><surname>Du</surname><given-names>P</given-names></name>
+<etal/>
+</person-group><fpage>589</fpage><lpage>598</lpage><volume>143</volume><year>2012</year><pub-id pub-id-type="pmid">22643349</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1053/j.gastro.2012.05.036</pub-id><pub-id pub-id-type="pmcid">PMC3429650</pub-id></element-citation></ref><ref id="REF8"><label>8</label><element-citation publication-type="journal"><article-title>Electrogastrography for psychophysiological research: practical considerations, analysis pipeline, and normative data in a large sample</article-title><source>Psychophysiology</source><person-group>
+<name name-style="western"><surname>Wolpert</surname><given-names>N</given-names></name>
+<name name-style="western"><surname>Rebollo</surname><given-names>I</given-names></name>
+<name name-style="western"><surname>Tallon-Baudry</surname><given-names>C</given-names></name>
+</person-group><fpage>0</fpage><volume>57</volume><year>2020</year><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/psyp.13599</pub-id><pub-id pub-id-type="pmcid">PMC7507207</pub-id><pub-id pub-id-type="pmid">32449806</pub-id></element-citation></ref><ref id="REF9"><label>9</label><element-citation publication-type="journal"><article-title>Electrogastrography: a document prepared by the gastric section of the American Motility Society Clinical GI Motility Testing Task Force</article-title><source>Neurogastroenterol Motil</source><person-group>
+<name name-style="western"><surname>Parkman</surname><given-names>HP</given-names></name>
+<name name-style="western"><surname>Hasler</surname><given-names>WL</given-names></name>
+<name name-style="western"><surname>Barnett</surname><given-names>JL</given-names></name>
+<name name-style="western"><surname>Eaker</surname><given-names>EY</given-names></name>
+</person-group><fpage>89</fpage><lpage>102</lpage><volume>15</volume><year>2003</year><pub-id pub-id-type="pmid">12680908</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1046/j.1365-2982.2003.00396.x</pub-id></element-citation></ref><ref id="REF10"><label>10</label><element-citation publication-type="journal"><article-title>Abnormalities on electrogastrography in nausea and vomiting syndromes: a systematic review, meta-analysis, and comparison to other gastric disorders</article-title><source>Dig Dis Sci</source><person-group>
+<name name-style="western"><surname>Carson</surname><given-names>DA</given-names></name>
+<name name-style="western"><surname>Bhat</surname><given-names>S</given-names></name>
+<name name-style="western"><surname>Hayes</surname><given-names>TC</given-names></name>
+<name name-style="western"><surname>Gharibans</surname><given-names>AA</given-names></name>
+<name name-style="western"><surname>Andrews</surname><given-names>CN</given-names></name>
+<name name-style="western"><surname>O'Grady</surname><given-names>G</given-names></name>
+<name name-style="western"><surname>Varghese</surname><given-names>C</given-names></name>
+</person-group><fpage>773</fpage><lpage>785</lpage><volume>67</volume><year>2022</year><pub-id pub-id-type="pmid">33956280</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s10620-021-07026-x</pub-id></element-citation></ref><ref id="REF11"><label>11</label><element-citation publication-type="journal"><article-title>Prevalence of diabetes in India: a review of IDF Diabetes Atlas 10th Edition</article-title><source>Curr Diabetes Rev</source><person-group>
+<name name-style="western"><surname>Kumar</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Gangwar</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Zargar</surname><given-names>AA</given-names></name>
+<name name-style="western"><surname>Kumar</surname><given-names>R</given-names></name>
+<name name-style="western"><surname>Sharma</surname><given-names>A</given-names></name>
+</person-group><fpage>0</fpage><volume>20</volume><year>2024</year><pub-id pub-id-type="doi" assigning-authority="pmc">10.2174/1573399819666230413094200</pub-id><pub-id pub-id-type="pmid">37069712</pub-id></element-citation></ref><ref id="REF12"><label>12</label><element-citation publication-type="webpage"><article-title>Numiqo Statistics Calculator</article-title><person-group>
+<name name-style="western"><surname>Numiqo</surname><given-names>Team</given-names></name>
+</person-group><year>2026</year><uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://numiqo.com">https://numiqo.com</uri></element-citation></ref><ref id="REF13"><label>13</label><element-citation publication-type="journal"><article-title>Pathophysiology of type 2 diabetes mellitus</article-title><source>Int J Mol Sci</source><person-group>
+<name name-style="western"><surname>Galicia-Garcia</surname><given-names>U</given-names></name>
+<name name-style="western"><surname>Benito-Vicente</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Jebari</surname><given-names>S</given-names></name>
+<etal/>
+</person-group><fpage>6275</fpage><volume>21</volume><year>2020</year><pub-id pub-id-type="pmid">32872570</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3390/ijms21176275</pub-id><pub-id pub-id-type="pmcid">PMC7503727</pub-id></element-citation></ref><ref id="REF14"><label>14</label><element-citation publication-type="journal"><article-title>Diabetic gastroparesis: a review</article-title><source>J Diabetes Complications</source><person-group>
+<name name-style="western"><surname>Nilsson</surname><given-names>PH</given-names></name>
+</person-group><fpage>113</fpage><lpage>122</lpage><volume>10</volume><year>1996</year><pub-id pub-id-type="pmid">8777330</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/1056-8727(96)00001-3</pub-id></element-citation></ref><ref id="REF15"><label>15</label><element-citation publication-type="journal"><article-title>Electrogastrography in patients with functional dyspepsia, joint hypermobility, and diabetic gastroparesis</article-title><source>Turk J Gastroenterol</source><person-group>
+<name name-style="western"><surname>Al Kafee</surname><given-names>A</given-names></name>
+<name name-style="western"><surname>Cilacı</surname><given-names>T</given-names></name>
+<name name-style="western"><surname>Kayar</surname><given-names>Y</given-names></name>
+<name name-style="western"><surname>Akan</surname><given-names>A</given-names></name>
+</person-group><fpage>182</fpage><lpage>189</lpage><volume>33</volume><year>2022</year><pub-id pub-id-type="pmid">35115288</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.5152/tjg.2021.20853</pub-id><pub-id pub-id-type="pmcid">PMC9128354</pub-id></element-citation></ref></ref-list></back></article>

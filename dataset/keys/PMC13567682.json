@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13567682",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a retrospective study of 267 adults with overweight/obesity completing >=2 months of dietitian-led dietary-behavioural care, mean weight loss was 10.45 kg (88% lost >=5%; fat mass -8.70 kg, with moderate lean mass loss -1.72 kg), but only 23.2% maintained >=10% loss for a year and most regained weight (mean +5.38 kg after the active phase).",
+    "direction": "decrease",
+    "hypothesis_supported": "partial",
+    "mechanism": "For weight regain susceptibility, authors cite external literature (adipocyte epigenetic/transcriptional memory, Hinte et al.) rather than testing it; for subgroup differences they speculate on hypertension-related RAAS/endothelial mechanisms.",
+    "null_results": [
+      "No significant differences in intervention effects by type 2 diabetes, PCOS, endometriosis, hypothyroidism, cardiovascular disease, GERD or food intolerance.",
+      "No significant difference between participants with no comorbidities and those with >=1 diagnosed condition in absolute effects (only percentage fat-related effects were larger in those without disease).",
+      "No statistically significant correlation between energy deficit and percentage effect of the strategy.",
+      "Only 23.2% achieved sustained (>=10% for a year) weight loss; most regained.",
+      "Diet-break users lost weight at a similar rate to traditional reduction."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "The average weight loss was 10.45 +/- 7.56 kg... Overall, 88% of patients achieved a weight reduction of 5%. | only 23.2% of participants in the present study achieved long-term success. | an average weight gain of 5.38 +/- 8.62 kg was confirmed.",
+    "hypothesis_supported": "Discussion: 'The intervention met its primary hypothesis: participants achieved statistically significant reductions in body weight and meaningful improvements in body composition.' and 'results of our own studies partially confirm the hypothesis that a patient's clinical profile influences the effectiveness' - but long-term maintenance was poor."
+  },
+  "notes": "CORPUS FLAG: human retrospective clinical study of a dietary-behavioural intervention, labelled in_vivo; no GLP-1R work (GLP-1/GIP agonists mentioned only in discussion of weight regain). Guess: human_clinical (obesity-related, off-topic for GLP-1R). 'partial' chosen because authors say the primary hypothesis was met and the profile hypothesis only partially confirmed, while weight maintenance largely failed. No control group, selection bias (completers only).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:40:02+00:00"
+}

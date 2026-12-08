@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13579429",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a Taiwanese nationwide cohort of patients with type 2 diabetes (106,992 SGLT2i vs 213,984 DPP4i users after matching, mean follow-up 3.5 years), SGLT2i use was not associated with higher overall fracture risk (SHR 1.02, 95% CI 0.98-1.05) or major osteoporotic fractures, while hip fracture risk was lower (SHR 0.89, 95% CI 0.81-0.98).",
+    "direction": "no_change",
+    "hypothesis_supported": "yes",
+    "mechanism": "For the hip-specific finding the authors speculate (hedged) that T2DM preferentially deteriorates cortical bone, which matters more at the hip, and that SGLT2i may mitigate cortical deterioration via better glycaemic control (less AGE accumulation); they call these hypothesis-generating.",
+    "null_results": [
+      "No difference in overall fracture incidence (9.72 vs 9.65 per 1,000 PY; SHR 1.02, 0.98-1.05).",
+      "No difference in osteoporotic fractures, including vertebral and radial fractures.",
+      "Formal interaction tests for hip fracture subgroups (age <65, males <65, DM duration <=3 years, new users) were not significant, i.e. no evidence of effect modification.",
+      "The hip fracture association was no longer statistically significant after Benjamini-Hochberg multiple comparison adjustment.",
+      "IPTW and as-treated sensitivity analyses gave SHRs consistent with primary findings (no change)."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "SGLT2i users did not exhibit a higher incidence of overall fractures compared to DPP4i users... SHR for all fractures was 1.02 (95% CI, 0.98-1.05)... SGLT2i users had a significantly lower risk of hip fracture than DPP4i users, with an SHR of 0.89 (95% CI, 0.81-0.98).",
+    "hypothesis_supported": "'SGLT2i therapy was not associated with an increased risk of overall or major osteoporotic fractures compared with DPP4i therapy.' Safety question answered as hoped; hip finding flagged as possibly chance."
+  },
+  "notes": "CORPUS FLAG: human pharmacoepidemiology cohort (Taiwan NHIRD), labelled in_vivo; compares SGLT2i vs DPP4i, not GLP-1R (GLP-1RA only a covariate). No explicit hypothesis. Direction no_change for the primary overall fracture outcome; the hip fracture decrease is a secondary signal the authors hedge.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:55+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13779019",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In 938 hospitalized Chinese adults with type 2 diabetes (cross-sectional), a higher C-reactive protein-triglyceride glucose index (CTI) was independently associated with prevalent carotid plaque (fully adjusted OR 4.19 per unit; Q4 vs Q1 OR 10.9) and with greater carotid IMT (beta 2.2x10-3 cm), and adding CTI to a base clinical model raised AUC for plaque from 0.737 to 0.820.",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors propose, based on prior literature and without testing, that CTI integrates insulin resistance (TyG) and chronic inflammation (CRP), which jointly drive atherosclerosis via endothelial dysfunction and inflammatory pathways.",
+    "null_results": [
+      "In fully adjusted IMT models, only Q4 (not Q2 or Q3) differed from Q1 (Q2 P=0.844, Q3 P=0.744).",
+      "CTI-IMT association significant in men but not in women, though sex interaction not significant (P=0.144).",
+      "No significant sex interaction for CTI-plaque association (P=0.403).",
+      "When fitted separately, neither TyG index (P=0.095) nor CRP (P=0.287) was significantly associated with carotid IMT.",
+      "In Model 2/3 quartile analyses of IMT, Q3 association lost significance after adjustment."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "high"
+  },
+  "evidence": {
+    "primary_finding": "Higher CTI levels were associated with higher odds of prevalent carotid plaque across all three models... each unit increase in CTI was associated with a 4.189-fold higher odds of prevalent carotid plaque (OR = 4.189, 95% CI: 3.281 - 5.744, P<0.001). | CTI was positively associated with carotid IMT across all three models.",
+    "hypothesis_supported": "Conclusion: 'higher CTI levels were associated with prevalent carotid plaque and greater carotid IMT in hospitalized patients with T2DM. Adding CTI to the conventional clinical model improved discrimination of prevalent plaque.' No explicit hypothesis; objective was to investigate the association."
+  },
+  "notes": "CORPUS FLAG: human cross-sectional biomarker study (CTI and carotid atherosclerosis in T2DM, China), labelled in_vivo; not GLP-1R research (GLP-1RA only mentioned as too few users to adjust for). Off_topic. Plaque association is strong, IMT association modest; I foregrounded plaque as the authors do first. Direction 'increase' refers to odds of plaque/IMT with higher CTI.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:40:05+00:00"
+}

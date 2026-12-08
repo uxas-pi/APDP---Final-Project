@@ -1,0 +1,18 @@
+PMC12309489  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     4p  title
+  CONTEXT    Methods                                         15p  title
+  ANSWER     Results                                         26p  title
+  ANSWER     Discussion                                      11p  title
+  UNMATCHED  CRediT authorship contribution statement         1p  no rule
+  DROP       Declaration of competing interest                1p  drop-pattern
+  DROP       Acknowledgements                                 1p  sec-type=ack
+  DROP       Footnotes                                        1p  sec-type=fn-group
+  DROP       Supplementary data                               1p  drop-pattern
+  DROP       Data availability                                1p  drop-pattern
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  1p  sec-type=associated-data
+
+context 1583w / answers 7525w
+
+LEAK FLAGS (1):
+  [p-value] Differences were considered statistically significant when p < 0.05.

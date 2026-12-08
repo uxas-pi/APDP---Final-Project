@@ -1,0 +1,20 @@
+PMC11050147  splitter v1.1  [in_vivo]
+  CONTEXT    1. Introduction                                  5p  title
+  CONTEXT    2. Materials and Methods                         6p  title
+  ANSWER     3. Results                                      11p  title
+  ANSWER     4. Discussion                                    8p  title
+  DROP       Supplementary Materials                          1p  drop-pattern
+  DROP       Author Contributions                             1p  drop-pattern
+  DROP       Institutional Review Board Statement             1p  drop-pattern
+  DROP       Informed Consent Statement                       1p  drop-pattern
+  DROP       Data Availability Statement                      1p  drop-pattern
+  DROP       Conflicts of Interest                            1p  drop-pattern
+  DROP       Funding Statement                                1p  drop-pattern
+  DROP       Footnotes                                        1p  sec-type=fn-group
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  1p  sec-type=associated-data
+
+context 1036w / answers 1792w
+
+LEAK FLAGS (1):
+  [p-value] Statistical significance was set at p < 0.05.

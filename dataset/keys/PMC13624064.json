@@ -1,0 +1,28 @@
+{
+  "paper_id": "PMC13624064",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a cross-sectional UK/Ireland health-screening cohort of 14,848 adults (median age 42), elevated Lp(a) (>125 nmol/L) was present in 18.0%, but 89% of these had estimated QRISK3 <10%, so 16% of the whole cohort had elevated Lp(a) despite low QRISK3 risk, showing limited concordance between Lp(a) and QRISK3 stratification.",
+    "direction": "not_applicable",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors attribute the discordance to QRISK3 estimating 10-year risk driven by age and traditional risk factors whereas Lp(a) is a genetically determined, lifelong risk trait present in otherwise healthy younger adults.",
+    "null_results": [
+      "No significant association of Lp(a) category with smoking status, systolic blood pressure, diabetes, atrial fibrillation, chronic kidney disease, rheumatoid arthritis, migraine, or severe mental illness.",
+      "Absolute differences in median QRISK3 across Lp(a) categories were modest (1.4% vs 1.4% vs 1.8%)."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "medium",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Of individuals with elevated Lp(a) concentrations, 11% (299/2,670) also had a QRISK3 score >=10%, while 89% (2,371/2,670) remained below ... Consequently, 16.0% (2,371/14,848) of the entire study population exhibited elevated Lp(a) levels despite being categorised as low cardiovascular risk.",
+    "hypothesis_supported": "These findings highlight a substantial discrepancy between Lp(a)-based risk identification and conventional cardiovascular risk assessment using QRISK3. No explicit hypothesis stated."
+  },
+  "notes": "CORPUS FLAG: human cross-sectional lipoprotein(a) vs QRISK3 screening study, labelled in_vivo; not GLP-1R/diabetes/obesity (GLP-1RA mentioned once in discussion regarding a separate TriNetX study). Direction is not_applicable (concordance, not a magnitude change); the primary quantitative finding is discordance. No hypothesis stated, so hypothesis_supported judgement-based. Note results text says QRISK3 medians 'increased progressively' though 1.4% vs 1.4%.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:59+00:00"
+}

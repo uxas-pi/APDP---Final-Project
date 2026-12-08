@@ -1,0 +1,136 @@
+{
+  "total_processed": 85,
+  "direction_distribution": {
+    "decrease": 28,
+    "mixed": 23,
+    "increase": 24,
+    "not_applicable": 6,
+    "no_change": 4
+  },
+  "hypothesis_supported_distribution": {
+    "yes": 63,
+    "partial": 20,
+    "no": 2
+  },
+  "papers_with_nonempty_null_results": 82,
+  "papers_with_any_low_confidence": {
+    "PMC10895206": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC10902360": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC11141390": [
+      "direction"
+    ],
+    "PMC11166981": [
+      "direction"
+    ],
+    "PMC11331595": [
+      "direction"
+    ],
+    "PMC11512577": [
+      "hypothesis_supported"
+    ],
+    "PMC11604790": [
+      "direction"
+    ],
+    "PMC11743228": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC12515777": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC12623517": [
+      "hypothesis_supported"
+    ],
+    "PMC12719451": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC12785528": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC12947705": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC13075421": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC13154782": [
+      "hypothesis_supported"
+    ],
+    "PMC13214653": [
+      "hypothesis_supported"
+    ],
+    "PMC13238581": [
+      "direction"
+    ],
+    "PMC13246070": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC13260334": [
+      "hypothesis_supported"
+    ],
+    "PMC13264433": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC13448856": [
+      "direction"
+    ],
+    "PMC13450195": [
+      "hypothesis_supported"
+    ],
+    "PMC13538733": [
+      "hypothesis_supported"
+    ],
+    "PMC13652385": [
+      "hypothesis_supported"
+    ],
+    "PMC13657611": [
+      "hypothesis_supported"
+    ],
+    "PMC13707026": [
+      "direction"
+    ],
+    "PMC13714661": [
+      "direction",
+      "hypothesis_supported"
+    ],
+    "PMC13745121": [
+      "hypothesis_supported"
+    ]
+  },
+  "count_by_category_given": {
+    "in_vivo": 75,
+    "cell_mech": 7,
+    "structural": 3
+  },
+  "count_by_corpus_category_guess": {
+    "human_clinical": 44,
+    "off_topic": 28,
+    "animal_in_vivo": 10,
+    "in_silico": 2,
+    "cell_mechanism": 1
+  },
+  "given_vs_guess": {
+    "in_vivo -> human_clinical": 38,
+    "in_vivo -> off_topic": 24,
+    "in_vivo -> animal_in_vivo": 10,
+    "in_vivo -> in_silico": 2,
+    "cell_mech -> human_clinical": 3,
+    "cell_mech -> off_topic": 4,
+    "in_vivo -> cell_mechanism": 1,
+    "structural -> human_clinical": 3
+  },
+  "generated_at": "2026-12-08T17:40:34+00:00"
+}

@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC13745121",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In 942 patients undergoing catheter ablation for atrial fibrillation (single-center, Japan-type Asian cohort), higher KDIGO CKD risk category (using dipstick-predicted UACR) was associated with higher heart failure hospitalization (adjusted subdistribution HR 2.66, 95% CI 1.36-5.18 for high vs low risk) and higher crude 1-year arrhythmia recurrence, but the recurrence association was not significant after adjustment; kidney-protective therapy such as SGLT2i was used inconsistently across risk strata.",
+    "direction": "increase",
+    "hypothesis_supported": "partial",
+    "mechanism": null,
+    "null_results": [
+      "Association between CKD risk category and 1-year arrhythmia recurrence was not significant after multivariable adjustment (ORs 0.92, 1.08, 1.52 for moderate, high, very high vs low).",
+      "HF hospitalization: adjusted HR not significant for moderate (0.99) or very high risk (1.71, CI 0.68-4.35) groups vs low risk.",
+      "Intensity of guideline-directed therapy in the high-risk group was broadly similar to the moderate-risk group despite higher HF risk."
+    ],
+    "unexpected": "HF hospitalization risk rose abruptly from moderate (1.90/100 PY) to high risk (7.74/100 PY), and very-high-risk adjusted HR was not higher than high-risk; authors offer explanations (established AF cardiovascular disease, under-implemented therapy) rather than calling it surprising."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "medium",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "In patients undergoing catheter ablation for AF, the KDIGO CKD risk classification, supported by simple urinalysis, identified substantial kidney involvement and a sharp increase in HF risk in the high-risk category. | the adjusted subdistribution HRs for HF hospitalization were 0.99 (moderate), 2.66 (high), 1.71 (very high; CI 0.68-4.35).",
+    "hypothesis_supported": "Our data support the utility of the KDIGO CKD risk classification in stratifying the risk of postdischarge hospitalization for HF, and crude arrhythmia recurrence rates also differed across categories. (No explicit hypothesis; recurrence association lost after adjustment.)"
+  },
+  "notes": "CORPUS FLAG: human retrospective AF-ablation cohort; off_topic for GLP-1R (SGLT2i/CKD focus; no GLP-1R content in the results/discussion provided). Multiple co-equal findings (CKD risk distribution, HF hospitalization, recurrence, CKM multimorbidity, treatment implementation); the foregrounded conclusion (HF risk and variable therapy implementation) used. Direction 'increase' refers to HF hospitalization with rising CKD risk, though not monotonic. No stated hypothesis; hypothesis_supported is a judgement call.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:47+00:00"
+}

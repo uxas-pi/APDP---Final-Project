@@ -1,0 +1,30 @@
+{
+  "paper_id": "PMC13590930",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a TriNetX target-trial emulation of 1,320 propensity-matched adults with mild cognitive impairment and type 2 diabetes, initiating GLP-1 RAs versus DPP4 inhibitors was associated with lower risk of dementia or Alzheimer's disease (HR 0.74, 95% CI 0.57-0.95; absolute risk difference -4.9% at 3.9 years; NNT 21, 95% CI 11-234).",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors suggest indirect mechanisms (cardiovascular, kidney, glycemic, adiposity, blood pressure effects) may explain most of the effect, with systemic or CNS anti-inflammatory effects possibly contributing; direct neural effects cannot be ruled out. Not tested in this study.",
+    "null_results": [
+      "GLP-1 RA vs SGLT2i: no significant difference in dementia/AD risk (HR 0.88, 0.70-1.11).",
+      "SGLT2i vs DPP4i: no significant difference (HR 1.03, 0.78-1.34).",
+      "Negative control outcome (upper respiratory tract infection) did not differ between GLP-1 RA and DPP4i.",
+      "Most baseline subgroups did not reach separate statistical significance, although direction was the same."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "The main composite outcome of onset of dementia or AD occurred among 101 and 132 of the participants in the GLP-1 RA and DPP4i groups, respectively (HR of 0.74 [95% CI: 0.57 to 0.95]). | initiation of GLP-1 RAs versus DPP4i was associated with a lower risk of dementia onset during a mean follow-up of 3.9 years.",
+    "hypothesis_supported": "These hypothesis-generating data support conducting a dedicated randomized controlled clinical trial ... findings should not be viewed as confirmatory and require validation. (Hypothesis-generating; EVOKE RCT of semaglutide was negative, which authors discuss.)"
+  },
+  "notes": "CORPUS FLAG: human retrospective EHR cohort (TriNetX) labelled in_vivo; relevant to GLP-1 RA but not animal/mechanistic. The authors explicitly label results hypothesis-generating; hypothesis_supported=yes reflects the observed association only, medium confidence. Wide NNT CI and residual BMI imbalance noted.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:38+00:00"
+}

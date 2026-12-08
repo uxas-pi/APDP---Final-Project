@@ -1,0 +1,35 @@
+{
+  "paper_id": "PMC12198008",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "animal_in_vivo",
+  "slots": {
+    "primary_finding": "In diet-induced obese mice, a GIPR-antagonist antibody/GLP-1 peptide-antibody conjugate (mGIPR-Ab/GLP-1) produced large weight loss (e.g. ~20% in Gipr-floxed controls), but the effect was significantly blunted in neuron-specific CNS Gipr KO mice (12% loss) and CNS Glp1r KO mice (9% vs 16% loss), showing both CNS GIPR and CNS GLP-1R are needed for the full effect; the conjugate reaches the brain via circumventricular organs.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "The conjugate accesses the CNS through circumventricular organs (notably area postrema), acts on CNS GIPR and GLP-1R with additive effects, and activates downstream appetite-regulating brain regions (c-Fos in NTS, parabrachial, central amygdala), reducing food intake and body weight.",
+    "null_results": [
+      "Central (ICV) and systemic (IP) mGIPR-Ab gave similar weight loss and food intake reduction; whole-brain exposure did not differ significantly between routes.",
+      "mGIPR-Ab had no effect on fat mass, lean mass, adipose weights, liver mass, blood glucose or insulin in either genotype (Giprfl/fl or GiprSyn-/-).",
+      "In GiprSyn-/- mice the weight and food-intake reductions from mGIPR-Ab were absent.",
+      "CNS GIPR KO mice showed no significant differences in plasma total cholesterol, triglycerides, HDL, LDL, leptin, adiponectin, resistin or IL-6 vs controls.",
+      "The potentiating effect of combining dulaglutide with mGIPR-Ab was absent in GiprSyn-/- mice.",
+      "mGIPR-Ab/P1 did not reduce epididymal or liver weight in Glp1rfl/fl or Glp1rWnt1-/- mice; in females it produced no differences in fat mass, inguinal/gonadal WAT or liver weight in either genotype.",
+      "No DEGs in inguinal WAT or liver between vehicle-treated Glp1rWnt1-/- and Glp1rfl/fl mice.",
+      "In the area postrema, mGIPR-Ab/P3 followed by DA-GIP gave only a non-significant decrease in c-Fos+ cells.",
+      "No sex difference in percent weight loss in CNS GLP-1R KO mice treated with mGIPR-Ab/P1."
+    ],
+    "unexpected": "Dulaglutide alone produced even greater weight loss in CNS Gipr KO mice; both central GIPR antagonism and (in prior literature) central GIPR agonism reduce body weight (authors call this 'intriguing'); c-Fos was activated in many regions that do not express Gipr or Glp1r despite conjugate localising mainly to CVOs; large antibody (>150 kD) reaching the CNS."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Our findings show that both CNS Gipr and Glp1r expression are essential for the full body weight loss effects of mGIPR-Ab/GLP-1 peptide-antibody conjugates in mice. | mGIPR-Ab/P1-treated GiprSyn-/- mice only lost 12% of their body weight... vs 20% in Giprfl/fl.",
+    "hypothesis_supported": "'We demonstrate that mGIPR-Ab/GLP-1 peptide-antibody conjugates act on CNS GIP and GLP-1 receptors via CVOs to activate neural pathways, enabling the reduction of food intake and weight loss in obese mice.' No formal hypothesis; the mechanistic question was answered affirmatively."
+  },
+  "notes": "Animal in vivo (mouse), consistent with given category. Many co-equal findings (ICV vs IP dosing, CNS Gipr KO, CNS Glp1r KO, transcriptomics, CVO access/c-Fos); the foregrounded one (both CNS receptors needed, access via CVOs) was chosen. Hypothesis_supported is a judgement call since no explicit hypothesis. Authors acknowledge KO mice are leaner (smaller weight-loss window), mostly male mice, and Wnt1-Cre also targets enteric neurons.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:04+00:00"
+}

@@ -1,0 +1,21 @@
+PMC13214653  splitter v1.1  [in_vivo]
+  CONTEXT    1. Introduction                                  4p  title
+  CONTEXT    2. Materials and Methods                        19p  title
+  ANSWER     3. Results                                      35p  title
+  ANSWER     4. Discussion                                   11p  title
+  ANSWER     5. Conclusions                                   1p  title
+  DROP       Supplementary Materials                          1p  drop-pattern
+  DROP       Author Contributions                             1p  drop-pattern
+  DROP       Institutional Review Board Statement             1p  drop-pattern
+  DROP       Informed Consent Statement                       1p  drop-pattern
+  DROP       Data Availability Statement                      1p  drop-pattern
+  DROP       Conflicts of Interest                            1p  drop-pattern
+  DROP       Funding Statement                                1p  drop-pattern
+  DROP       Footnotes                                        1p  sec-type=fn-group
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  1p  sec-type=associated-data
+
+context 1509w / answers 5182w
+
+LEAK FLAGS (1):
+  [p-value] Statistical significance was defined as two-sided p < 0.05.

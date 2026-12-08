@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC12228252",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a retrospective multicentre cohort of Chinese patients with T2DM and CKD (propensity-matched n=168) and an NHANES cohort, lower dietary protein intake estimated from the serum urea/creatinine ratio (DPIsUCR <0.8 g/kg/d) was associated with lower risk of the composite renal/cardiovascular endpoint than DPIsUCR >1.0 (adjusted risk reduced 54%; 63% after PSM), with benefit strongest in CKD stage 3-4.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors cite (from prior literature) reduced renal metabolic load, lower proteinuria, slowed tubulointerstitial fibrosis, anti-inflammatory effects and improved metabolism/vascular health as mechanisms of low-protein diet; not tested here.",
+    "null_results": [
+      "In NHANES CKD patients with diabetes, the survival curve of the restricted-protein group appeared better but the difference did not reach statistical significance.",
+      "Baseline renoprotective drug use (RASi, SGLT2i, MRA, GLP-1 analogues) did not differ significantly between CKD stages 1-3 and stage 4 (all p>0.05).",
+      "Before matching, DPIsUCR >1.0 subgroup HR 1.48 had 95% CI 0.91-2.41 (crossing 1) while p reported <0.001 (internal inconsistency in text)."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "high"
+  },
+  "evidence": {
+    "primary_finding": "Conclusion: 'a restricted protein diet (DPIsUCR <= 1.0 g/kg d) contributes to improved prognosis in patients of T2DM with CKD as well as community population (the NHANES cohort). In particular population at CKD stages 3-4 of T2DM, strict protein restriction (DPIsUCR < 0.8 g/kg d) significantly improves prognosis.'",
+    "hypothesis_supported": "'we provide strong evidence that long-term protein restriction is associated with improved outcomes... DPIsUCR < 1.0 g/kg d is associated with a reduced risk of composite endpoints in patients of T2DM with CKD as well as those from NHANES.' No explicit hypothesis stated; aim implied."
+  },
+  "notes": "CORPUS FLAG: human retrospective cohort (diabetic kidney disease, dietary protein), labelled in_vivo; not GLP-1R pharmacology (GLP-1 analogues only a listed co-medication). Diabetes-related so not off_topic. Composite endpoint decreased with low protein intake. Associational, not causal. Results text contains an inconsistency (HR 1.48 CI 0.91-2.41 with p<0.001); authors' language 'strong evidence' is stronger than a retrospective design supports. The stringent threshold differs across texts (<0.8 vs <=1.0).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:57+00:00"
+}

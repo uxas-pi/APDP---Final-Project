@@ -1,0 +1,18 @@
+PMC12006591  splitter v1.1  [in_vivo]
+  ANSWER     Key Summary Points                               0p  title
+  UNMATCHED  Digital Features                                 1p  no rule
+  CONTEXT    Introduction                                     4p  title
+  UNMATCHED  Finerenone in CKD Associated with T2DM          88p  no rule
+  UNMATCHED  The Role of the Diabetes Educator in CKD Assoc   7p  no rule
+  UNMATCHED  Diabetes Educator: Patient Author Perspective    7p  no rule
+  ANSWER     Conclusions                                      1p  title
+  DROP       Acknowledgments                                  2p  sec-type=ack
+  DROP       Author Contributions                             1p  drop-pattern
+  DROP       Funding                                          1p  drop-pattern
+  DROP       Declarations                                     2p  drop-pattern
+  DROP       References                                       0p  sec-type=ref-list
+
+context 98w / answers 252w
+PROBLEMS: too short (350w), context too thin (98w)
+
+LEAK FLAGS (0):

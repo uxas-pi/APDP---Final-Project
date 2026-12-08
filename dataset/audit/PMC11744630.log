@@ -1,0 +1,14 @@
+PMC11744630  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     5p  title
+  CONTEXT    Methods                                          9p  title
+  ANSWER     Results                                         16p  title
+  ANSWER     Discussion                                       6p  title
+  ANSWER     Conclusion                                       1p  title
+  DROP       Supplemental Material                           13p  drop-pattern
+  DROP       Footnotes                                       22p  sec-type=fn-group
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                 13p  sec-type=associated-data
+
+context 1687w / answers 1964w
+
+LEAK FLAGS (0):

@@ -1,0 +1,28 @@
+{
+  "paper_id": "PMC13264433",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a UF Health EHR-Medicare linked cohort of ~12,895 older adults with T2D (2013-2020), EHR data alone had limited completeness (about 38% of Medicare encounters, 68% of deaths, GLD classes mostly below 60%) and poor accuracy for incident diagnoses and incident glucose-lowering drug use, though demographics, prevalent T2D and plausibility were high; linkage to claims improved completeness and accuracy.",
+    "direction": "mixed",
+    "hypothesis_supported": "yes",
+    "mechanism": null,
+    "null_results": [
+      "Sex matched perfectly and T2D prevalence had 100% accuracy (no discrepancy with Medicare).",
+      "Incident SGLT2i use was comparable between EHR and Medicare cohorts (37.2% vs 37.6%, P=.41)."
+    ],
+    "unexpected": "EHR-Medicare linked cohort had higher incidence rates of several conditions than national Medicare despite lower prevalence, which authors say possibly reflects documentation or detection differences."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "low",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "Overall, the UF Health EHR alone exhibited lower completeness compared to Medicare claims, particularly for mortality (68.2%), encounters (38%-42%)... low accuracy for incident clinical conditions (eg, HTN: 7.9%, CKD: 20.2%) and incident GLD use (34.1% to 64.4%). | After linking EHR and claims data, the EHR-claims linked data had complete capture (100%).",
+    "hypothesis_supported": "Conclusion: 'While EHRs offer detailed clinical information, they present notable challenges in data quality assurance... Linkage to external data sources ... can enhance data completeness'. No hypothesis stated."
+  },
+  "notes": "CORPUS FLAG: human health-informatics data-quality study (EHR vs Medicare claims in T2D), labelled in_vivo; GLP-1RA appears only as one of several drug classes in completeness/accuracy metrics. Not pharmacology. No hypothesis, so hypothesis_supported is a judgement call; direction 'mixed' (high for demographics/prevalent, low for incident/completeness) is also a judgement call.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:41+00:00"
+}

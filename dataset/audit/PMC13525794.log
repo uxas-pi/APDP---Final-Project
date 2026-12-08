@@ -1,0 +1,9 @@
+PMC13525794  splitter v1.1  [in_vivo]
+  UNMATCHED  Dear editor                                      9p  no rule
+  DROP       Disclosure                                       1p  drop-pattern
+  DROP       References                                       0p  sec-type=ref-list
+
+context 0w / answers 0w
+PROBLEMS: too short (0w), no context sections, no answer sections, context too thin (0w)
+
+LEAK FLAGS (0):

@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC13260334",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "A FAERS pharmacovigilance analysis (2015Q4-2025Q3) of canagliflozin, dapagliflozin and empagliflozin found neuropsychiatric events made up 7.82% (11,071) of 141,555 reports, with disproportionality signals shared across the class (diabetic neuropathy, chronic polyneuropathies, CNS vascular disorders) plus drug- and indication-specific signals (e.g., dapagliflozin in cardiovascular and non-diabetic populations).",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "No mechanism tested; authors only suggest a 'potential class-wide effect related to the pharmacological mechanism' and that drug-specific differences may reflect chemical structure, target selectivity and off-target effects.",
+    "null_results": [
+      "No positive neuropsychiatric signals at HLGT level for empagliflozin or canagliflozin in the diabetes population, nor for dapagliflozin in the kidney disease population.",
+      "Severe outcomes such as death and disability accounted for <5% of reports (non-serious outcomes dominated).",
+      "Many onset times unknown or missing."
+    ],
+    "unexpected": "Authors flag 'contradictory signals' across drugs/populations; all signals described as exploratory not causal. Dapagliflozin had 71.0% of reports under non-diabetes 'other' indications."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "medium",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "'the cumulative number of neuropsychiatric adverse reactions was 11,071, accounting for 7.82% of the total AEs.' | 'diabetic neuropathy emerged as a common key positive signal, meeting the strict positive signal criteria for all three drugs'.",
+    "hypothesis_supported": "Aim was exploratory: 'all three SGLT2 inhibitors have varying degrees of risk of neuropsychiatric adverse events ... all identified neuropsychiatric events represent exploratory safety signals instead of confirmed causal risks.'"
+  },
+  "notes": "CORPUS FLAG: human pharmacovigilance (FAERS database) study, labelled in_vivo; about SGLT2 inhibitors, not GLP-1R (off_topic). No hypothesis is stated; hypothesis_supported 'yes' is weak judgement (aim to characterise signals was met, but authors emphasise findings are exploratory) - low confidence. Direction 'increase' is shorthand for positive disproportionality signals; mixed signals across drugs/populations. Table 3 indication percentages in the text (93.4, 27.5, 83.5%) appear inconsistent with 71.0% 'other' for dapagliflozin - possible text/extraction oddity, not resolved.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:23+00:00"
+}

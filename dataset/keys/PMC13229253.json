@@ -1,0 +1,30 @@
+{
+  "paper_id": "PMC13229253",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a single-arm study of 63 patients with type 2 diabetes and MASLD (grade II+ steatosis) on metformin/sulfonylurea, six months of dapagliflozin 10 mg/day reduced MRI liver fat from 29.47% to 26.77% (absolute -2.7%, relative -9.17%), liver stiffness (5.99 to 5.15 kPa), visceral adipose tissue (-25% mass, -35% volume), FIB-4, weight and glycaemic measures.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors propose glycosuria-induced caloric loss and improved insulin sensitivity, shifting to fatty-acid oxidation, reduced ChREBP/SREBP-1c lipogenesis and relative glucagon increase; liver stiffness reduction via anti-inflammatory/antioxidant effects, gut-liver axis, lower uric acid and ketone-mediated reduced CD8+ T-cell activity. These are drawn from literature rather than tested here (only VAT change correlated with liver fat change).",
+    "null_results": [
+      "Change in liver fat was not correlated with change in HbA1c (r=0.002), FPG (r=0.016), PPG (r=-0.015).",
+      "No significant correlation between change in body weight and change in liver fat (r=0.009, P=0.944).",
+      "Only 16 of 63 (25.4%) met the >=10% liver fat reduction responder criterion; 47 (74.6%) were non-responders.",
+      "Absolute liver fat reduction (2.7%) was smaller than in previous dapagliflozin studies."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "dapagliflozin 10 mg daily for six months resulted in significant reductions in liver fat, VAT, body fat, and FIB-4 index... also a significant decrease in liver stiffness. | MRI-derived liver fat significantly decreased from 29.47% +/- 2.18% to 26.77% +/- 2.11%.",
+    "hypothesis_supported": "Conclusion: 'dapagliflozin significantly reduces liver fat, visceral adipose tissue, and liver stiffness in patients with T2DM and MASLD.' No explicit hypothesis; no control group (stated limitation)."
+  },
+  "notes": "CORPUS FLAG: human single-arm clinical study of an SGLT2 inhibitor (dapagliflozin), labelled in_vivo; not GLP-1R. Guess: human_clinical (off-topic for GLP-1R but diabetes-related). Stated limitations: no control group, non-invasive fibrosis measures, arbitrary LSM responder cutoff. 'yes' is a judgement call since no hypothesis is stated and 3/4 patients missed the liver fat responder threshold.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:42+00:00"
+}

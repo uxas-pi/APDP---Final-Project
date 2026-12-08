@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC12455813",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In 18,158 NHANES adults with CKM syndrome stages 0-3 (validated in 5,695 CHARLS participants), a higher TyG-ABSI index (triglyceride-glucose x body shape index) was associated with higher mortality (each 1 SD: +22.6% all-cause, +37.7% CVD; Q4 vs Q1 HR 2.07 and 3.64) and outperformed other TyG-based indices for long-term mortality prediction (C-index ~0.70).",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Estimated pulse wave velocity (ePWV, ~16.5% of effect) and systemic inflammation response index (SIRI, ~3.7%) partially mediate the TyG-ABSI-mortality association, reflecting insulin resistance and visceral adiposity.",
+    "null_results": [
+      "The TyG-ABSI association with CVD mortality was not statistically significant in males (subgroup).",
+      "In participants >=60 years the CVD mortality HR (1.182, 95% CI 0.996-1.403) reached only nominal significance.",
+      "Authors note small separation across middle quartiles (Q2-Q3) before a steeper rise in Q4."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "high"
+  },
+  "evidence": {
+    "primary_finding": "Each 1 SD increase in TyG-ABSI was associated with a 22.6% higher all-cause mortality and a 37.7% higher cardiovascular mortality; ... TyG-ABSI outperformed other TyG-related indices in predicting long-term mortality.",
+    "hypothesis_supported": "'This study demonstrates that TyG-ABSI is a valuable predictor of both all-cause and cardiovascular-specific mortality in individuals with stage 0-3 CKM syndrome.' No explicit hypothesis, but aim met."
+  },
+  "notes": "CORPUS FLAG: human epidemiological cohort (NHANES/CHARLS) on a surrogate index and mortality, labelled in_vivo; not about GLP-1R. GLP-1 RA appears only as a sensitivity-analysis covariate and in discussion of interventions. Guess: off_topic. Results contain large table dumps; narrative text used. The discussion's mechanism for mediators is statistical mediation, flagged as cross-sectional by authors.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:10+00:00"
+}

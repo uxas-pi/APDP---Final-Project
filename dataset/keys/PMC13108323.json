@@ -1,0 +1,30 @@
+{
+  "paper_id": "PMC13108323",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In the prospective Kailuan cohort (44,773 adults, median 12.04 years follow-up, 1018 HF events), higher cumulative cardiometabolic index (Cum-CMI) was associated with increased incident heart failure risk (fully adjusted HR vs Q1: 1.18 [0.95-1.50], 1.32 [1.05-1.65], 1.40 [1.11-1.76] for Q2-Q4), more pronounced in people with diabetes.",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors speculate CMI reflects insulin resistance/dyslipidaemia causing myocardial lipotoxicity, mitochondrial dysfunction and impaired cardiac energy metabolism, while stating the mechanism 'remains unclear'; diabetes may amplify the effect via insulin resistance, lipid abnormalities, inflammation and oxidative stress.",
+    "null_results": [
+      "Q2 vs Q1 HR was not significant (1.18, 95% CI 0.95-1.50).",
+      "No significant interaction between Cum-CMI and age, sex or hypertension (only diabetes interaction significant).",
+      "Cum-CMI discriminatory ability was modest (AUC 0.68); incremental C-index gain was small (0.7981 vs 0.7926) and IDI was 0.000083.",
+      "Results did not materially change after excluding early HF events, medication users, adjusting for CMI in 2006/2010, or Fine-Gray competing-risk modelling (robustness, not an effect)."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "'the fully adjusted hazard ratios (HRs)... for groups Q2-Q4 compared with Q1 were 1.18 (0.95, 1.50), 1.32 (1.05, 1.65), and 1.40 (1.11, 1.76)'; Conclusion: 'cumulative exposure to elevated CMI is associated with an increased risk of HF.'",
+    "hypothesis_supported": "'we found that a high Cum-CMI was associated with an increased risk of HF, independent of baseline CMI.' No explicit hypothesis stated; association confirmed, though Q2 non-significant and predictive gain modest."
+  },
+  "notes": "OFF-TOPIC: human prospective epidemiology (cardiometabolic index and heart failure, Kailuan cohort), labelled in_vivo; not GLP-1R. GLP-1RA (semaglutide, tirzepatide) mentioned only once in the discussion as context. Diabetes appears only as an effect modifier, so it is only marginally diabetes/obesity-related (CMI includes waist-to-height ratio, TG, HDL-C).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:20+00:00"
+}

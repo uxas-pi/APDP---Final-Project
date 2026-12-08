@@ -1,0 +1,15 @@
+PMC13651485  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     2p  title
+  CONTEXT    Materials and methods                            1p  title
+  ANSWER     Results                                          9p  title
+  ANSWER     Discussion                                       5p  title
+  DROP       Abbreviations                                    1p  drop-pattern
+  UNMATCHED  Authors’ contributions                           1p  no rule
+  DROP       Data availability                                1p  sec-type=data-availability
+  UNMATCHED  Financial support                                1p  no rule
+  DROP       Conflicts of interest                            2p  drop-pattern
+
+context 297w / answers 1796w
+PROBLEMS: context too thin (297w)
+
+LEAK FLAGS (0):

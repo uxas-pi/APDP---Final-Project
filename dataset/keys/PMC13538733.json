@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC13538733",
+  "slots": {
+    "primary_finding": "In a single Danish general practice (n=206 starting semaglutide for weight management), patients were titrated slower and to lower doses than labelled (4/206 followed the recommended schedule), 38% discontinued within 12 months, yet mean relative weight loss in those with follow-up was −13.6% (95% CI −15.0 to −12.2) at 12 months.",
+    "direction": "decrease",
+    "hypothesis_supported": "partial",
+    "mechanism": null,
+    "null_results": [
+      "No significant change in LDL or HDL cholesterol.",
+      "Age, sex, type 2 diabetes, prior bariatric surgery and baseline weight had no influence on weight loss.",
+      "Weight loss for >1.7–≤2.4 mg/week vs ≤1 mg/week was not significantly different (p=0.052), and no difference vs the >1–≤1.7 mg group (p=0.999)."
+    ],
+    "unexpected": "Exploratory dose-response analysis suggested higher average semaglutide doses did not necessarily yield greater weight loss, which the authors caution may be a spurious finding; real-world titration differed considerably from pre-marketing trials."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "The primary outcome analysis resulted in a mean relative weight change after 12 (±4) months of −13.6 (95% CI −15.0 to −12.2) % (p < 0.001). | We found that more than one-third of individuals starting treatment with semaglutide for weight management, discontinue this within 1 year... individuals who start treatment are typically uptitrated slower and to lower maintenance doses than the specified labelling.",
+    "hypothesis_supported": "No explicit hypothesis; the stated aim is to report utilisation patterns. Conclusion: semaglutide 'is frequently discontinued, titrated slower and in many patients, to lower doses than in the approved labelling. Despite this, the observed mean weight loss... is substantial.'"
+  },
+  "notes": "CORPUS FLAG: Labelled 'structural' but is a human real-world drug-utilisation cohort of semaglutide in primary care; no structural biology. Two co-equal findings: utilisation/discontinuation pattern and weight loss; weight loss is used as primary because it is the formal primary outcome, though the authors' conclusion foregrounds the utilisation pattern first. Direction 'decrease' refers to body weight. Authors flag possible overestimation (self-reported weights, missing data, selection bias from discontinuers); sensitivity analyses gave −10.7% (LOCF) and −8.9% (return to baseline). hypothesis_supported is low-confidence since no hypothesis is stated; 'partial' reflects that weight loss was substantial but the pre-marketing dosing/persistence pattern was not replicated. Mechanism null: authors propose none.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:33:29+00:00",
+  "category_given": "structural",
+  "corpus_category_guess": "human_clinical"
+}

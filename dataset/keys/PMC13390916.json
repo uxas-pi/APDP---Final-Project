@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC13390916",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "A two-round Delphi survey of 21 Australian GPs (14 in round 2) reached consensus on a checklist of 61 guideline-adherence indicators spanning type 2 diabetes, obesity, hypertension, CVD and CKD for primary care; all 57 initial indicators were judged relevant and four were added.",
+    "direction": "not_applicable",
+    "hypothesis_supported": "yes",
+    "mechanism": null,
+    "null_results": [
+      "Retinopathy and neuropathy screening in T2DM did not reach consensus in round 1 (missed, added in round 2).",
+      "Adjunct obesity pharmacotherapy fell below the 70% clarity threshold in round 1 (68%) and was reworded.",
+      "nsMRAs for CKD with T2DM and albuminuria were relevant but unclear (clarity 62% R1, 71% R2).",
+      "GLP-1 RAs in CKD with T2DM were rated unclear in round 2 (clarity 64%).",
+      "Physical activity indicator was initially unclear to three panellists and was reworded (clarity 71% in round 2)."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Consensus was reached across all indicators within two survey rounds... 61 indicators were consolidated into a practical tool for primary care.",
+    "hypothesis_supported": "'this study is the first to establish expert consensus on a unified checklist of key indicators representing adherence to clinical guidelines for T2DM, obesity, hypertension, CVD, and CKD.' Aim (develop consensus checklist) was met; no hypothesis."
+  },
+  "notes": "CORPUS FLAG: human expert-consensus (Delphi) health-services study, labelled in_vivo; no experimental intervention; GLP-1 RAs only appear as one indicator among many. Closest to off_topic for GLP-1R pharmacology but diabetes/obesity-related; classified human_clinical. Count: 57 + 4 added = 61 indicators. Direction not applicable (no magnitude outcome); mechanism none.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:46+00:00"
+}

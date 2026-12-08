@@ -1,0 +1,28 @@
+{
+  "paper_id": "PMC11744630",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a Lynn-method content and face validation study with 18 Nova Scotia community pharmacists, algorithms for confirming type 2 diabetes and CKD and for prescribing ACEi/ARB, SGLT2i and finerenone achieved content validity (overall S-CVI/Ave 0.97; I-CVI 0.83-1) and face validity (83-100% agreement, above the 70% threshold by round 3).",
+    "direction": "not_applicable",
+    "hypothesis_supported": "yes",
+    "mechanism": null,
+    "null_results": [
+      "Face validity was not reached until round 3 although content validity was achieved in round 1.",
+      "GLP-1 receptor agonists were not included as an algorithm because of lack of public funding."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "high"
+  },
+  "evidence": {
+    "primary_finding": "The algorithms achieved high content validation with an overall S-CVI/Ave across three rounds of 0.97. The overall percentage of participants ... who agreed or strongly agreed to 5 face validity statements ranged from 83% to 100%.",
+    "hypothesis_supported": "We developed and validated algorithms for confirming the diagnosis of T2D and CKD and for prescribing kidney-protective medications ... The algorithms underwent rigorous content and face validation."
+  },
+  "notes": "CORPUS FLAG: human health-services/algorithm-validation study (pharmacists), labelled in_vivo; off-topic for GLP-1R (GLP-1 RAs only mentioned as excluded from algorithms). Direction not_applicable (validation indices, no directional outcome). Finerenone algorithm needed the most revision. Null_results items are weak (not statistical nulls).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:00+00:00"
+}

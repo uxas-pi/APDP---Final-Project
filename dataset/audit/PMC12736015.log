@@ -1,0 +1,10 @@
+PMC12736015  splitter v1.1  [in_vivo]
+  CONTEXT    1. Introduction                                  7p  sec-type=intro
+  ANSWER     2. Results                                      17p  sec-type=results
+  ANSWER     3. Discussion                                    9p  sec-type=discussion
+  CONTEXT    4. Materials and Methods                        11p  title
+  ANSWER     5. Conclusions                                   3p  sec-type=conclusions
+
+context 2380w / answers 4095w
+
+LEAK FLAGS (0):

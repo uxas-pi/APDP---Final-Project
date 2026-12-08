@@ -1,0 +1,29 @@
+{
+  "paper_id": "PMC12278094",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In a Korean nationwide cohort of 2,105,228 adults with type 2 diabetes followed 3.9 years, longer diabetes duration and lower eGFR were each associated with higher risk of myocardial infarction, ischemic stroke and death, with the highest risk when long duration and low eGFR coexisted; even patients with eGFR >=90 and longer duration had higher MI/IS risk than new-onset reference.",
+    "direction": "increase",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors state the mechanism by which longer diabetes duration raises CV risk is unclear, and only hypothesise from prior literature (thin-cap fibroatheroma, oxidized LDL, endothelial dysfunction, clotting abnormalities); low-GFR mechanisms (hypertension, calcification, inflammation, uremia) are described as well known.",
+    "null_results": [
+      "Death risk in the eGFR 60-90 groups was significantly lower than in the reference group (no excess mortality at mildly reduced eGFR).",
+      "Mortality risk only began to rise at eGFR 30-60; eGFR 60-90 was higher risk than >=90 for MI/IS vs. mortality only in new-onset and <5 year groups.",
+      "Some HR estimates flagged as insignificant in tables (specific cells not detailed in text)."
+    ],
+    "unexpected": "U-shaped association between eGFR and mortality (higher mortality also at preserved/high eGFR), which the authors call a notable observation or paradox and attribute hypothetically to low muscle mass/reverse epidemiology and hyperfiltration."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Incidence rates and risk of MI and IS increased gradually with increasing diabetes duration. In each diabetes duration group, the lower the eGFR, the higher the risk of MI or IS. | 'Patients with the longest diabetes duration and the lowest eGFR experienced the highest rates of MI and IS.'",
+    "hypothesis_supported": "Conclusion: 'Our study elucidated a profound impact of diabetes duration on CV risk and mortality, independent of GFR status.' No explicit hypothesis; objective was to investigate association of duration and GFR with CVD and mortality."
+  },
+  "notes": "CORPUS FLAG: retrospective human cohort (Korean NHIS), labelled in_vivo; not GLP-1R research (GLP-1RAs mentioned only once in final discussion sentence). Off_topic. Null results are sparse because the paper is mostly positive; the mortality-at-eGFR 60-90 point is more a nuance than a null. Results text sentence about 'risk of MI or IS' in the mortality paragraph looks like an extraction/writing slip.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:02+00:00"
+}

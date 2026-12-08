@@ -1,0 +1,11 @@
+PMC13264433  splitter v1.1  [in_vivo]
+  CONTEXT    Background                                       3p  title
+  CONTEXT    Materials and methods                           12p  title
+  ANSWER     Results                                         30p  sec-type=results
+  ANSWER     Discussion                                      10p  sec-type=discussion
+  ANSWER     Conclusions                                      1p  title
+  DROP       Supplementary Material                           0p  sec-type=supplementary-material
+
+context 1024w / answers 3654w
+
+LEAK FLAGS (0):

@@ -1,0 +1,12 @@
+PMC12305592  splitter v1.1  [cell_mech]
+  CONTEXT    Introduction                                     3p  title
+  CONTEXT    Materials and methods                           21p  title
+  ANSWER     Results                                         17p  title
+  ANSWER     Discussion                                       5p  title
+  ANSWER     Conclusion                                       1p  title
+  UNMATCHED  CRediT authorship contribution statement         1p  no rule
+  DROP       Disclosures                                      1p  drop-pattern
+
+context 1571w / answers 4216w
+
+LEAK FLAGS (0):

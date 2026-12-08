@@ -1,0 +1,30 @@
+{
+  "paper_id": "PMC12923872",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a post hoc ~10-year follow-up of the IDES_2 randomized trial in 300 people with type 2 diabetes, a 3-year behavioral counseling intervention promoting physical activity and reduced sedentary time was associated with ~50% lower all-cause mortality versus standard care (HR 0.498, 95% CI 0.282-0.879, p=0.016), mainly from fewer cancer deaths.",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors suggest the sustained shift from sedentary time to light-intensity activity (raising total PA volume and fitness) may have driven the mortality reduction, possibly via a less burdensome, sustainable behavior change; cancer-specific effect attributed speculatively to reduced sedentary behavior.",
+    "null_results": [
+      "No significant between-arm difference in deaths from CVD or other causes (only cancer deaths lower).",
+      "Kaplan-Meier trend for decreasing mortality with higher MVPA/SED-time/muscle strength at baseline was non-significant (significant only for LPA, total PA volume, VO2max).",
+      "Mean-value Kaplan-Meier analyses significant only for VO2max.",
+      "In the combined baseline plus mean-value model, only baseline LPA and mean MVPA, total PA volume, VO2max and muscle strength were significant (other baseline values not)."
+    ],
+    "unexpected": "Reduced mortality was driven by fewer cancer deaths (~4-fold) but not CVD deaths, which authors say is 'in contrast with the known combined detrimental effect' of inactivity on both; also positive vs Look AHEAD, which found no mortality difference despite larger sample."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "A significantly lower number of participants in the INT versus CON group died over a follow-up of 10.3 +/- 2.1 years ... the ~50% reduction in mortality risk (0.498 [0.282-0.879], p = 0.016).",
+    "hypothesis_supported": "Discussion: 'This post hoc, not pre-specified analysis ... showed that a behavioral counseling targeting PA and sedentary behavior was associated with long-term reduction in all-cause mortality versus standard care'; authors stress results should be interpreted with caution. No explicit hypothesis (post hoc)."
+  },
+  "notes": "HUMAN randomized trial (IDES_2, exercise counseling in T2D) post hoc mortality follow-up, labelled 'in_vivo'; not an animal study and not GLP-1R related (GLP-1RA appears only as a covariate in Cox models). Post hoc, not powered for mortality, so no hypothesis was pre-specified; 'yes' reflects the headline association being found.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:42+00:00"
+}

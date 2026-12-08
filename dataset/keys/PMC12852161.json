@@ -1,0 +1,34 @@
+{
+  "paper_id": "PMC12852161",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "cell_mechanism",
+  "slots": {
+    "primary_finding": "In an AC-16 human cardiomyocyte model of insulin resistance and senescence (palmitic acid + D-galactose), acute (30 min) and chronic (6 h) liraglutide had time-dependent, distinct effects: chronic liraglutide reduced ROS, restored mitochondrial membrane potential and raised cytosolic Zn2+ (~5-fold) while decreasing p62/LC3II:I mitophagy markers, whereas acute liraglutide did not change ROS, MMP or Zn2+ but raised ER-stress and mitophagy/proteostasis marker mRNAs; CK2 inhibition (CX-4945) opposed or reversed many liraglutide effects.",
+    "direction": "mixed",
+    "hypothesis_supported": "partial",
+    "mechanism": "Authors propose (hedged) that CK2 mediates the transition from acute to chronic liraglutide responses by coordinating mitochondrial quality control, zinc homeostasis and ER stress adaptation, possibly via CK2-phosphorylation of zinc transport proteins and linked mitochondrial Ca2+/Zn2+ signaling.",
+    "null_results": [
+      "Acute liraglutide did not significantly affect increased ROS in the P+D-Gal group.",
+      "Acute liraglutide did not significantly affect depolarized MMP.",
+      "Acute liraglutide did not significantly alter elevated cytosolic Zn2+.",
+      "No significant changes in ER-stress markers among groups under chronic conditions.",
+      "No significant changes in ATF6 or CHOP in the model (only ATF4 raised); CHOP protein unchanged under chronic liraglutide, ATF4 protein remained elevated.",
+      "CK2 inhibition did not affect mitophagy markers under chronic liraglutide.",
+      "CK2 inhibition added no further MMP improvement beyond chronic liraglutide.",
+      "PA (50 uM) and P+D-Gal (278 mM) did not alter cell viability."
+    ],
+    "unexpected": "Authors call 'interesting' that acute liraglutide did not modulate ROS whereas chronic did, and that CK2 inhibition and liraglutide had opposing effects over time (CK2 inhibition increased ROS chronically); acute liraglutide increased ER stress markers, interpreted as adaptive."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "medium",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "Chronic treatment with liraglutide (6-h) markedly yielded a reduction in ROS levels in P + D-Gal groups, whereas CK2 inhibition resulted in a significant increase in ROS, illustrating two opposing effects of liraglutide and CK2 inhibition over time. | Our findings demonstrate that liraglutide has distinct, time-dependent effects on mitochondrial function, zinc homeostasis, and ER-stress signaling and CK2 plays a pivotal role in these processes.",
+    "hypothesis_supported": "Conclusion: 'liraglutide was associated with changes in mitochondrial quality control, markers of DNA damage-related senescence, and oxidative stress, suggesting a possible improvement in mitochondrial and redox homeostasis' (heavily hedged); no explicit hypothesis; many acute-phase effects were null."
+  },
+  "notes": "CORPUS FLAG: this is an in vitro AC-16 cell study (cell_mech), not in_vivo. Multiple co-equal findings (ROS, MMP, Zn, ER stress, mitophagy, CK2 role); I foregrounded the time-dependent liraglutide effect. GLP-1R involvement is not directly tested (no receptor antagonist/knockdown mentioned in the text). Direction is mixed because endpoints moved in different directions. Discussion states ROS elevated in 'PA and P+D-Gal groups (Fig 3B)' whereas results cite Fig 2; text also says 'CK2 inhibition led to reduction in ROS both acutely and chronically' conflicting with results (chronic increase) - internal inconsistency. Hedged language throughout.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:19+00:00"
+}

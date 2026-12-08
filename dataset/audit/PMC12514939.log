@@ -1,0 +1,19 @@
+PMC12514939  splitter v1.1  [in_vivo]
+  CONTEXT    BACKGROUND                                       4p  title
+  CONTEXT    METHODS                                         32p  title
+  ANSWER     RESULTS                                         33p  title
+  ANSWER     DISCUSSION                                       8p  title
+  ANSWER     CONCLUSION                                       1p  title
+  UNMATCHED  CONSENT STATEMENT                                1p  no rule
+  DROP       CONFLICT OF INTEREST STATEMENT                   1p  drop-pattern
+  DROP       ETHICS APPROVAL AND CONSENT TO PARTICIPATE       1p  drop-pattern
+  DROP       Supporting information                           2p  sec-type=supplementary-material
+
+context 2464w / answers 5059w
+
+LEAK FLAGS (5):
+  [finding verb] Interpretation: We found BMI and BV significantly modulate BBM‐PET associations through dilution mechanisms, with stronger BV effects.
+  [finding verb] Interpretation: We found BMI and BV significantly modulate BBM‐PET associations through dilution mechanisms, with stronger BV effects.
+  [p-value] Linear mixed models revealed a significant but modest decline of 0.20 ± 0.04 cm in height per year of aging (p < 0.001).
+  [p-value] 46% [95% CI: 34%–58%], p = 0.045) and p‐Tau217 (Quanterix,Alzpath) (62% [95% CI: 49%–73%] vs.
+  [p-value] 40% [95% CI: 28%–52%], p = 0.026).

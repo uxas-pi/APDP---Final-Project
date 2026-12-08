@@ -1,0 +1,11 @@
+PMC11576886  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     4p  title
+  ANSWER     Results                                         14p  title
+  ANSWER     Discussion                                       4p  title
+  ANSWER     Conclusion                                       1p  title
+  CONTEXT    Materials and methods                           16p  title
+  DROP       Electronic supplementary material               15p  sec-type=supplementary-material
+
+context 2090w / answers 4171w
+
+LEAK FLAGS (0):

@@ -1,0 +1,28 @@
+{
+  "paper_id": "PMC13147945",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "off_topic",
+  "slots": {
+    "primary_finding": "In 536 Taiwanese patients with T2DM and osteoporosis on denosumab, high adherence (n=286) was associated with lower all-cause mortality than low adherence (n=250) (adjusted HR 0.52, 95% CI 0.29-0.92; 48% lower risk), with no difference in eGFR decline after one year (-1.8 vs -2.1 mL/min/1.73 m2, p = 0.32).",
+    "direction": "decrease",
+    "hypothesis_supported": "yes",
+    "mechanism": "Authors speculate (hedged, 'might partially explain') that denosumab's vascular calcification/RANKL effects, possible PTH lowering, and improved insulin sensitivity/glycemic control may underlie the lower mortality; they state causes need validation.",
+    "null_results": [
+      "eGFR decline after 1 year of denosumab did not differ between high- and low-adherence groups (p = 0.32).",
+      "Comorbidity burden (CCI 2.4) and geriatric medication use were comparable between groups."
+    ],
+    "unexpected": "No explicit surprising findings; HA group had better glycemic control (lower HbA1c) at baseline. Authors acknowledge possible survivor bias (excluded deaths <2 years) that may overestimate the benefit."
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "high",
+    "hypothesis_supported": "medium"
+  },
+  "evidence": {
+    "primary_finding": "'After adjustment for age, sex, and CCI, the adjusted HR was 0.52 (95% CI: 0.29-0.92, p = 0.026), indicating that high adherence was associated with a 48% lower risk of all-cause mortality compared to low adherence.' | 'similar rates of eGFR decline in both groups (p = 0.32)'.",
+    "hypothesis_supported": "Conclusion: 'first to demonstrate the significant association between denosumab adherence and reduced all-cause mortality risk, without any adverse effects on renal function, in a T2DM-osteoporosis cohort.' No explicit hypothesis."
+  },
+  "notes": "CORPUS FLAG: human retrospective cohort of denosumab adherence in T2DM-osteoporosis, labelled in_vivo; GLP-1RAs mentioned only as an unmeasured confounder. off_topic for GLP-1R. Observational, causal language hedged; hypothesis_supported is a judgement since no hypothesis stated; medium confidence because of survivor bias caveat.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:16+00:00"
+}

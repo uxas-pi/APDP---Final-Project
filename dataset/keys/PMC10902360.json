@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC10902360",
+  "slots": {
+    "primary_finding": "In the Bus Santé population-based survey of adults in Geneva, Switzerland (2005–2019), overall diabetes prevalence and diagnosis (awareness) decreased, while treatment and control rates among people with diabetes did not improve (only ~half of those diagnosed treated; ~one third of treated controlled), and use of antidiabetic combination therapy rose from 12% to 23%.",
+    "direction": "mixed",
+    "hypothesis_supported": "partial",
+    "mechanism": "Authors offer, as a hedged 'possible explanation' for the prevalence decline, increased physical activity in the Swiss population (while noting recruitment bias of more health-conscious participants cannot be excluded).",
+    "null_results": [
+      "Diabetes prevalence/awareness showed no change in women.",
+      "Control rates showed no change over time.",
+      "Treatment and control rates among diagnosed participants did not change.",
+      "No trend found for insulin and 'other' drugs.",
+      "Treatment rates did not improve overall."
+    ],
+    "unexpected": "Prevalence and awareness decreased, which the authors say does not replicate the global increasing trends in diabetes prevalence (though consistent with some high-income countries); GLP-1 RAs and SGLT-2 inhibitors were less prescribed than expected despite being available."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "low",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "Total and diagnosed diabetes prevalence (awareness) decreased overall and in men, while no changes were found in women, and in control rates. | Percentage of antidiabetic combinations increased from 12% in 2005–9 to 23% in 2015–9. | Conclusion: 'only about half of participants diagnosed with diabetes receive antidiabetic treatment, and only one third of participants treated for diabetes are controlled, with no significant improvements in the last 10 years.'",
+    "hypothesis_supported": "'This study aimed to assess diabetes prevalence, diagnosis, treatment, and control...' — descriptive aim, no stated hypothesis; the aim was met but the paper's headline is that treatment/control did not improve."
+  },
+  "notes": "CORPUS FLAG: This is a human epidemiological survey (Geneva), labelled 'in_vivo'. It is not an animal study and not about GLP-1R pharmacology; GLP-1 RAs appear only as one drug class in the prescribing trends. No hypothesis is stated, so hypothesis_supported is a judgement call. Direction is mixed because the primary outcomes moved in different directions (prevalence/awareness down, treatment/control flat, combination use up).",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:33:29+00:00",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical"
+}

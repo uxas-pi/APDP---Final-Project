@@ -1,0 +1,31 @@
+{
+  "paper_id": "PMC11512577",
+  "category_given": "cell_mech",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a 12-week observational study of 52 Indian T2DM patients on metformin, adding a sulfonylurea (n=28) significantly increased percentage body fat (31.97% to 32.65%, p=0.041) and decreased skeletal muscle mass (p=0.041), whereas adding a DPP-4 inhibitor (n=24) produced non-significant decreases in body fat, weight, and muscle mass.",
+    "direction": "mixed",
+    "hypothesis_supported": "partial",
+    "mechanism": "For sulfonylureas, authors cite insulin-driven fat gain (inhibiting hormone-sensitive lipase) and hypoglycemia-related appetite stimulation for fat increase, and hypoglycemia-induced apoptosis/autophagy for muscle loss; these are drawn from prior literature, not tested.",
+    "null_results": [
+      "Overall percentage body fat change not significant (p=0.925).",
+      "DPP-4 inhibitor group: body fat change not significant (p=0.102).",
+      "Body weight change not significant overall (p=0.06), sulfonylurea (p=0.429) or DPP-4 inhibitor (p=0.079) groups.",
+      "Total body water change not significant overall (p=0.109), sulfonylurea (p=0.084) or DPP-4 inhibitor (p=0.741).",
+      "Skeletal muscle mass change not significant overall (p=0.054) or in DPP-4 inhibitor group (p=0.666)."
+    ],
+    "unexpected": null
+  },
+  "confidence": {
+    "primary_finding": "high",
+    "direction": "medium",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "Our study shows that sulfonylureas for 12 weeks in patients already on a stable dose of metformin ... were associated with a significant increase in body fat percentage, while DPP-4 inhibitors ... were associated with a non-significant decrease in body fat percentage. | a significant decrease in skeletal muscle mass in patients on sulfonylureas after 12 weeks was noted.",
+    "hypothesis_supported": "No hypothesis stated; the study aimed to assess body composition change with SU vs DPP-4i add-on. Conclusion: 'Anti-diabetic drugs affect both body weight and body fat composition' though weight effects were non-significant."
+  },
+  "notes": "CORPUS FLAG: human observational clinical study (sulfonylurea vs DPP-4 inhibitor), labelled cell_mech; no GLP-1R agonist or GLP-1R mechanism studied (DPP-4i only indirectly incretin-related). Direction is mixed across arms (SU fat up, muscle down; DPP-4i nonsignificant down). No stated hypothesis so hypothesis_supported is a judgement call. Discussion text says 22 DPP-4i patients vs 24 in results (inconsistency). Overall p=0.925 for 0.8% fat increase is as reported.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:38:30+00:00"
+}

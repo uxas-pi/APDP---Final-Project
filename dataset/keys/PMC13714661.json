@@ -1,0 +1,28 @@
+{
+  "paper_id": "PMC13714661",
+  "category_given": "in_vivo",
+  "corpus_category_guess": "human_clinical",
+  "slots": {
+    "primary_finding": "In a retrospective SEER-Medicare cohort of 373,278 beneficiaries with cancer and type 2 diabetes (vs matched noncancer controls), GLP-1 RA use rose substantially 2010-2022 (e.g. 0.5% to 8.2% under traditional Medicare); the higher unadjusted use in cancer was attenuated to non-significant under TM (adjusted +0.16 pp, p=.22) and reversed under Medicare Advantage (-0.52 pp) after adjusting for comorbidities, with lower use in older, Hispanic, Black, lower-SES, pancreatic/advanced-stage patients.",
+    "direction": "increase",
+    "hypothesis_supported": "partial",
+    "mechanism": null,
+    "null_results": [
+      "After adjustment, no significant difference in GLP-1 RA use between cancer and noncancer cohorts under traditional Medicare (adjusted probability difference 0.16 pp [-0.10 to 0.41], P=.22).",
+      "Sensitivity analyses (6/12-month survivors, pre-2018 years, alternative T2D algorithm, encounter intensity) gave similar results (robustness, not a separate effect)."
+    ],
+    "unexpected": "Under Medicare Advantage, adjusted GLP-1 RA use was lower in the cancer cohort (-0.52 pp) which authors call a modest result to be interpreted cautiously and 'hypothesis-generating'."
+  },
+  "confidence": {
+    "primary_finding": "medium",
+    "direction": "low",
+    "hypothesis_supported": "low"
+  },
+  "evidence": {
+    "primary_finding": "'GLP-1 RA use increased from 85 beneficiaries (0.5%) to 9083 beneficiaries (8.2%)... under TM.' 'After adjusting... there were no significant differences in GLP-1 RA use under TM (adjusted probability difference, 0.16 [95% CI, -0.10 to 0.41] pp; P = .22) and a lower likelihood under MA... among cancer vs noncancer cohorts.'",
+    "hypothesis_supported": "No explicit hypothesis; Conclusions: 'Higher unadjusted GLP-1 RA use observed in the cancer cohort vs the noncancer cohort primarily was associated with comorbidities and complications... with limited associations by cancer status overall.' Treated as partial because the unadjusted cancer-vs-noncancer difference did not persist."
+  },
+  "notes": "CORPUS FLAG: human claims-based pharmacoepidemiology (GLP-1 RA utilization in Medicare), labelled in_vivo; not animal and not receptor pharmacology. No stated hypothesis. Several co-equal findings (uptake trend, cancer vs noncancer, disparities by race/SES/stage); direction 'increase' refers to utilization over time, while the cancer-vs-noncancer contrast is null/negative, hence low direction confidence.",
+  "generated_by": "claude-code",
+  "generated_at": "2026-12-08T17:39:59+00:00"
+}

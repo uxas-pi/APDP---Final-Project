@@ -1,0 +1,19 @@
+PMC13226397  splitter v1.1  [in_vivo]
+  CONTEXT    Introduction                                     5p  title
+  UNMATCHED  Aims                                             9p  no rule
+  ANSWER     Results                                          9p  title
+  ANSWER     Discussion                                       8p  title
+  ANSWER     Conclusion                                       1p  title
+  DROP       Electronic Supplementary Material                2p  drop-pattern
+  DROP       Author contributions                             1p  drop-pattern
+  DROP       Funding                                          1p  drop-pattern
+  DROP       Data availability                                1p  drop-pattern
+  DROP       Declarations                                     1p  drop-pattern
+  DROP       Footnotes                                        2p  sec-type=fn-group
+  DROP       References                                       0p  sec-type=ref-list
+  DROP       Associated Data                                  2p  sec-type=associated-data
+
+context 174w / answers 1648w
+PROBLEMS: context too thin (174w)
+
+LEAK FLAGS (0):
