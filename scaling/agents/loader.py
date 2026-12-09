@@ -17,6 +17,17 @@ Three independent refusals, in order:
      passed through, so a mis-copied file cannot reach an agent.
 
 The scoring side has its own loader. Nothing may import both.
+
+SETUP. The loader reads scaling/dataset/context/ (gitignored). Put the dataset's
+context files there by copying them, or by linking the repo's dataset/context
+folder (run from the repo root, after making scaling/dataset):
+
+    Mac / Linux:  mkdir -p scaling/dataset && ln -s ../../dataset/context scaling/dataset/context
+    Windows:      mkdir scaling\\dataset & cmd /c mklink /J scaling\\dataset\\context dataset\\context
+
+A clone ships only 61 of the 97 papers. Rebuild the other 36 first (see the
+dataset README), or dataset_sha256 will not match your teammates' and the
+merge will refuse your runs.
 """
 
 from __future__ import annotations
@@ -89,13 +100,22 @@ def load_context(paper_id: str) -> PaperContext:
     if year is not None and (isinstance(year, bool) or not isinstance(year, int)):
         raise ContextLoadError(f"{path.name}: year must be an integer or null")
 
-    # stated_objective, experimental_units and measurements_taken are in the
-    # file but PaperContext has no field for them, so they stop here. Whether
-    # agents should see them is a team decision (core/types.py is shared).
+    objective, units, measured = d["stated_objective"], d["experimental_units"], d["measurements_taken"]
+    for name, v in (("stated_objective", objective), ("experimental_units", units)):
+        if v is not None and not isinstance(v, str):
+            raise ContextLoadError(f"{path.name}: {name} must be text or null")
+    if measured is None:
+        measured = []
+    if not isinstance(measured, list) or not all(isinstance(x, str) for x in measured):
+        raise ContextLoadError(f"{path.name}: measurements_taken must be a list of text")
+
     return PaperContext(
         paper_id=paper_id,
         category=d["category"],
         year=year,
         sections=dict(sections),
         word_count=_count_words(sections),
+        stated_objective=objective,
+        experimental_units=units,
+        measurements_taken=tuple(measured),
     )

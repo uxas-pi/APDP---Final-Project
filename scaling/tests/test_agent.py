@@ -187,6 +187,33 @@ def test_prompt_is_deterministic_and_delimits_the_paper():
     assert "Study category: in_vivo" in a[1]["content"]
 
 
+def test_study_summary_is_rendered_before_the_paper_in_a_fixed_order():
+    text = P.build_messages(mock_context())[1]["content"]
+    assert "<study_summary>" in text and "</study_summary>" in text
+    assert text.index("<study_summary>") < text.index("<paper>")
+    assert text.index("Stated objective:") < text.index("Experimental units:") < text.index("Measurements taken:")
+    assert "- Body weight" in text and "- OGTT" in text
+
+
+def test_no_summary_block_when_the_context_has_no_summary_fields():
+    from core.types import PaperContext
+    bare = PaperContext("PMC1", "in_vivo", 2025, {"introduction": "i", "methods": "m"}, 2)
+    text = P.build_messages(bare)[1]["content"]
+    assert "study_summary" not in text and "<paper>" in text
+
+
+def test_partial_summary_renders_only_what_exists():
+    from dataclasses import replace
+    c = replace(mock_context(), experimental_units=None, measurements_taken=())
+    text = P.build_messages(c)[1]["content"]
+    assert "Stated objective:" in text
+    assert "Experimental units:" not in text and "Measurements taken:" not in text
+
+
+def test_system_prompt_tells_the_model_about_the_summary():
+    assert "<study_summary>" in P.SYSTEM_PROMPT and "contains no results" in P.SYSTEM_PROMPT
+
+
 def test_system_prompt_names_every_reply_key():
     for k in P.REPLY_KEYS:
         assert f'"{k}"' in P.SYSTEM_PROMPT

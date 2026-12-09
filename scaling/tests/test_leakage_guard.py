@@ -79,9 +79,36 @@ def test_missing_file_raises(ctx_dir):
 
 def test_symlink_out_of_context_dir_is_refused(ctx_dir):
     target = ctx_dir.parent / "answers" / "PMC1.json"
-    (ctx_dir / "PMC2.json").symlink_to(target)
+    try:
+        (ctx_dir / "PMC2.json").symlink_to(target)
+    except (OSError, NotImplementedError):
+        # Windows without Developer Mode may not create symlinks. The guard is
+        # still covered by the traversal tests; Mac, Linux and the cluster run this.
+        pytest.skip("cannot create symlinks on this machine")
     with pytest.raises(ContextLoadError):
         load_context("PMC2")
+
+
+def test_a_context_dir_that_is_itself_a_link_works_and_still_guards(tmp_path, monkeypatch):
+    """Teammates point scaling/dataset/context at the repo's dataset/context with a
+    link or junction. Loading through it must work, and the guard must still hold."""
+    real = tmp_path / "repo" / "dataset" / "context"
+    real.mkdir(parents=True)
+    (real / "PMC1.json").write_text(json.dumps(mock_context_record("PMC1")), encoding="utf-8")
+    (real.parent / "answers").mkdir()
+    (real.parent / "answers" / "PMC1.json").write_text('{"slots": {}}', encoding="utf-8")
+    link_parent = tmp_path / "repo" / "scaling" / "dataset"
+    link_parent.mkdir(parents=True)
+    link = link_parent / "context"
+    try:
+        link.symlink_to(real, target_is_directory=True)
+    except (OSError, NotImplementedError):
+        pytest.skip("cannot create symlinks on this machine")
+    monkeypatch.setattr(loader, "CONTEXT_DIR", link.resolve())   # what the module does at import
+    assert load_context("PMC1").paper_id == "PMC1"
+    for bad in ("../answers/PMC1", "..", "../../scaling/dataset/context/PMC1"):
+        with pytest.raises(ContextLoadError):
+            load_context(bad)
 
 
 def test_context_dir_itself_is_never_the_answers_dir():
@@ -135,6 +162,33 @@ def test_unknown_category_is_rejected(ctx_dir):
 
 def test_loaded_context_matches_the_mock(ctx_dir):
     assert load_context("PMC1") == mock_context("PMC1")
+
+
+def test_summary_fields_are_loaded(ctx_dir):
+    c = load_context("PMC1")
+    assert c.stated_objective == "To test compound X in mice."
+    assert c.experimental_units == "Adult mice, randomised, eight weeks."
+    assert c.measurements_taken == ("Body weight", "Fasting glucose", "OGTT")
+
+
+def test_null_summary_fields_load_as_empty(ctx_dir):
+    rec = mock_context_record("PMC3")
+    rec.update(stated_objective=None, experimental_units=None, measurements_taken=None)
+    _write(ctx_dir, "PMC3", rec)
+    c = load_context("PMC3")
+    assert (c.stated_objective, c.experimental_units, c.measurements_taken) == (None, None, ())
+
+
+@pytest.mark.parametrize("field,bad", [
+    ("stated_objective", 5), ("experimental_units", ["a"]),
+    ("measurements_taken", "Body weight"), ("measurements_taken", [1, 2]),
+])
+def test_wrongly_typed_summary_fields_are_rejected(ctx_dir, field, bad):
+    rec = mock_context_record("PMC3")
+    rec[field] = bad
+    _write(ctx_dir, "PMC3", rec)
+    with pytest.raises(ContextLoadError):
+        load_context("PMC3")
 
 
 def test_prompt_text_is_deterministic(ctx_dir):

@@ -223,6 +223,9 @@ def mock_context(paper_id: str = "PMC_MOCK", category: str = "in_vivo",
     return PaperContext(
         paper_id=paper_id, category=category, year=year, sections=sections,
         word_count=sum(len(t.split()) for t in sections.values()),
+        stated_objective=rec["stated_objective"],
+        experimental_units=rec["experimental_units"],
+        measurements_taken=tuple(rec["measurements_taken"]),
     )
 
 

@@ -50,7 +50,14 @@ class PaperContext:
     category: str
     year: int | None
     sections: dict[str, str]        # e.g. {"introduction": "...", "methods": "..."}
-    word_count: int
+    word_count: int                 # of the two sections only
+    # Agent-facing summary fields the dataset ships in every context file. They
+    # describe what was set up and measured, never what was found; they were
+    # written from the context sections only and reviewed for leaks. Defaults
+    # keep every existing PaperContext(...) call working.
+    stated_objective: str | None = None
+    experimental_units: str | None = None
+    measurements_taken: tuple[str, ...] = ()
 
     def as_prompt_text(self) -> str:
         """Deterministic rendering. Section order is sorted, never dict order,
