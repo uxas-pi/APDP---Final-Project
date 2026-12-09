@@ -142,7 +142,8 @@ def imported_modules(path: pathlib.Path) -> set[str]:
 
 
 @pytest.mark.parametrize("path", sorted((ROOT / "scoring").glob("*.py"))
-                         + [ROOT / "scripts" / "run_judge.py"], ids=lambda p: p.name)
+                         + [ROOT / "scripts" / "run_judge.py", ROOT / "scripts" / "calibrate_judge.py"],
+                         ids=lambda p: p.name)
 def test_judging_never_imports_agent_code(path):
     bad = {m for m in imported_modules(path) if m == "agents" or m.startswith("agents.")}
     assert not bad, f"{path.name} imports {bad}"
