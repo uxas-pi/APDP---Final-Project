@@ -50,7 +50,7 @@ nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 python scripts/core_hash.py | tail -1    # recorded in the log for the merge
 
 vllm serve "$SCRATCH_ROOT/models/<AGENT_MODEL_DIR>" \
-    --port "$PORT" --max-model-len 8192 --disable-log-requests \
+    --port "$PORT" --max-model-len 16384 --disable-log-requests \
     > "logs/vllm_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
