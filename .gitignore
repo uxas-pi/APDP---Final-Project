@@ -24,6 +24,7 @@ venv/
 
 # Editors / OS
 .vscode/
+.claude/
 .idea/
 .DS_Store
 Thumbs.db
@@ -186,7 +187,9 @@ dataset/audit/PMC9597441.log
 # Kept locally, not published: these are project working files, not the dataset.
 # The per-paper review and extraction records are published consolidated as
 # data/leakage_review.jsonl (one line per paper).
-tests/
+# Anchored to the root: only the author's own test suite is local. The
+# scaling study's scaling/tests/ must be committed.
+/tests/
 docs/
 data/screening/
 data/extraction/

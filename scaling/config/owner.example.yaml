@@ -1,0 +1,20 @@
+# Copy to config/owner.yaml and edit. That file is gitignored -- it is the only
+# config that differs between the three of us, and it is NOT part of the hash.
+
+owner: uzayr                      # uzayr | vrishab | banu
+topology: chain                   # chain | star | tree
+
+# Uzayr only: also runs the shared n=1 row and the independent control row.
+extra_rows: [independent]         # [] for Vrishab and Banu
+
+cluster:
+  user: <USER>
+  login_host: <LOGIN_HOST>
+  scratch: <SCRATCH>/glp1r
+  home_root: ~/glp1r-scaling
+  partition: <PARTITION>
+  account: <ACCOUNT>              # delete if your site has none
+  python_module: <PYTHON_MODULE>  # module avail python
+  cuda_module: <CUDA_MODULE>      # module avail cuda
+  gpu_memory_gb: 40               # 24 -> drop orchestration.concurrency to 8-12
+  max_array_tasks: 16             # lower if your site caps concurrent tasks

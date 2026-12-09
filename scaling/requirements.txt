@@ -1,0 +1,14 @@
+# Pinned. The venv is built from this once on a login node; jobs never
+# pip install. Version drift mid-sweep breaks reproducibility.
+# Fill the versions in once, from what actually installs on the cluster.
+vllm==
+torch==
+openai==
+networkx==
+pyyaml==
+numpy==
+scipy==
+pandas==
+sentence-transformers==
+scikit-learn==
+pytest==

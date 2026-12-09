@@ -1,0 +1,11 @@
+runs/
+dataset/
+tool_cache/
+logs/
+config/owner.yaml
+.cache/
+*.pyc
+__pycache__/
+.env
+.venv/
+*.log

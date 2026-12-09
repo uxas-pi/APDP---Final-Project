@@ -1,0 +1,63 @@
+# SHARED SET. Identical for Uzayr, Vrishab and Banu.
+# Hashed into every manifest. Change only by team decision + re-tag + re-run.
+# Your own `owner` and `topology` go in config/owner.yaml (gitignored).
+
+experiment:
+  id: scaling_v1
+  seed: 20261208                  # same for all three of us
+  repeats: 1
+  split: dev                      # dev | final -- 'final' unlocks the sealed 87
+
+sweep:
+  agent_counts: [1, 4, 16, 64, 128]
+  topologies: [independent, chain, star, tree]
+  # independent = no edges; the control row that isolates "more samples" from
+  # "more collaboration". Uzayr runs it, plus the shared n=1 row.
+
+model:
+  name: null                      # LOCAL path on the cluster, not a hub id
+  served_by: vllm
+  base_url: http://localhost:8000/v1
+  temperature: 0.8                # must be > 0 or all agents are identical
+  top_p: 0.95
+  max_tokens: 800
+  seed_per_agent: true            # agent i gets seed = experiment.seed + i
+
+tools:
+  # Both node types have internet, so web-backed tools work. But an uncached
+  # tool makes the study irreproducible, and an unthrottled one can get the
+  # university's IP blocked.
+  enabled: []                     # e.g. [rdkit, sympy, chembl_lookup]
+  cache_dir: null                 # <SCRATCH>/glp1r/tool_cache -- REQUIRED if
+                                  # any web-backed tool is enabled
+  max_calls_per_cell: 20
+  max_calls_per_run: 50000
+  min_delay_s: 0.2
+  timeout_s: 15
+  on_failure: record_and_continue # a hung API must never stall a job array
+
+orchestration:
+  max_rounds_per_edge: 3          # MacNet's cap. enforced in code, not prompt
+  propagate: artifact_only        # use SlotPrediction.as_artifact() at edges
+  aggregation: rule_based         # majority vote + centroid; NOT an LLM call
+  concurrency: 32                 # lower to 8-12 on a 24 GB GPU
+  request_timeout_s: 120
+  max_retries: 3
+  checkpoint_every_node: true
+
+scoring:
+  slots:
+    categorical: [direction_of_effect, primary_outcome_met]
+    free_text: [primary_finding, mechanism_proposed, authors_stated_limitation]
+    list: [null_or_negative_results]
+  judge:
+    model: null                   # MUST be a different family than model.name
+    base_url: null
+    temperature: 0.0
+    repeats: 3                    # for measuring judge self-consistency
+
+budget:
+  # Hard stops. A run aborts rather than silently costing more than planned.
+  max_llm_calls: 200000           # per person, not for the whole team
+  max_wall_clock_hours: 12
+  abort_on_exceed: true
