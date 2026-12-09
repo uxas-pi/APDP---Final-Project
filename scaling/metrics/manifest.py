@@ -16,7 +16,7 @@ Typical use, at the very end of a successful cell (the orchestrator's job):
 
     m = build_manifest(cell=cell, graph=g, node_results=results,
                        aggregation_stats=stats, started_at=t0, ended_at=t1,
-                       context_dir=ctx_dir, llm_cache_hits=hits)
+                       context_dir=ctx_dir)   # llm_cache_hits=hits once measured
     write_manifest(cell_dir, m)          # nothing may be written after this
 """
 
@@ -161,8 +161,13 @@ def critical_path_s(graph: nx.DiGraph, node_seconds: dict[int, float]) -> float:
     return max(finish.values())
 
 
-def cost_stats(results: list[NodeResult], llm_cache_hits: int, gpu_seconds: float) -> dict:
+def cost_stats(results: list[NodeResult], llm_cache_hits: int | None,
+               gpu_seconds: float) -> dict:
     tool_calls = [t for r in results for t in r.tool_calls]
+    if llm_cache_hits is not None and (
+            isinstance(llm_cache_hits, bool) or not isinstance(llm_cache_hits, int)
+            or llm_cache_hits < 0):
+        raise ManifestError(f"llm_cache_hits must be a count or None, got {llm_cache_hits!r}")
     return {
         "llm_calls": sum(r.llm_calls for r in results),
         "prompt_tokens": sum(r.prompt_tokens for r in results),
@@ -170,7 +175,11 @@ def cost_stats(results: list[NodeResult], llm_cache_hits: int, gpu_seconds: floa
         "tool_calls": len(tool_calls),
         # LLM-cache hits (reported by the orchestrator, which owns that cache)
         # plus tool calls served from the tool cache. Both cost nothing.
-        "cache_hits": llm_cache_hits + sum(t.cached for t in tool_calls),
+        # None means the LLM cache was not measured: the total is then unknown
+        # and recorded as null, never as a tool-only count or a 0 that would
+        # read as a measured miss rate.
+        "cache_hits": (None if llm_cache_hits is None
+                       else llm_cache_hits + sum(t.cached for t in tool_calls)),
         "gpu_seconds": gpu_seconds,
     }
 
@@ -207,7 +216,7 @@ def build_manifest(
     started_at: datetime,
     ended_at: datetime,
     context_dir: str | os.PathLike,
-    llm_cache_hits: int = 0,
+    llm_cache_hits: int | None = None,
     timeouts: int = 0,
     gpus: int = 1,
     run_id: str | None = None,
@@ -217,7 +226,8 @@ def build_manifest(
     """Assemble and validate one cell's manifest. Writes nothing.
 
     started_at / ended_at must be timezone-aware; wall_clock_s is their
-    difference. gpu_seconds is wall_clock_s * gpus: one vLLM server per array
+    difference. llm_cache_hits is None until the orchestrator's LLM cache
+    reports a count; cost.cache_hits is then null (unknown). gpu_seconds is wall_clock_s * gpus: one vLLM server per array
     task, and a task runs its cells one after another.
     """
     if started_at.tzinfo is None or ended_at.tzinfo is None:

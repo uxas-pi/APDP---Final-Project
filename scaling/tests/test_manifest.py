@@ -104,6 +104,29 @@ def test_cost_sums_over_nodes(configs, context_dir):
                          "tool_calls": 8, "cache_hits": 3 + 4, "gpu_seconds": 16.0}
 
 
+def test_unmeasured_llm_cache_is_null_not_zero(configs, context_dir):
+    # No LLM cache count: the total is unknown. Neither 0 nor the tool-only
+    # count may stand in for it.
+    g = tree4()
+    tools = [ToolCall("rdkit", 5.0, ok=True, cached=True)]
+    m = build(g, results_for(g, [1, 1, 1, 1], tool_calls=tools), configs, context_dir)
+    assert m["cost"]["cache_hits"] is None
+    assert '"cache_hits": null' in json.dumps(m, allow_nan=False)
+
+
+def test_measured_zero_llm_cache_hits_stays_zero(configs, context_dir):
+    g = tree4()
+    m = build(g, results_for(g, [1, 1, 1, 1]), configs, context_dir, llm_cache_hits=0)
+    assert m["cost"]["cache_hits"] == 0
+
+
+@pytest.mark.parametrize("bad", [-1, 1.5, True, "3"])
+def test_llm_cache_hits_must_be_a_count(configs, context_dir, bad):
+    g = tree4()
+    with pytest.raises(mf.ManifestError, match="llm_cache_hits"):
+        build(g, results_for(g, [1, 1, 1, 1]), configs, context_dir, llm_cache_hits=bad)
+
+
 def test_critical_path_is_slowest_dependent_chain(configs, context_dir):
     g = tree4()
     # chains: 0-1-3 = 1+2+4 = 7 ; 0-2 = 1+3 = 4
