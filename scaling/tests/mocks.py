@@ -181,6 +181,50 @@ def mock_predictions(
 # ============================================================ Uzayr's section
 # mock_context() -> PaperContext
 
+from core.types import PaperContext  # noqa: E402
+
+MOCK_INTRODUCTION = (
+    "Compound X is a small molecule proposed to act at the GLP-1 receptor. "
+    "Earlier work established the receptor's role in glucose-dependent insulin "
+    "secretion, but no oral non-peptide agonist has been characterised in this model."
+)
+MOCK_METHODS = (
+    "## Study design\n\nAdult mice were randomised to compound X or vehicle for "
+    "eight weeks. Body weight and fasting glucose were measured weekly, and an "
+    "oral glucose tolerance test was run at the end of the study."
+)
+
+
+def mock_context_record(paper_id: str = "PMC_MOCK", category: str = "in_vivo",
+                        year: int | None = 2025) -> dict:
+    """A context FILE's contents, in the exact key order the dataset builder
+    writes. Tests write this to a temp directory to exercise the real loader."""
+    return {
+        "paper_id": paper_id,
+        "pmid": "00000000",
+        "category": category,
+        "year": year,
+        "split": "unassigned",
+        "sections": {"introduction": MOCK_INTRODUCTION, "methods": MOCK_METHODS},
+        "stated_objective": "To test compound X in mice.",
+        "experimental_units": "Adult mice, randomised, eight weeks.",
+        "measurements_taken": ["Body weight", "Fasting glucose", "OGTT"],
+        "token_count": 120,
+        "redaction_version": "v1.0-b",
+    }
+
+
+def mock_context(paper_id: str = "PMC_MOCK", category: str = "in_vivo",
+                 year: int | None = 2025) -> PaperContext:
+    """A canned PaperContext, with no file and no loader involved. This is
+    what Vrishab and Banu build against until the real loader is wired in."""
+    rec = mock_context_record(paper_id, category, year)
+    sections = dict(rec["sections"])
+    return PaperContext(
+        paper_id=paper_id, category=category, year=year, sections=sections,
+        word_count=sum(len(t.split()) for t in sections.values()),
+    )
+
 
 # ========================================================== Vrishab's section
 # class MockAgent: satisfies core.types.Agent

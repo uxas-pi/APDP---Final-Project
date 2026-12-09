@@ -1,0 +1,101 @@
+"""
+Stage 0 -- the leakage guard. The ONLY way agent code gets a paper.
+
+    load_context(paper_id) -> PaperContext
+
+An ALLOWLIST, not a denylist: the requested path is resolved and must sit
+inside CONTEXT_DIR. This module never names any other dataset directory, so
+there is nothing here to get wrong, and a traversal such as "../<anywhere>/X"
+is refused for free. Symlinks are resolved before the check, so a link inside
+the context directory that points elsewhere is refused too.
+
+Three independent refusals, in order:
+  1. the id must look like a paper id (no separators, no dots-only, no NUL);
+  2. the resolved path must be inside CONTEXT_DIR;
+  3. the file must be exactly the shape a context file has. A file holding
+     anything else (extra sections, an answer slot) is rejected rather than
+     passed through, so a mis-copied file cannot reach an agent.
+
+The scoring side has its own loader. Nothing may import both.
+"""
+
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+
+from core.types import PaperContext
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CONTEXT_DIR = (ROOT / "dataset" / "context").resolve()
+
+# PMC ids today; the pattern is deliberately a little wider so fixtures work,
+# but it has no "/" and no "\\" and cannot be ".." or ".".
+_PAPER_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]*$")
+
+# Exactly what the dataset builder writes (dataset CLAUDE.md, "context/").
+EXPECTED_KEYS = (
+    "paper_id", "pmid", "category", "year", "split", "sections",
+    "stated_objective", "experimental_units", "measurements_taken",
+    "token_count", "redaction_version",
+)
+EXPECTED_SECTIONS = ("introduction", "methods")
+CATEGORIES = ("in_vivo", "cell_mech", "structural", "clinical")
+
+
+class ContextLoadError(ValueError):
+    """The paper id is unsafe, the file is missing, or the file is malformed."""
+
+
+def context_path(paper_id: str) -> pathlib.Path:
+    """Resolve a paper id to a file inside CONTEXT_DIR, or raise."""
+    if not isinstance(paper_id, str) or not _PAPER_ID.match(paper_id):
+        raise ContextLoadError(f"invalid paper id {paper_id!r}")
+    path = (CONTEXT_DIR / f"{paper_id}.json").resolve()
+    if not path.is_relative_to(CONTEXT_DIR):
+        raise ContextLoadError(f"{paper_id!r} resolves outside the context directory")
+    return path
+
+
+def _count_words(sections: dict[str, str]) -> int:
+    return sum(len(text.split()) for text in sections.values())
+
+
+def load_context(paper_id: str) -> PaperContext:
+    """Load one paper's agent-visible context. Raises ContextLoadError."""
+    path = context_path(paper_id)
+    if not path.is_file():
+        raise ContextLoadError(f"no context file for {paper_id}")
+    try:
+        d = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise ContextLoadError(f"{path.name}: unreadable: {e}") from e
+
+    if not isinstance(d, dict) or tuple(d) != EXPECTED_KEYS:
+        got = list(d) if isinstance(d, dict) else type(d).__name__
+        raise ContextLoadError(f"{path.name}: keys {got} are not a context file's keys")
+    if d["paper_id"] != paper_id:
+        raise ContextLoadError(f"{path.name} says paper_id {d['paper_id']!r}")
+
+    sections = d["sections"]
+    if not isinstance(sections, dict) or tuple(sections) != EXPECTED_SECTIONS:
+        raise ContextLoadError(f"{path.name}: sections must be exactly {EXPECTED_SECTIONS}")
+    if not all(isinstance(v, str) for v in sections.values()):
+        raise ContextLoadError(f"{path.name}: every section must be text")
+    if d["category"] not in CATEGORIES:
+        raise ContextLoadError(f"{path.name}: unknown category {d['category']!r}")
+    year = d["year"]
+    if year is not None and (isinstance(year, bool) or not isinstance(year, int)):
+        raise ContextLoadError(f"{path.name}: year must be an integer or null")
+
+    # stated_objective, experimental_units and measurements_taken are in the
+    # file but PaperContext has no field for them, so they stop here. Whether
+    # agents should see them is a team decision (core/types.py is shared).
+    return PaperContext(
+        paper_id=paper_id,
+        category=d["category"],
+        year=year,
+        sections=dict(sections),
+        word_count=_count_words(sections),
+    )
