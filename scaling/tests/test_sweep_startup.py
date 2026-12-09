@@ -45,6 +45,32 @@ def restore_loader(monkeypatch):
     monkeypatch.setattr(loader, "CONTEXT_DIR", loader.CONTEXT_DIR)
 
 
+def _bash_can_see_this_filesystem() -> tuple[bool, str]:
+    """The sbatch tests run real bash against real temp folders. On Windows a
+    bare `bash` is usually the WSL launcher: with no distro it fails, and with
+    one it cannot see C:\\ paths. Either way those tests would fail and, since
+    preflight runs the whole suite, so would preflight. Git Bash, Mac, Linux
+    and the cluster all pass this probe."""
+    import tempfile
+    bash = shutil.which("bash")
+    if bash is None:
+        return False, "no bash on PATH"
+    with tempfile.TemporaryDirectory() as d:
+        try:
+            r = subprocess.run([bash, "-c", 'test -d "$1" && echo ok', "_", d],
+                               capture_output=True, text=True, timeout=20)
+        except (OSError, subprocess.TimeoutExpired) as e:
+            return False, f"bash did not run: {e}"
+    if r.stdout.strip() != "ok":
+        return False, (f"{bash} cannot see local temp folders (on Windows this is "
+                       f"usually the WSL launcher; run the tests from Git Bash)")
+    return True, ""
+
+
+_BASH_OK, _BASH_WHY = _bash_can_see_this_filesystem()
+needs_bash = pytest.mark.skipif(not _BASH_OK, reason=_BASH_WHY or "bash unavailable")
+
+
 # ------------------------------------------------ the sbatch command line
 
 def sbatch_run_sweep_command() -> str:
@@ -78,6 +104,7 @@ needs_real = pytest.mark.skipif(
 
 
 @needs_real
+@needs_bash
 def test_the_sbatch_command_runs_end_to_end_with_the_mock_model(tmp_path):
     scratch, home = tmp_path / "scratch", tmp_path / "home"
     runs = scratch / "runs" / "scaling_v1"
@@ -111,7 +138,7 @@ def sbatch_input_checks() -> str:
     return SBATCH[a:b]
 
 
-def run_checks(tmp_path, n_context, cells=True, owner=True):
+def run_checks(tmp_path, n_context, cells=True, owner=True, weights=True):
     home, scratch = tmp_path / "home", tmp_path / "scratch"
     ctx = home / "dataset" / "context"
     ctx.mkdir(parents=True)
@@ -124,27 +151,42 @@ def run_checks(tmp_path, n_context, cells=True, owner=True):
     if owner:
         (home / "config").mkdir()
         (home / "config" / "owner.yaml").write_text("owner: uzayr\n")
+    model_dir = scratch / "models" / "agent"
+    model_dir.mkdir(parents=True)
+    if weights:
+        (model_dir / "consolidated.safetensors").write_text("x")
     script = "set -euo pipefail\n" + sbatch_input_checks() + "\necho CHECKS_OK\n"
-    env = dict(os.environ, HOME_ROOT=str(home), SCRATCH_ROOT=str(scratch), EXPERIMENT_ID="x")
+    env = dict(os.environ, HOME_ROOT=str(home), SCRATCH_ROOT=str(scratch), EXPERIMENT_ID="x",
+               AGENT_MODEL_DIR=str(model_dir))
     return subprocess.run(["bash", "-c", script], capture_output=True, text=True, cwd=home, env=env)
 
 
+@needs_bash
 def test_sbatch_checks_pass_with_97_papers_a_cell_list_and_an_owner(tmp_path):
     r = run_checks(tmp_path, 97)
     assert r.returncode == 0 and "CHECKS_OK" in r.stdout, r.stdout + r.stderr
 
 
+@needs_bash
 @pytest.mark.parametrize("n", [0, 61, 96])
 def test_sbatch_refuses_the_wrong_number_of_papers_with_a_message(tmp_path, n):
     r = run_checks(tmp_path, n)
     assert r.returncode != 0 and f"has {n} context files" in r.stdout
 
 
+@needs_bash
 def test_sbatch_refuses_a_missing_cell_list(tmp_path):
     r = run_checks(tmp_path, 97, cells=False)
     assert r.returncode != 0 and "build_cell_list.py" in r.stdout
 
 
+@needs_bash
+def test_sbatch_refuses_missing_model_weights_before_starting_vllm(tmp_path):
+    r = run_checks(tmp_path, 97, weights=False)
+    assert r.returncode != 0 and "agent weights not found" in r.stdout
+
+
+@needs_bash
 def test_sbatch_refuses_a_missing_owner_file(tmp_path):
     r = run_checks(tmp_path, 97, owner=False)
     assert r.returncode != 0 and "owner.yaml" in r.stdout

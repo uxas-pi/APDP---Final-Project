@@ -1,14 +1,45 @@
 # Pinned. The venv is built from this once on a login node; jobs never
 # pip install. Version drift mid-sweep breaks reproducibility.
-# Fill the versions in once, from what actually installs on the cluster.
-vllm==
-torch==
-openai==
-networkx==
-pyyaml==
-numpy==
-scipy==
-pandas==
-sentence-transformers==
-scikit-learn==
-pytest==
+#
+# Pinned 2026-12-09 for the cluster's python/3.13.5 module, from PyPI metadata.
+# After the first provisioning, freeze the full environment
+#     pip freeze > requirements.lock
+# commit it, and have everyone install from the lock, so transitive packages
+# (mistral_common, flashinfer, nvidia-*) are identical for all three of us too.
+
+# Model server: the agent (Mistral-Small-3.2-24B) and the judge (Gemma-3-27B).
+# 0.34.0 rather than 0.35.0: 0.35.0 was released on 2026-12-08, the day before
+# these pins. Both accept Python >=3.11,<3.15 and ship cp38-abi3 wheels.
+vllm==0.34.0
+
+# Exactly what vllm 0.34.0 requires. Its default build is CUDA 13
+# (nvidia-*-cu13), so the GPU driver must support CUDA 13: nvidia-smi on a
+# compute node must report "CUDA Version: 13.x" or higher.
+torch==2.14.0
+
+# vllm 0.34.0 allows >=5.16.1,<5.23.0; this is the newest in that range.
+transformers==5.22.2
+
+# Provides the `hf` download command used by scripts/provision_cluster.sh.
+# vllm 0.34.0 requires >=2.0.0.
+huggingface-hub==2.6.0
+
+# Client for vLLM's OpenAI-compatible server (agents/agent.py, scoring/judge.py).
+# The last 2.x. vllm needs >=2.25.0. openai 3.x (from 2026-08) is a new major
+# version whose API has not been checked against our calls, so it is not used.
+openai==2.54.0
+
+# Graphs (topologies, runner, manifest). 3.7 requires Python >=3.12.
+networkx==3.7
+
+# Config files.
+pyyaml==6.0.4
+
+# Tests, which preflight runs.
+pytest==9.2.0
+
+# Removed from the template on 2026-12-09, because nothing imports them:
+#   numpy, scipy, pandas      (analysis is laptop-only and not built yet;
+#                              numpy still arrives as a vllm dependency)
+#   sentence-transformers,    (orchestration/aggregate.py uses a stdlib
+#   scikit-learn               lexical embedding, deliberately)

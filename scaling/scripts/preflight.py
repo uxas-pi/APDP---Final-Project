@@ -103,7 +103,11 @@ else:
 if cfg:
     m = cfg.get("model") or {}
     check("model.name is set", bool(m.get("name")),
-          "null -- set the LOCAL weights path on the cluster")
+          f"got {m.get('name')!r}" if m.get("name") else
+          "null -- the team sets the LOGICAL served name here (never a local path)")
+    if m.get("name") and "/" in str(m["name"]):
+        check("model.name is a logical name", False,
+              "looks like a path; it must be the served name, the same for all three of us")
     check("temperature > 0", bool(m.get("temperature")),
           "at temperature 0 every agent is identical and the curve is flat")
     judge = ((cfg.get("scoring") or {}).get("judge") or {}).get("model")
@@ -161,15 +165,23 @@ else:
     except subprocess.TimeoutExpired:
         check("mock dry run", False, "timed out after 120s")
 
-print("\n8. slurm templates")
-for name in ("sweep.sbatch", "judge.sbatch"):
-    sb = ROOT / "scripts" / "slurm" / name
-    if not sb.exists():
-        check(f"{name} exists", False)
-        continue
-    holes = sorted(set(re.findall(r"<[A-Z_]+>", sb.read_text())))
-    check(f"{name} placeholders filled", not holes,
-          f"fill: {', '.join(holes)}" if holes else "")
+print("\n8. cluster scripts")
+# The templates in scripts/slurm/ and scripts/ keep their <PLACEHOLDERS> (they
+# are shared by all three of us). What gets submitted is the filled copy in
+# scripts/filled/, written by scripts/fill_cluster_scripts.py from
+# config/owner.yaml. It must exist and match the current templates and configs.
+try:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import fill_cluster_scripts as fill  # noqa: E402
+    problems = fill.stale(ROOT / "config" / "owner.yaml", ROOT / "config" / "experiment.yaml")
+    for name in fill.TEMPLATES:
+        mine = [p for p in problems if p.startswith(f"{name}:")]
+        check(f"{name} filled and current", not mine, mine[0].split(": ", 1)[1] if mine else "")
+    general = [p for p in problems if not any(p.startswith(f"{n}:") for n in fill.TEMPLATES)]
+    for p in general:
+        check("cluster scripts can be filled", False, p)
+except Exception as e:  # noqa: BLE001
+    check("cluster scripts can be filled", False, f"{type(e).__name__}: {e}"[:120])
 
 print("\n" + "=" * 62)
 if failures:
@@ -183,7 +195,24 @@ if warnings:
     print(f"\n{len(warnings)} warning(s), not blocking:")
     for w in warnings:
         print(f"  - {w}")
-print("\n  rsync -avz --delete --exclude 'runs/' --exclude 'dataset/' \\")
+# --delete makes the cluster an exact mirror of this folder, so anything that
+# exists ONLY on the cluster must be kept out of it or it is wiped on every
+# sync: job logs (excluded), dataset/ (excluded: context is synced separately
+# and the answer key must never be uploaded here), and requirements.lock,
+# which provisioning writes on the cluster. The lock is PROTECTED rather than
+# excluded: never deleted there, but still uploaded once it is committed and
+# present here, so a teammate's provisioning installs from the team's lock.
+_user, _host, _home = "<USER>", "<LOGIN_HOST>", "~/glp1r-scaling"
+try:
+    import yaml as _yaml
+    _c = (_yaml.safe_load((ROOT / "config" / "owner.yaml").read_text()) or {}).get("cluster") or {}
+    _user, _host = _c.get("user", _user), _c.get("login_host", _host)
+    _home = _c.get("home_root", _home)
+except Exception:  # noqa: BLE001
+    pass
+print("\n  Run on your LAPTOP, from this folder (scaling/):")
+print("  rsync -avz --delete --exclude 'runs/' --exclude 'dataset/' \\")
 print("    --exclude '.git/' --exclude '__pycache__/' --exclude '.venv/' \\")
-print("    --exclude 'analysis/' ./ <USER>@<LOGIN_HOST>:~/glp1r-scaling/")
+print("    --exclude 'analysis/' --exclude 'logs/' --filter 'P requirements.lock' \\")
+print(f"    ./ {_user}@{_host}:{_home}/")
 sys.exit(0)

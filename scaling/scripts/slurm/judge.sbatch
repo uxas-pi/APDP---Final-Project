@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=glp1r-judge
-#SBATCH --gres=gpu:1
+#SBATCH --gres=<GRES>
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
@@ -12,13 +12,23 @@
 # PHASE 2 -- judging. Run only after Phase 1 predictions exist AND the keys
 # have been uploaded. No job array: ~5,000 deterministic calls finishes in
 # well under an hour on one GPU.
+#
+# THIS IS A TEMPLATE. Do not submit it. On a login node, from ~/glp1r-scaling:
+#     python3 scripts/fill_cluster_scripts.py
+#     sbatch scripts/filled/judge.sbatch
+# (see sweep.sbatch for why the filled copies are separate and gitignored)
 
 set -euo pipefail
 
-SCRATCH_ROOT="<SCRATCH>/glp1r"
-HOME_ROOT=$HOME/glp1r-scaling
+SCRATCH_ROOT="<SCRATCH>"
+HOME_ROOT="<HOME_ROOT>"
 EXPERIMENT_ID="<EXPERIMENT_ID>"
 PORT=8100
+
+# The judge, the same for all three of us, served under the logical name that
+# config/experiment.yaml holds as scoring.judge.model.
+JUDGE_MODEL_DIR="$SCRATCH_ROOT/models/gemma-3-27b-it"
+JUDGE_SERVED_NAME="<JUDGE_SERVED_NAME>"
 
 cd "$HOME_ROOT"
 mkdir -p logs
@@ -37,22 +47,31 @@ if [ ! -d "$HOME_ROOT/dataset/keys" ] || \
     echo "FATAL: dataset/keys/ is empty. rsync the keys up before Phase 2."
     exit 1
 fi
+if [ ! -f "$JUDGE_MODEL_DIR/config.json" ]; then
+    echo "FATAL: judge weights not found in $JUDGE_MODEL_DIR. Run the provisioning script first."
+    exit 1
+fi
 
 echo "=== judge on $(hostname) ==="
-nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 
-vllm serve "$SCRATCH_ROOT/models/<JUDGE_MODEL_DIR>" \
-    --port "$PORT" --max-model-len 16384 --disable-log-requests \
+# Request logging is off by default in vLLM 0.34; the old
+# --disable-log-requests flag no longer exists and would stop the server.
+vllm serve "$JUDGE_MODEL_DIR" \
+    --served-model-name "$JUDGE_SERVED_NAME" \
+    --port "$PORT" --max-model-len 16384 \
     > "logs/vllm_judge_${SLURM_JOB_ID}.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
 
 echo "waiting for judge model on port $PORT ..."
+UP=0
 for i in $(seq 1 120); do
-    curl -sf "http://localhost:${PORT}/health" > /dev/null && { echo "up"; break; }
-    kill -0 $VLLM_PID 2>/dev/null || { echo "FATAL: vLLM died."; exit 1; }
+    if curl -sf "http://localhost:${PORT}/health" > /dev/null; then echo "up after ${i}0s"; UP=1; break; fi
+    kill -0 $VLLM_PID 2>/dev/null || { echo "FATAL: vLLM died. See logs/vllm_judge_${SLURM_JOB_ID}.log"; exit 1; }
     sleep 10
 done
+[ "$UP" = 1 ] || { echo "FATAL: judge not up after 20 minutes."; exit 1; }
 
 # --repeats 3 on the dev set measures judge self-consistency. Do that before
 # trusting any headline number.

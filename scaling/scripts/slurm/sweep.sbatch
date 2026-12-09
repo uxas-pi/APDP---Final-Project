@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=glp1r-sweep
-#SBATCH --array=0-15
-#SBATCH --gres=gpu:1
+#SBATCH --array=<ARRAY>
+#SBATCH --gres=<GRES>
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=08:00:00
@@ -11,16 +11,30 @@
 #SBATCH --error=logs/sweep_%A_%a.err
 
 # PHASE 1 -- inference. The answer key is NOT on the cluster during this phase.
-# Fill every bracketed placeholder from config/owner.yaml before submitting.
+#
+# THIS IS A TEMPLATE. Do not submit it. On a login node, from ~/glp1r-scaling:
+#     python3 scripts/fill_cluster_scripts.py
+#     sbatch scripts/filled/sweep.sbatch
+# The filler writes scripts/filled/ from config/owner.yaml (your paths, account,
+# GPU type) and config/experiment.yaml (experiment id, served model name).
+# scripts/filled/ is gitignored, so nobody's paths reach the repo.
+# Submit from ~/glp1r-scaling: the log paths below are relative to it.
+#
 # Code and context live in HOME; venv, weights and output live in SCRATCH.
 
 set -euo pipefail
 
-SCRATCH_ROOT="<SCRATCH>/glp1r"
-HOME_ROOT=$HOME/glp1r-scaling
+SCRATCH_ROOT="<SCRATCH>"
+HOME_ROOT="<HOME_ROOT>"
 EXPERIMENT_ID="<EXPERIMENT_ID>"
 TOPOLOGY="<TOPOLOGY>"
 PORT=$((8000 + SLURM_ARRAY_TASK_ID))
+
+# The agent model, the same for all three of us (TEAM_PROPOSAL_model_names.md).
+# Served under a LOGICAL name, so the shared config/experiment.yaml holds that
+# name (model.name) and never anyone's local path.
+AGENT_MODEL_DIR="$SCRATCH_ROOT/models/Mistral-Small-3.2-24B-Instruct-2506"
+AGENT_SERVED_NAME="<AGENT_SERVED_NAME>"
 
 cd "$HOME_ROOT"
 mkdir -p logs
@@ -63,24 +77,36 @@ if [ ! -f config/owner.yaml ]; then
     echo "FATAL: config/owner.yaml missing in $HOME_ROOT. Copy owner.example.yaml and fill it in."
     exit 1
 fi
+if [ ! -f "$AGENT_MODEL_DIR/consolidated.safetensors" ]; then
+    echo "FATAL: agent weights not found in $AGENT_MODEL_DIR. Run the provisioning script first."
+    exit 1
+fi
 mkdir -p "$LLM_CACHE"
 
 echo "=== $TOPOLOGY task ${SLURM_ARRAY_TASK_ID}/${SLURM_ARRAY_TASK_COUNT} on $(hostname) ==="
-nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 python scripts/core_hash.py | tail -1    # recorded in the log for the merge
 
-vllm serve "$SCRATCH_ROOT/models/<AGENT_MODEL_DIR>" \
-    --port "$PORT" --max-model-len 16384 --disable-log-requests \
+# Mistral-Small-3.2 ships its weights and tokenizer in Mistral's own format
+# (consolidated.safetensors, params.json, tekken.json), so all three formats
+# are "mistral". Request logging is off by default in vLLM 0.34; the old
+# --disable-log-requests flag no longer exists and would stop the server.
+vllm serve "$AGENT_MODEL_DIR" \
+    --served-model-name "$AGENT_SERVED_NAME" \
+    --tokenizer-mode mistral --config-format mistral --load-format mistral \
+    --port "$PORT" --max-model-len 16384 \
     > "logs/vllm_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.log" 2>&1 &
 VLLM_PID=$!
 trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
 
 echo "waiting for vLLM on port $PORT ..."
+UP=0
 for i in $(seq 1 120); do
-    curl -sf "http://localhost:${PORT}/health" > /dev/null && { echo "up after ${i}0s"; break; }
-    kill -0 $VLLM_PID 2>/dev/null || { echo "FATAL: vLLM died during startup."; exit 1; }
+    if curl -sf "http://localhost:${PORT}/health" > /dev/null; then echo "up after ${i}0s"; UP=1; break; fi
+    kill -0 $VLLM_PID 2>/dev/null || { echo "FATAL: vLLM died during startup. See logs/vllm_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.log"; exit 1; }
     sleep 10
 done
+[ "$UP" = 1 ] || { echo "FATAL: vLLM not up after 20 minutes."; exit 1; }
 
 # --skip-complete makes this idempotent. Resubmitting after a timeout resumes.
 python scripts/run_sweep.py \

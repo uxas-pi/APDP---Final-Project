@@ -14,7 +14,13 @@ cluster:
   home_root: ~/glp1r-scaling
   partition: <PARTITION>
   account: <ACCOUNT>              # delete if your site has none
-  python_module: <PYTHON_MODULE>  # module avail python
-  cuda_module: <CUDA_MODULE>      # module avail cuda
+  python_module: <PYTHON_MODULE>  # module avail python  (vllm 0.34 needs 3.11-3.14)
+  cuda_module: <CUDA_MODULE>      # module avail cuda    (torch 2.14 is a CUDA 13 build)
+  gpu_type: <GPU_TYPE>            # e.g. h200; requested as --gres=gpu:<type>:1.
+                                  # Delete to accept any GPU (risky: may be too small)
   gpu_memory_gb: 40               # 24 -> drop orchestration.concurrency to 8-12
-  max_array_tasks: 16             # lower if your site caps concurrent tasks
+  max_array_tasks: 16             # array tasks SUBMITTED at once (site limit)
+  max_running_tasks: 16           # array tasks RUNNING at once (site limit)
+
+# Then, on the cluster:  python3 scripts/fill_cluster_scripts.py
+# writes scripts/filled/ (gitignored) from this file.

@@ -341,10 +341,25 @@ def test_zero_temperature_and_missing_model_are_refused():
         make(FakeClient(GOOD), model=None)
 
 
-def test_from_config_with_a_null_model_name_is_refused():
-    # config/experiment.yaml ships with model.name: null until the team sets it
+def test_from_config_with_a_null_model_name_is_refused(tmp_path):
+    import yaml
+    cfg = yaml.safe_load((ROOT / "config" / "experiment.yaml").read_text(encoding="utf-8"))
+    cfg["model"]["name"] = None
+    path = tmp_path / "experiment.yaml"
+    path.write_text(yaml.safe_dump(cfg), encoding="utf-8")
     with pytest.raises(ValueError):
-        AnchorAgent.from_config(client=FakeClient(GOOD))
+        AnchorAgent.from_config(path, client=FakeClient(GOOD))
+
+
+def test_the_shared_config_names_the_agent_by_its_logical_served_name():
+    """model.name is what every request sends as `model`, and what vLLM serves
+    under (--served-model-name). A path here would differ per person."""
+    agent = AnchorAgent.from_config(client=FakeClient(GOOD))
+    assert agent.model == "mistral-small-3.2-24b-instruct"
+    assert "/" not in agent.model
+    c = FakeClient(GOOD)
+    run(AnchorAgent.from_config(client=c))
+    assert c.calls[0]["model"] == "mistral-small-3.2-24b-instruct"
 
 
 # ----------------------------------------------------------------- real data

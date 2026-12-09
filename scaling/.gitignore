@@ -3,6 +3,7 @@ dataset/
 tool_cache/
 logs/
 config/owner.yaml
+scripts/filled/
 .cache/
 *.pyc
 __pycache__/

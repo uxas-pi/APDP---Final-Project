@@ -15,7 +15,12 @@ sweep:
   # "more collaboration". Uzayr runs it, plus the shared n=1 row.
 
 model:
-  name: null                      # LOCAL path on the cluster, not a hub id
+  # LOGICAL served name, the same for all three of us (team decision
+  # 2026-12-09, TEAM_PROPOSAL_model_names.md). vLLM serves the weights under
+  # it with --served-model-name, so no one's local path appears here.
+  # Weights: mistralai/Mistral-Small-3.2-24B-Instruct-2506 at revision
+  # 95a6d26c4bfb886c58daf9d3f7332c857cb27b43 (scripts/provision_cluster.sh).
+  name: mistral-small-3.2-24b-instruct
   served_by: vllm
   base_url: http://localhost:8000/v1
   temperature: 0.8                # must be > 0 or all agents are identical
@@ -51,7 +56,9 @@ scoring:
     free_text: [primary_finding, mechanism_proposed, authors_stated_limitation]
     list: [null_or_negative_results]
   judge:
-    model: null                   # MUST be a different family than model.name
+    # LOGICAL served name, a different family from model.name. Weights:
+    # google/gemma-3-27b-it at revision 005ad3404e59d6023443cb575daa05336842228a.
+    model: gemma-3-27b-it
     base_url: null
     temperature: 0.0
     repeats: 3                    # for measuring judge self-consistency

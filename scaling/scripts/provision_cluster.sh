@@ -4,75 +4,137 @@
 # RUN THIS ON A LOGIN NODE. Jobs never download anything; this is where the
 # venv and the model weights come from.
 #
-# Run once at the start, and again after any scratch purge. Idempotent: it
-# skips whatever is already present. 30-40 minutes, mostly weights.
+# THIS IS A TEMPLATE. Do not run it directly. From ~/glp1r-scaling:
+#     python3 scripts/fill_cluster_scripts.py
+#     bash scripts/filled/provision_cluster.sh
+# The filler writes your scratch path and modules in from config/owner.yaml.
 #
-#     bash scripts/provision_cluster.sh
+# Run once at the start, and again after any scratch purge. Idempotent: the
+# venv is kept if present, and `hf download` skips files it already has.
+# About 30-60 minutes the first time, mostly the ~100 GB of weights.
+#
+# The judge (Gemma) is a GATED repo: accept its licence on huggingface.co and
+# log in first (`hf auth login`, after the venv exists). The agent (Mistral)
+# is not gated, so its download goes first.
 #
 # Nothing it builds is precious. If scratch is purged, run it again.
 
 set -euo pipefail
 
-# ----------------------------------------------- fill from config/owner.yaml
-SCRATCH_ROOT="<SCRATCH>/glp1r"
-HOME_ROOT=$HOME/glp1r-scaling
-AGENT_MODEL="<AGENT_MODEL>"        # same for all three of us
-JUDGE_MODEL="<JUDGE_MODEL>"        # different family from the agent
+# ------------------------------------- filled from config/owner.yaml
+SCRATCH_ROOT="<SCRATCH>"
+HOME_ROOT="<HOME_ROOT>"
 PYTHON_MODULE="<PYTHON_MODULE>"
 CUDA_MODULE="<CUDA_MODULE>"
+
+# ------------------------------------- the same for all three of us
+# Pinned revisions, so "the same model" means the same files for everyone
+# (TEAM_PROPOSAL_model_names.md; read from the Hugging Face API 2026-12-09).
+AGENT_REPO="mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+AGENT_REVISION="95a6d26c4bfb886c58daf9d3f7332c857cb27b43"
+AGENT_DIR="$SCRATCH_ROOT/models/Mistral-Small-3.2-24B-Instruct-2506"
+# The repo holds the weights twice (Mistral format and Hugging Face shards,
+# 96 GB). vLLM serves it in Mistral format, so only those files are fetched:
+# 48 GB instead of 96.
+AGENT_FILES=(consolidated.safetensors params.json tekken.json SYSTEM_PROMPT.txt
+             config.json generation_config.json README.md)
+
+JUDGE_REPO="google/gemma-3-27b-it"
+JUDGE_REVISION="005ad3404e59d6023443cb575daa05336842228a"
+JUDGE_DIR="$SCRATCH_ROOT/models/gemma-3-27b-it"
 # -----------------------------------------------------------------------------
 
 echo "=== provisioning $SCRATCH_ROOT ==="
 echo "must run on a login node. current host: $(hostname)"
 echo
 
-mkdir -p "$SCRATCH_ROOT"/{models,runs,hf_cache,tool_cache}
+mkdir -p "$SCRATCH_ROOT"/{models,runs,hf_cache,tool_cache,llm_cache}
 export HF_HOME="$SCRATCH_ROOT/hf_cache"
 
 module purge
 module load "$PYTHON_MODULE" "$CUDA_MODULE"
 
+# ---------------------------------------------------------------- 1. venv
 if [ -d "$SCRATCH_ROOT/venv" ]; then
-    echo "[skip] venv exists"
+    echo "[1/4] venv exists, kept"
 else
-    echo "[1/3] creating venv"
+    echo "[1/4] creating venv with $(python --version)"
     python -m venv "$SCRATCH_ROOT/venv"
     # shellcheck disable=SC1091
     source "$SCRATCH_ROOT/venv/bin/activate"
     pip install --upgrade pip wheel
-    echo "[1/3] installing pinned requirements (the slow part)"
-    pip install -r "$HOME_ROOT/requirements.txt"
+    if [ -f "$HOME_ROOT/requirements.lock" ]; then
+        # A teammate already provisioned: install their exact environment.
+        echo "[1/4] installing the team's requirements.lock (the slow part)"
+        pip install -r "$HOME_ROOT/requirements.lock"
+    else
+        echo "[1/4] installing pinned requirements.txt (the slow part)"
+        pip install -r "$HOME_ROOT/requirements.txt"
+        pip freeze --exclude-editable > "$HOME_ROOT/requirements.lock"
+        echo "[1/4] wrote $HOME_ROOT/requirements.lock -- commit it, so the others install exactly this"
+    fi
     deactivate
 fi
 
 # shellcheck disable=SC1091
 source "$SCRATCH_ROOT/venv/bin/activate"
 
-download_model () {
-    local repo="$1" dest="$SCRATCH_ROOT/models/$(basename "$1")"
-    if [ -d "$dest" ] && [ -n "$(ls -A "$dest" 2>/dev/null)" ]; then
-        echo "[skip] $repo already present"; return
-    fi
-    echo "downloading $repo -> $dest"
-    hf download "$repo" --local-dir "$dest"
+# ---------------------------------------------------------------- 2. imports
+echo "[2/4] checking the environment"
+python - <<'PY'
+import importlib, sys
+problems = []
+for name in ("torch", "vllm", "yaml", "networkx", "openai", "mistral_common", "pytest"):
+    try:
+        mod = importlib.import_module(name)
+        print(f"  ok  {name:15} {getattr(mod, '__version__', '')}")
+    except Exception as e:  # noqa: BLE001
+        problems.append(f"{name}: {e}")
+try:  # the exact client calls agents/agent.py and scoring/judge.py make
+    from openai import AsyncOpenAI
+    client = AsyncOpenAI(base_url="http://localhost:1/v1", api_key="EMPTY", timeout=1, max_retries=0)
+    assert callable(client.chat.completions.create)
+    print("  ok  openai          AsyncOpenAI(..., max_retries=0).chat.completions.create exists")
+except Exception as e:  # noqa: BLE001
+    problems.append(f"openai client API: {e}")
+if problems:
+    print("FAIL:", *problems, sep="\n  ")
+    sys.exit(1)
+PY
+command -v hf > /dev/null || { echo "FAIL: the hf command is missing (huggingface-hub)"; exit 1; }
+
+# ---------------------------------------------------------------- 3. agent
+echo "[3/4] agent model: $AGENT_REPO @ ${AGENT_REVISION:0:10} (about 48 GB)"
+# Filenames as positional arguments: accepted by every version of the hf CLI.
+hf download "$AGENT_REPO" "${AGENT_FILES[@]}" \
+    --revision "$AGENT_REVISION" --local-dir "$AGENT_DIR"
+echo "$AGENT_REVISION" > "$AGENT_DIR/.pinned_revision"
+
+# ---------------------------------------------------------------- 4. judge
+echo "[4/4] judge model: $JUDGE_REPO @ ${JUDGE_REVISION:0:10} (about 55 GB, gated)"
+logged_in() {
+    [ -s "$HF_HOME/token" ] || [ -n "${HF_TOKEN:-}" ] || hf auth whoami > /dev/null 2>&1
 }
+if ! logged_in; then
+    cat <<MSG
+STOP: not logged in to Hugging Face, and the judge repo is gated.
+  1. Accept the licence at https://huggingface.co/$JUDGE_REPO (signed in).
+  2. Create a READ token at https://huggingface.co/settings/tokens
+  3. Run, with this venv active:  hf auth login     (paste the token when asked)
+  4. Run this script again. The agent download above is kept.
+MSG
+    exit 1
+fi
+[ -f "$HF_HOME/token" ] && chmod 600 "$HF_HOME/token"
+hf download "$JUDGE_REPO" --revision "$JUDGE_REVISION" --local-dir "$JUDGE_DIR"
+echo "$JUDGE_REVISION" > "$JUDGE_DIR/.pinned_revision"
 
-echo "[2/3] agent model";  download_model "$AGENT_MODEL"
-echo "[3/3] judge model";  download_model "$JUDGE_MODEL"
-
+# ---------------------------------------------------------------- summary
 echo
 echo "=== verifying ==="
-python - <<'PY'
-import importlib.util, sys
-missing = [m for m in ("torch", "vllm", "yaml", "networkx")
-           if not importlib.util.find_spec(m)]
-print("FAIL missing:", missing) if missing else print("ok  imports")
-sys.exit(1 if missing else 0)
-PY
-
-for d in "$SCRATCH_ROOT/models"/*/; do
-    n=$(find "$d" -name '*.safetensors' | wc -l)
-    echo "ok  $(basename "$d"): $n safetensors, $(du -sh "$d" | cut -f1)"
+for d in "$AGENT_DIR" "$JUDGE_DIR"; do
+    n=$(find "$d" -name '*.safetensors' | wc -l | tr -d ' ')
+    echo "ok  $(basename "$d"): $n safetensors, $(du -sh "$d" | cut -f1), revision $(cut -c1-10 "$d/.pinned_revision")"
 done
 
 cat <<MSG
@@ -81,12 +143,8 @@ cat <<MSG
   venv:       $SCRATCH_ROOT/venv
   models:     $SCRATCH_ROOT/models
   runs:       $SCRATCH_ROOT/runs
-  tool_cache: $SCRATCH_ROOT/tool_cache
+  llm_cache:  $SCRATCH_ROOT/llm_cache
 
-Put these in config/experiment.yaml as LOCAL paths, not hub ids:
-  model.name:          $SCRATCH_ROOT/models/$(basename "$AGENT_MODEL")
-  scoring.judge.model: $SCRATCH_ROOT/models/$(basename "$JUDGE_MODEL")
-
-NOTE: experiment.yaml is a SHARED SET file. Agree the paths with your
-teammates and change it by PR, not locally.
+The jobs serve these under the LOGICAL names in config/experiment.yaml
+(model.name and scoring.judge.model), not under these paths.
 MSG
