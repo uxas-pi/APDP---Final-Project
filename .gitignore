@@ -25,6 +25,7 @@ venv/
 # Editors / OS
 .vscode/
 .claude/
+CLAUDE.MD
 .idea/
 .DS_Store
 Thumbs.db
