@@ -231,3 +231,151 @@ def mock_context(paper_id: str = "PMC_MOCK", category: str = "in_vivo",
 
 # ========================================================== Vrishab's section
 # class MockAgent: satisfies core.types.Agent
+
+
+# ---------------------------------------------------------------- MockAgent
+# Vrishab's piece of this file (PIPELINE_SPEC.md: tests/mocks.py::MockAgent).
+# A fake agent so the orchestrator can be built and tested before the real
+# agent exists, and so preflight can dry-run the whole path with no GPU.
+
+import asyncio  # noqa: E402
+import dataclasses  # noqa: E402
+import hashlib  # noqa: E402
+
+from core.types import (  # noqa: E402
+    DIRECTIONS,
+    OUTCOME_VALUES,
+    NodeResult,
+    SlotPrediction,
+    ToolCall,
+)
+
+
+@dataclasses.dataclass
+class MockCall:
+    """One recorded invocation, so tests can assert what the runner passed in."""
+
+    node_seed: int
+    n_peer_artifacts: int
+    peer_reasonings: tuple[str, ...]
+    """Reasoning strings seen on incoming artifacts.
+
+    Artifact-only propagation means every one of these must be empty. A test
+    asserts exactly that - it is the cheapest check for the single easiest
+    thing to get wrong in the orchestrator.
+    """
+
+
+class MockAgent:
+    """A deterministic stand-in for the real agent. Satisfies core.types.Agent.
+
+    Deterministic given (paper_id, seed): the same inputs always produce the
+    same prediction, which is what lets cache and resume logic be tested.
+
+    Parameters
+    ----------
+    delay_s:
+        Simulated latency per call. Keep at 0 for fast tests; set a small
+        value to check that same-depth nodes really do run concurrently.
+    vary_by_seed:
+        When True the categorical slots derive from the seed, so agents
+        disagree and aggregation has something to do. When False every agent
+        returns the same prediction, making vote counting trivial to assert.
+    fail_on_nodes:
+        Agent seeds that should fail, for testing failure accounting.
+    """
+
+    def __init__(
+        self,
+        *,
+        delay_s: float = 0.0,
+        vary_by_seed: bool = True,
+        fail_on_nodes: frozenset[int] | set[int] | None = None,
+    ) -> None:
+        self.delay_s = delay_s
+        self.vary_by_seed = vary_by_seed
+        self.fail_on_nodes = frozenset(fail_on_nodes or ())
+        self.calls: list[MockCall] = []
+        self.max_concurrent = 0
+        self._in_flight = 0
+
+    @property
+    def call_count(self) -> int:
+        return len(self.calls)
+
+    def reset(self) -> None:
+        self.calls.clear()
+        self.max_concurrent = 0
+        self._in_flight = 0
+
+    async def run(
+        self,
+        context: PaperContext,
+        seed: int,
+        peer_artifacts: tuple[SlotPrediction, ...] = (),
+    ) -> NodeResult:
+        self.calls.append(
+            MockCall(
+                node_seed=seed,
+                n_peer_artifacts=len(peer_artifacts),
+                peer_reasonings=tuple(p.reasoning for p in peer_artifacts),
+            )
+        )
+
+        self._in_flight += 1
+        self.max_concurrent = max(self.max_concurrent, self._in_flight)
+        try:
+            if self.delay_s:
+                await asyncio.sleep(self.delay_s)
+        finally:
+            self._in_flight -= 1
+
+        node_id = seed  # the runner seeds node i as experiment.seed + i
+        if node_id in self.fail_on_nodes:
+            return NodeResult(
+                node_id=node_id,
+                agent_seed=seed,
+                prediction=None,
+                llm_calls=1,
+                error="MockAgent was told to fail on this node",
+            )
+
+        return NodeResult(
+            node_id=node_id,
+            agent_seed=seed,
+            prediction=self.predict(context, seed, peer_artifacts),
+            llm_calls=1,
+            prompt_tokens=100,
+            completion_tokens=50,
+            latency_ms=self.delay_s * 1000,
+            tool_calls=[ToolCall(name="mock", latency_ms=0.0, ok=True, cached=True)],
+        )
+
+    def predict(
+        self,
+        context: PaperContext,
+        seed: int,
+        peer_artifacts: tuple[SlotPrediction, ...] = (),
+    ) -> SlotPrediction:
+        """The prediction this agent would return. Pure and deterministic."""
+        if self.vary_by_seed:
+            digest = hashlib.sha256(f"{context.paper_id}:{seed}".encode()).digest()
+            direction = DIRECTIONS[digest[0] % len(DIRECTIONS)]
+            outcome = OUTCOME_VALUES[digest[1] % len(OUTCOME_VALUES)]
+            nulls = tuple(f"null finding {i}" for i in range(digest[2] % 3))
+        else:
+            direction = "increase"
+            outcome = "yes"
+            nulls = ("null finding 0",)
+
+        return SlotPrediction(
+            primary_finding=f"finding for {context.paper_id} from agent seed {seed}",
+            direction_of_effect=direction,
+            primary_outcome_met=outcome,
+            mechanism_proposed=f"mechanism {seed}",
+            null_or_negative_results=nulls,
+            authors_stated_limitation=None,
+            # Non-empty on purpose: if the runner ever forgets as_artifact(),
+            # this string shows up downstream and a test catches it.
+            reasoning=f"PRIVATE REASONING of agent {seed} - must never cross an edge",
+        )
