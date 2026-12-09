@@ -1,0 +1,7 @@
+# Install with:  pip install -r requirements.txt
+requests>=2.31
+lxml>=5.0
+
+# Optional. Without it, context token_count is an estimate (characters / 4)
+# and the dataset records that it is an estimate.
+# tiktoken>=0.7

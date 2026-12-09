@@ -1,0 +1,54 @@
+{
+  "schema_version": "collection-1",
+  "europepmc": {
+    "search_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "fulltext_url_template": "https://www.ebi.ac.uk/europepmc/webservices/rest/{pmcid}/fullTextXML",
+    "query": "(TITLE_ABS:\"GLP-1R\" OR TITLE_ABS:\"GLP1R\" OR TITLE_ABS:\"GLP-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide 1 receptor\") AND OPEN_ACCESS:y AND IN_EPMC:y",
+    "sort": "P_PDATE_D desc",
+    "page_size": 100,
+    "max_records": 500,
+    "result_type": "core",
+    "named_queries": {
+      "sm_named": "(\"orforglipron\" OR \"danuglipron\" OR \"lotiglipron\" OR \"aleniglipron\" OR \"safiglipron\" OR \"GSBR-1290\" OR \"LY3502970\" OR \"PF-06882961\" OR \"PF-07081532\" OR \"TTP273\" OR \"ECC5004\" OR \"AZD5004\" OR \"AZD0186\" OR \"HRS-7535\" OR \"CT-996\" OR \"TERN-601\" OR \"RGT-075\" OR \"HDM1002\" OR \"OWL833\" OR \"TT-OAD2\" OR \"Boc5\" OR \"WB4-24\" OR \"NNC0640\" OR \"V-0219\" OR \"PF-06372222\") AND OPEN_ACCESS:y AND IN_EPMC:y",
+      "sm_terms": "((TITLE_ABS:\"GLP-1R\" OR TITLE_ABS:\"GLP1R\" OR TITLE_ABS:\"GLP-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide 1 receptor\") AND (TITLE_ABS:\"small molecule\" OR TITLE_ABS:\"small-molecule\" OR TITLE_ABS:\"non-peptide\" OR TITLE_ABS:\"nonpeptide\" OR TITLE_ABS:\"non-peptidic\" OR TITLE_ABS:\"nonpeptidic\" OR TITLE_ABS:\"allosteric\" OR TITLE_ABS:\"orally available\" OR TITLE_ABS:\"oral agonist\")) AND OPEN_ACCESS:y AND IN_EPMC:y",
+      "sm_medchem": "((TITLE_ABS:\"GLP-1R\" OR TITLE_ABS:\"GLP1R\" OR TITLE_ABS:\"GLP-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide 1 receptor\") AND (TITLE_ABS:\"virtual screening\" OR TITLE_ABS:\"docking\" OR TITLE_ABS:\"structure-activity\" OR TITLE_ABS:\"medicinal chemistry\" OR TITLE_ABS:\"high-throughput screening\" OR TITLE_ABS:\"natural product\" OR TITLE_ABS:\"phytochemical\" OR TITLE_ABS:\"compound library\" OR TITLE_ABS:\"pharmacophore\" OR TITLE_ABS:\"lead optimization\" OR TITLE_ABS:\"hit identification\")) AND OPEN_ACCESS:y AND IN_EPMC:y",
+      "sm_structure": "((TITLE_ABS:\"GLP-1R\" OR TITLE_ABS:\"GLP1R\" OR TITLE_ABS:\"GLP-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide-1 receptor\" OR TITLE_ABS:\"glucagon-like peptide 1 receptor\") AND (TITLE_ABS:\"cryo-EM\" OR TITLE_ABS:\"crystal structure\" OR TITLE_ABS:\"cryoelectron\") AND (TITLE_ABS:\"ligand\" OR TITLE_ABS:\"agonist\" OR TITLE_ABS:\"compound\" OR TITLE_ABS:\"modulator\")) AND OPEN_ACCESS:y AND IN_EPMC:y",
+      "sm_secretagogue": "((TITLE_ABS:\"GLP-1 secretion\" OR TITLE_ABS:\"GLP-1 secretagogue\" OR TITLE_ABS:\"GLP-1 release\") AND (TITLE_ABS:\"compound\" OR TITLE_ABS:\"small molecule\" OR TITLE_ABS:\"natural product\" OR TITLE_ABS:\"phytochemical\" OR TITLE_ABS:\"flavonoid\" OR TITLE_ABS:\"alkaloid\" OR TITLE_ABS:\"polyphenol\")) AND OPEN_ACCESS:y AND IN_EPMC:y"
+    }
+  },
+  "http": {
+    "user_agent": "glp1r-benchmark/0.1 (academic research pipeline)",
+    "connect_timeout_seconds": 15,
+    "timeout_seconds": 30,
+    "total_deadline_seconds": 120,
+    "max_attempts": 4,
+    "backoff_base_seconds": 2.0,
+    "concurrency": 4
+  },
+  "download": {
+    "skip_metadata_excluded": true
+  },
+  "metadata_exclude_pub_types": [
+    "review",
+    "review-article",
+    "systematic review",
+    "systematic-review",
+    "meta-analysis",
+    "editorial",
+    "comment",
+    "letter",
+    "news",
+    "erratum",
+    "published erratum",
+    "correction",
+    "retracted publication",
+    "retraction of publication",
+    "case reports",
+    "case-report",
+    "practice guideline",
+    "guideline",
+    "consensus development conference",
+    "scoping review",
+    "clinical trial protocol"
+  ]
+}

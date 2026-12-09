@@ -1,0 +1,33 @@
+PMC13272436  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                5p   never in context
+  DROP       Abstract (graphical)                               1p   never in context
+  CONTEXT    Introduction                                       2p   [title]
+  CONTEXT    Materials and methods                             16p   [title]
+  ANSWER     Results                                           14p   [title]
+  ANSWER     Discussion                                         6p   [title]
+  DROP       Acknowledgements                                   1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  UNMATCHED  (untitled)                                         3p   >>> REVIEW BY HAND (kept in answers.unclassified)
+  UNMATCHED  (untitled)                                         1p   >>> REVIEW BY HAND (kept in answers.unclassified)
+  DROP       Data availability statement                        1p   [title]
+  DROP       Ethics statement                                   1p   [title]
+  DROP       Author contributions                               1p   [title]
+  DROP       Conflict of interest                               1p   [title]
+  DROP       Generative AI statement                            2p   [title]
+  DROP       Publisher’s note                                   1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/16 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] Our research combined high-throughput screening in reporter cells, mechanistic studies in L-cell models, and in vivo validation in diabetic mice to identify Hesperetin/Naringenin as potent GLP-1 secretagogues and elucidate their activation of TGR5-dependent cAMP/PKA and Ca2+ pathways.   (States the screen's outcome and the study's conclusion: hesperetin/naringenin identified as 'potent' GLP-1 secretagogues acting via TGR5-dependent cAMP/PKA and Ca2+ pathways.)
+  REDACT     [model-review:methods] Hesperetin and Naringenin used in vivo and in vitro studies was purchased from MACKLIN (Shanghai, China).   (Methods name hesperetin and naringenin as the compounds taken into all in vitro and in vivo work, disclosing which of the 1,561 library compounds were the screening hits.)
+  REDACT     [model-review:methods] Age- and bodyweight-matched 16-week HFD-induced type 2 diabetic mice (Surwit et al., 1995; Cabello-Olmo et al., 2023; Phillips et al., 2022) used in the experiment were randomly divided into three groups: Group 1 (Vehicle, n = 6), Group 2 (Hesperetin at 100 mg/kg bodyweight, n = 6) and Group 3 (Naringenin at 100 mg/kg bodyweight, n = 6).   (In vivo arms are defined as hesperetin and naringenin groups, again revealing the compounds carried forward from the screen.)
+  REDACT     [model-review:methods] Quantification of protein levels were analyzed using ImageJ software.
+
+## Cellular thermal shift assay (CETSA)
+
+293 cells transfected with human TGR5 were treated with 10 μM Hesperetin, or 10 μM Naringenin or vehicle for 2 h, then they were resuspended in PBS and equally divided into 7 parts.   (CETSA is run only against TGR5 with hesperetin/naringenin, disclosing the receptor the study concludes is the target.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 4 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 4494 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     needs_review: 2 UNMATCHED section(s) with text

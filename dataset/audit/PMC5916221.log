@@ -1,0 +1,23 @@
+PMC5916221  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (toc)                                     1p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [title] 3 claim sentence(s) redacted
+  ANSWER     Results and discussion                             9p   [title] combined results+discussion -> results
+  ANSWER     Conclusions                                        1p   [title]
+  CONTEXT    Experimental                                      13p   [title]
+  DROP       Conflicts of interest                              1p   [title]
+  DROP       Supplementary Material                             3p   [title] may contain result tables
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    3p   [title]
+  -- sec-type used for 0/10 top-level sections; rest matched on title
+  REDACT     [Introduction] Here we developed a novel affinity MS technique that enables ligand screening towards wild-type active receptors embedded in the cell membranes.
+  REDACT     [Introduction] Most significantly, the challenging and laborious receptor purification step is eliminated in our workflow.
+  REDACT     [Introduction] We implemented this new approach to achieve high-throughput, label-free and unbiased ligand screening towards two GPCR targets, which resulted in the discovery of unreported orthosteric ligands and allosteric modulators for specific GPCRs.
+  REDACT     [model-review:methods] In the 5HT2CR experiment, 11 unknown ligands were pooled whereas in the GLP-1R experiment, all 29 initial hits were pooled.   (Discloses the yield of this study's own primary screen: 11 unknown 5-HT2CR ligands and 29 initial GLP-1R hits, which is a key outcome of the affinity-MS screen the paper reports.)
+  -- leakage review: claude subagent (Opus), leakage review set 7; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 7 (context sections only (introduction + methods))
+  -- token_count 4913 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

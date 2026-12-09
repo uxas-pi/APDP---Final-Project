@@ -1,0 +1,29 @@
+PMC7755393  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    Introduction                                       3p   [title] 2 claim sentence(s) redacted
+  ANSWER     Results                                           52p   [title]
+  ANSWER     Discussion                                        11p   [title]
+  CONTEXT    Materials and methods                             34p   [title] 1 table-wrap removed
+  DROP       Acknowledgements                                   1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       Contributor Information                            3p   [title]
+  DROP       Funding Information                                4p   [title]
+  DROP       Additional information                            16p   [title]
+  DROP       Additional files                                   1p   [title]
+  DROP       Data availability                                  3p   [title]
+  DROP       References                                         0p   [title]
+  -- sec-type used for 0/12 top-level sections; rest matched on title
+  -- removed from context: 1 table-wrap
+  REDACT     [Introduction] Our findings show that MS-275 enhances the expression of the genes involved in the GLP-1R signaling cascade improving fasting glycemia upon a short-term treatment and a chronic combined therapy reduces obesity in the DIO rodent model.
+  REDACT     [Introduction] The data, taken together thus provides a new dimension to the treatment of T2D and obesity.
+  REDACT     [model-review:introduction] We report herein the identification of a small molecule inhibitor of Class 1 histone deacetylases (HDACs) that significantly enhances the GLP-1R signaling.   (Announces this study's own result: identification of a Class 1 HDAC inhibitor that significantly enhances GLP-1R signaling.)
+  REDACT     [model-review:introduction] From a relatively smaller compound library, four Class 1 HDAC inhibitors were confirmed to enhance GLP-1R-mediated signaling, the most prominent among them being the Class 1 HDAC-inhibitor named Entinostat (MS-275) (Suzuki et al., 1999; Saito et al., 1999).   (Gives the screen's outcome in detail - four Class 1 HDAC inhibitors confirmed to enhance GLP-1R signaling, with Entinostat (MS-275) the most prominent - naming the hit carried forward.)
+  REDACT     [model-review:methods] At the 10th week, mice were randomized and subjected to pharmacological dosing (six mice/group), with an intraperitoneal injection of vehicle (0.1% DMSO in 0.9% normal saline) or subcutaneous injection of liraglutide (3 mg/kg body weight) twice weekly or intraperitoneal injection of MS-275 (5 mg/kg body weight) every alternate day for a period of 7 weeks until the 17th week.   (Methods name MS-275 as the compound dosed in the in vivo study, which by itself discloses which library compound emerged from the screen.)
+  -- leakage review: claude subagent (Opus), leakage review set 5; 3 sentence(s) removed
+  OVERLAP    "assessed in duplicates the dose-response curve represents the mean sem of three independent experiments"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "the camp generation was determined 5 15 30 and 90 min after krb wash by direct immunoassay"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "intraperitoneal injection of ms-275 5 mg kg body weight every alternate day"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 5 (context sections only (introduction + methods))
+  -- token_count 7406 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

@@ -1,0 +1,21 @@
+PMC2997064  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                3p   never in context
+  CONTEXT    Introduction                                       4p   [title]
+  ANSWER     Results                                           36p   [title]
+  ANSWER     Discussion                                        10p   [title]
+  CONTEXT    Materials and Methods                             17p   [title] 1 graphic removed
+  DROP       Supporting Information                            18p   [title] may contain result tables
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Footnotes                                          2p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                   18p   [title]
+  -- sec-type used for 0/9 top-level sections; rest matched on title
+  -- removed from context: 1 graphic
+  REDACT     [model-review:introduction] It could simultaneously activate a broad spectrum of anti-diabetic effects including decline of blood glucose, inhibition of food intake, slowing of gastric emptying, stimulation of insulin secretion, elevation of insulin sensitivity and reduction of body weight in diabetic db/db mice [27].   (Prior published results for Boc5, the compound under study, on almost exactly this study's endpoints: decline of blood glucose, inhibition of food intake, slowed gastric emptying, stimulated insulin secretion, raised insulin sensitivity and reduced body weight in db/db mice.)
+  REDACT     [model-review:introduction] Boc5 is a small molecule compound with reasonable affinity for GLP-1R and good safety profile in vivo.   (Prior pharmacology plus evaluative claims about the compound under study ('reasonable affinity for GLP-1R and good safety profile in vivo').)
+  REDACT     [model-review:introduction] We have previously identified a substituted cyclobutane, Boc5, that acts in vitro and in vivo as a full GLP-1R agonist [26].   (Prior result for the compound under study: Boc5 was previously identified as a full GLP-1R agonist in vitro and in vivo.)
+  -- leakage review: claude subagent (Opus), leakage review set 7; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 7 (context sections only (introduction + methods))
+  -- token_count 4500 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

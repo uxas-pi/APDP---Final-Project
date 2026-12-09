@@ -1,0 +1,22 @@
+PMC4514850  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [sec-type] 4 claim sentence(s) redacted
+  CONTEXT    Materials and Methods                             13p   [sec-type]
+  ANSWER     Results                                           15p   [sec-type]
+  ANSWER     Discussion                                         5p   [sec-type]
+  DROP       Supporting Information                            17p   [title] may contain result tables
+  DROP       Back: <ack>                                        1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  REDACT     [Introduction] By combining target-based and phenotypic screening, we identified one compound, WB403, which stimulated TGR5 activity moderately, while promoted GLP-1 secretion potently.
+  REDACT     [Introduction] Furthermore, it did not cause gallbladder filling which is a common problem reported for TGR5 agonists.
+  REDACT     [Introduction] Further investigation demonstrated that WB403 effectively reduced fasting blood glucose (FBG) and postprandial blood glucose (PBG) as well as the glycosylated hemoglobin A1c (HbA1c) of T2DM mice, which is associated with preservation of β-cell mass and function.
+  REDACT     [Introduction] In conclusion, WB403 may have the potential to be developed in the future as anti-diabetic therapeutics.
+  REDACT     [model-review:methods] WB403, 4-(5-((4-bromobenzyloxy)-methyl)-4-methylthiazol-2-yl)-2-ethylpyridine was synthesized in our lab.   (The introduction ends by saying a compound library was built from reported TGR5 agonists; this methods sentence then names and gives the structure of the single compound carried forward, disclosing which library member was the screening hit. WB403 is then used throughout the methods as the only test article.)
+  REDACT     [model-review:methods] All the mice were monitored at least daily, and no adverse events were observed.   (States an observed safety outcome of this study's own animal experiments: no adverse events were observed in any mice during daily monitoring.)
+  -- leakage review: claude subagent (Opus), leakage review set 7; 2 sentence(s) removed
+  OVERLAP    "the oral bioavailability f was calculated as f auc0 p o auc0 i v dose i v dose p o"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 7 (context sections only (introduction + methods))
+  -- token_count 3498 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

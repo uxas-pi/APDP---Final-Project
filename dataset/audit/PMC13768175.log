@@ -1,0 +1,30 @@
+PMC13768175  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  DROP       Abstract (web-summary)                             1p   never in context
+  CONTEXT    Main                                               3p   [title]
+  ANSWER     Results                                           90p   [sec-type]
+  ANSWER     Discussion                                         8p   [sec-type]
+  CONTEXT    Methods                                           67p   [title]
+  DROP       Online content                                     1p   [title]
+  DROP       Supplementary information                          3p   [title] may contain result tables
+  DROP       Source data                                        8p   [title] may contain result tables
+  DROP       Back: <app-group>                                 66p   may contain result tables
+  DROP       Back: <fn-group>                                   3p
+  DROP       Back: <sec>                                        2p
+  DROP       Back: Acknowledgements                             1p
+  DROP       Back: Author contributions                         1p
+  DROP       Back: Peer review                                  1p
+  DROP       Back: Funding                                      1p
+  DROP       Back: Data availability                            1p
+  DROP       Back: Competing interests                          1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 2/7 top-level sections; rest matched on title
+  REDACT     [model-review:methods] In the observed results, testing stopped at superiority of safiglipron 60 mg versus dapagliflozin for HbA1c change (P = 0.0789).   (Reports observed hierarchical-testing result: 90 mg NI, 60 mg NI and 30 mg NI and 90 mg superiority passed; 60 mg superiority failed with observed P value)
+  REDACT     [model-review:methods] Subsequent analyses were not confirmatory.   (Follows the observed stopping point; implies all later hypotheses (30 mg superiority, HbA1c targets, FPG, body weight) were not confirmed)
+  REDACT     [model-review:methods] Post hoc exploratory analyses of treatment-related TEAEs and adverse events leading to permanent treatment discontinuation used logistic regression models with treatment group as a fixed effect, with and without a random intercept for study center (Supplementary Table 15).   (Post hoc analyses of treatment-related TEAEs and AE-related discontinuations hint at an observed between-group imbalance worth investigating (weak))
+  -- leakage review: claude subagent (Opus 5.5), leakage review SM batch B; 3 sentence(s) removed
+  OVERLAP    "the safety population included all randomized participants who received at least one dose of study treatment"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus 5.5), SM batch 2 (context sections only (introduction + methods))
+  -- token_count 5785 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

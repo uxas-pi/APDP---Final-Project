@@ -1,0 +1,24 @@
+PMC4926213  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  ANSWER     Results                                           17p   [title]
+  ANSWER     Discussion                                         5p   [title]
+  ANSWER     Conclusion                                         1p   [title]
+  CONTEXT    Methods                                           16p   [title]
+  DROP       Additional Information                             1p   [title]
+  DROP       Supplementary Material                             0p   [title] may contain result tables
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    0p   [title]
+  -- sec-type used for 0/10 top-level sections; rest matched on title
+  REDACT     [(lead paragraphs)] In this manuscript we report: 1) for the first time our findings on the (3 + 2) methodology, 2) expanded substrate scope for the (4 + 3) annulation, 3) the identification of one of these compounds, JWU-A021, as a potent GLP-1 secretagogue, and 4) experimental evidence indicating that JWU-A021 likely operates in the intestinal L-cells by elevating the intracellular [Ca2+] by means of activating the Transient Receptor Potential Ankyrin 1 channel (TRPA1)4.
+  REDACT     [model-review:methods] The ELISA-based primary screen to identify JWU-A021 as a GLP-1 secretagogue was performed as part of the Open Innovation Drug Discovery Program (OIID) of Eli Lilly and Company.   (Names JWU-A021 as the compound the primary screen identified as a GLP-1 secretagogue - the outcome of the library screen this study reports.)
+  REDACT     [model-review:methods] Subsequent identification of JWU-A021 as a TRPA1 channel activator was achieved at the Holz laboratory in a fura-2-based secondary screen that used a panel of calcium channel blockers or activators.   (States the secondary screen's result outright: JWU-A021 was identified as a TRPA1 channel activator, which is the mechanistic answer the study is asking for.)
+  REDACT     [model-review:methods] Test solutions containing JWU-A021 were applied to single cells from a puffer pipette using a PicoSpritzer III pressure ejection system (Parker Hannifin, Hollis, NH).   (Electrophysiology methods name JWU-A021 as the single compound applied to cells, disclosing which library member was carried forward.)
+  -- leakage review: claude subagent (Opus), leakage review set 5; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 5 (context sections only (introduction + methods))
+  -- token_count 4122 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

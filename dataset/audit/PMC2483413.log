@@ -1,0 +1,22 @@
+PMC2483413  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                3p   never in context
+  CONTEXT    Introduction                                       8p   [title]
+  ANSWER     Results                                           19p   [title]
+  ANSWER     Discussion                                        12p   [title]
+  CONTEXT    Materials and Methods                             12p   [title]
+  DROP       Supporting Information                             6p   [title] may contain result tables
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Footnotes                                          2p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    6p   [title]
+  -- sec-type used for 0/9 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] In all aspects investigated so far, Boc5 mimics the therapeutic spectrum associated with peptidic agonists, and can fully or partially normalize metabolic derangements manifest in db/db mice.   (States the study's own conclusion: Boc5 mimics the full therapeutic spectrum of peptidic agonists and fully or partially normalizes metabolic derangements in db/db mice.)
+  REDACT     [model-review:introduction] Boc5 may thus represent a chemical scaffold for the pharmaceutical development of orally available incretin mimetics.   (Concluding evaluative claim that Boc5 may be a scaffold for oral incretin mimetic development - presupposes a positive result.)
+  REDACT     [model-review:introduction] But none reported an in vivo effect prior to our recent identification of Boc5, a substituted cyclobutane, as a full GLP-1R agonist [24].   (Prior pharmacology of the very compound tested here, identifying Boc5 as a full GLP-1R agonist, which signals the expected direction of the in vivo results.)
+  REDACT     [model-review:methods] Dose-response for the effect of Boc5 treatment was then assessed at the time-point (6 h) where differences from vehicle-treated mice were greatest.   (Reveals an own-experiment finding: that Boc5-treated mice differed from vehicle on gastric emptying and that the difference peaked at 6 h.)
+  REDACT     [model-review:methods] Finally, the specificity of Boc5 to suppress gastric emptying was examined with a GLP-1R selective antagonist, exendin(9–39) (Ana Spec, San Jose, CA).   (Phrases the antagonist experiment as testing 'the specificity of Boc5 to suppress gastric emptying', presupposing that Boc5 suppressed gastric emptying.)
+  -- leakage review: claude subagent (Opus), leakage review set 5; 5 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 5 (context sections only (introduction + methods))
+  -- token_count 3463 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

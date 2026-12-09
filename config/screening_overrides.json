@@ -1,0 +1,20 @@
+{
+  "decided": "2026-12-08",
+  "decided_by": "Claude main session, reviewing the five abstract-screening subagents' borderline calls",
+  "note": "Each entry overrides the subagent decision for that paper. Format: [decision, category, reason].",
+  "overrides": {
+    "PMC4462761": ["exclude", null, "Crude coffee polyphenol extract: no single defined compound as the intervention."],
+    "PMC7523044": ["exclude", null, "Crude Rhazya stricta root fractions: no single defined compound."],
+    "PMC6885171": ["exclude", null, "Crude Hibiscus extract; constituents implicated only by docking."],
+    "PMC7215673": ["exclude", null, "Herbal formula/extract; constituents implicated only by docking."],
+    "PMC13204717": ["exclude", null, "Multi-flavonoid standardized blend, not one defined compound."],
+    "PMC13190304": ["exclude", null, "Peptide-small molecule conjugate acting at PPARs; matches the exclusion of the estradiol-GLP-1 conjugate."],
+    "PMC13688977": ["exclude", null, "Override reversed 2026-12-08 after reading the full text: the paper validates a liver-spheroid platform against many hepatotoxins; danuglipron and orforglipron appear only ~6 times each. The subagent's original exclusion was right."],
+    "PMC11167311": ["computational_only", "computational", "ML virtual screening; the abstract claims hits but describes no assay, so not treated as experimental."],
+    "PMC7056933": ["computational_only", "computational", "DeepCPI screening; the subagent itself judged the dominant evidence computational."],
+    "PMC8640454": ["adjacent", "in_vivo", "Morroniside called a non-peptide GLP-1R agonist but GLP-1R dependence is not shown experimentally."],
+    "PMC11203424": ["core", "cell_mech", "Full text confirms wet-lab work: orthosteric vs allosteric GLP-1R agonists, insulin secretion and cAMP in INS-1E cells, no docking."],
+    "PMC13299201": ["core", "cell_mech", "Full text confirms luciferase reporter assays of ginsenosides Rg1/Rg2/Rg3 at GLP-1R alongside computation; defined natural products acting at GLP-1R."],
+    "PMC12544220": ["exclude", null, "Conference abstract, title only, no retrievable study content."]
+  }
+}

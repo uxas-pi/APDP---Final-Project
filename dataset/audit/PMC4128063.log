@@ -1,0 +1,21 @@
+PMC4128063  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                4p   never in context
+  CONTEXT    Introduction                                       5p   [sec-type] 4 claim sentence(s) redacted
+  CONTEXT    Methods                                           10p   [sec-type]
+  ANSWER     Results                                           42p   [sec-type]
+  ANSWER     Discussion                                         9p   [sec-type]
+  DROP       Back: <ack>                                        1p
+  DROP       Back: Conflict of interest                         1p
+  DROP       Back: References                                   0p
+  DROP       Back: <glossary>                                   5p
+  -- sec-type used for 4/4 top-level sections; rest matched on title
+  REDACT     [Introduction] Here we report the use of a simple, robust, Saccharomyces cerevisiae system in which single GPCR-G protein couplings can be observed (Dowell and Brown, 2002) to study the effect of G protein subunit on GLP-1 receptor activation.
+  REDACT     [Introduction] Previous studies have highlighted the robust nature of yeast signalling assays for determining relative efficacies of agonists and affinity values for both agonists and antagonists (Stewart et al., 2009).
+  REDACT     [Introduction] Further, the individual nature of the GPCR-G protein coupling permits identification of potential signalling bias in the absence of competing G proteins and other GPCRs.
+  REDACT     [Introduction] Our data provide direct evidence for multiple high affinity couplings for all GLP-1 receptor agonists and establishes the yeast platform as a robust tool to screen for more selective highly efficacious mimetic compounds in the future.
+  REDACT     [model-review:methods] For chimeric strains that did not initially appear to functionally couple (n = 16 isolates) to GLP-1 receptors, expression of the receptor was confirmed using immunoblotting. ## Yeast growth assay GPCR activation was measured using an assay for yeast growth adapted from Bertheleme et al.   (Discloses an own-experiment observation bearing on the paper's main readout: some Galpha-chimera strains failed to couple functionally to the GLP-1 receptor despite confirmed receptor expression.)
+  -- leakage review: claude subagent (Opus), leakage review set 4; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 4 (context sections only (introduction + methods))
+  -- token_count 3212 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

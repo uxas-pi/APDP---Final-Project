@@ -1,0 +1,30 @@
+PMC9014410  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    Introduction                                       4p   [title] 1 fig removed; 3 claim sentence(s) redacted
+  ANSWER     Results and Discussion                            21p   [title] combined results+discussion -> results
+  ANSWER     Conclusions                                        1p   [title]
+  CONTEXT    Experimental Section                              36p   [title]
+  DROP       Back: Supporting Information Available             3p
+  DROP       Back: Supplementary Material                       2p
+  DROP       Back: Author Present Address                       1p
+  DROP       Back: Author Present Address                       1p
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: <notes>                                      1p
+  DROP       Back: <notes>                                      1p
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: <glossary>                                   7p
+  DROP       Back: References                                   0p
+  -- sec-type used for 0/4 top-level sections; rest matched on title
+  -- removed from context: 1 fig
+  REDACT     [Introduction] In the present study, we have addressed GLP-1R activation via allosteric modulation, which is now a well-established paradigm for GPCR targets that provides both challenges and advantages for drug discovery over classic orthosteric ligands.
+  REDACT     [Introduction] Drugs that target a GLP-1R allosteric site may improve receptor specificity, thereby reducing side effects.
+  REDACT     [Introduction] Most of the allosteric modulators of the GLP-1R that have been described (Figure 1) display suboptimal potency and/or pharmacokinetics.20−25 Recently, a program toward optimization of LSN3160440 has succeeded in the discovery of structurally related LSN3318839 as an orally efficacious GLP-1 modulator.26 Herein, we report the discovery of the small molecule V-0219 (compound 9), a very potent PAM of the GLP-1R that doubles insulin secretion at nanomolar concentrations and shows oral activity in rodent models of food intake and glucose handling.
+  REDACT     [model-review:methods] The day of the experiment, 30 min after ip injection of 9, animals were placed in the center of the maze, facing an open arm.   (Names the single compound carried forward into in vivo behavioural testing ('30 min after ip injection of 9'), disclosing which member of the synthesized series was the lead; this is reinforced by compound 9 alone being resolved into enantiopure (R)- and (S)-forms in the chemistry section.)
+  -- leakage review: claude subagent (Opus), leakage review set 7; 1 sentence(s) removed
+  OVERLAP    "4 1 3 4 trifluoromethyl phenyl 1 2 4-oxadiazol-5-yl methyl piperidin-3-yl methyl morpholine"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "1 3 4 trifluoromethyl phenyl 1 2 4-oxadiazol-5-yl methyl piperidin-3-yl methyl morpholine"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "1 3 4 trifluoromethyl phenyl 1 2 4-oxadiazol-5-yl methyl piperidin-3-yl methyl morpholine"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 7 (context sections only (introduction + methods))
+  -- token_count 8712 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

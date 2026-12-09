@@ -1,0 +1,25 @@
+PMC4839733  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       5p   [title] 4 claim sentence(s) redacted
+  CONTEXT    Materials and Methods                             10p   [title]
+  ANSWER     Results                                           18p   [title]
+  ANSWER     Discussion                                         5p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Data Availability                                  1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/9 top-level sections; rest matched on title
+  REDACT     [Introduction] We show that compounds 2 and B caused cAMP production, similar to that of GLP-1, in cells expressing hGLP-1R but induced neither intracellular Ca2+ accumulation nor ERK phosphorylation nor hGLP-1R internalisation.
+  REDACT     [Introduction] The antagonists Ex(9–39) and JANT-4 and the hGLP-1R V36A mutant abolished GLP-1 induced cAMP production but had no effect on cAMP production stimulated by compound 2 or compound B, confirming that they act as ago-allosteric modulators of GLP-1R.
+  REDACT     [Introduction] Further, we showed that the small molecule agonists inhibit GLP-1 induced hGLP-1R internalisation, intracellular Ca2+ accumulation and ERK phosphorylation.
+  REDACT     [Introduction] Taken together, these results suggest that ago-allosteric agonists such as compounds 2 and B binding to GLP-1R activate specific signalling pathways (biased agonism) that are less favourable to internalisation of the receptor.
+  REDACT     [model-review:introduction] These compounds binding site(s) on GLP-1R is spatially and functionally distinct from the primary agonist GLP-1 (orthosteric) binding site [4, 19].   (Presupposes the answer to one of this study's stated questions (whether compounds 2 and B bind the orthosteric GLP-1 site): asserts their binding site is spatially and functionally distinct from the orthosteric site.)
+  REDACT     [model-review:introduction] However, they act as ago-allosteric modulators of GLP-1R by enhancing GLP-1 binding to the GLP-1R [17, 18].   (States the mechanistic conclusion the study sets out to test - that the compounds act as ago-allosteric modulators enhancing GLP-1 binding - presupposing the outcome of the antagonist and V36A-mutant experiments.)
+  REDACT     [model-review:introduction] Furthermore, compounds 2 and B act in an additive manner to increase GLP-1 induced insulin secretion [17, 18].   (Prior result for the two compounds under study (acting additively to increase GLP-1-induced insulin secretion) telegraphs the direction of this study's assessment of their effect on GLP-1-mediated receptor activation.)
+  REDACT     [model-review:introduction] The small molecule agonists, compounds 2 and B, have been shown to modulate differently the GLP-1R activation [24, 25].   (Prior finding about the compounds under study - that compounds 2 and B 'modulate differently the GLP-1R activation' - signals the key differential/biased-signalling result this paper measures.)
+  -- leakage review: claude subagent (Opus), leakage review set 3; 4 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 3 (context sections only (introduction + methods))
+  -- token_count 3406 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

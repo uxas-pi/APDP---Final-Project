@@ -1,0 +1,28 @@
+PMC8301998  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    1. Introduction                                    4p   [title] 3 claim sentence(s) redacted
+  CONTEXT    2. Materials and Methods                           6p   [title]
+  ANSWER     3. Results                                        21p   [title]
+  ANSWER     4. Conclusions                                     1p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Supplementary Materials                            2p   [title] may contain result tables
+  DROP       Author Contributions                               1p   [title]
+  DROP       Funding                                            1p   [title]
+  DROP       Institutional Review Board Statement               1p   [title]
+  DROP       Informed Consent Statement                         1p   [title]
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       Conflicts of Interest                              1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    2p   [title]
+  -- sec-type used for 0/15 top-level sections; rest matched on title
+  REDACT     [1. Introduction] Here, we report the discovery of allosteric modulators of GLP-1R by computational screening and experimental validation.
+  REDACT     [1. Introduction] Focused on an extra-helical allosteric site (outside of the intracellular half of TMs 5-6-7 at the lipid interface) where the NAM PF-0637222 and PAM compound 2 bind, we developed a new virtual screening strategy to discover allosteric modulators at the lipid interface of GPCR TMD: SBVS takes the lipid interactions into consideration and LBVS retains the specific residue contacts involved in the allosteric site.
+  REDACT     [1. Introduction] Verified using cAMP accumulation and radiolabeled ligand binding assays, two NAMs and seven PAMs were discovered using these two methods, respectively.
+  REDACT     [model-review:methods] Finally, 42 compounds, including one compound shared by LBDD (ZINC72191544), were chosen and purchased from TargetMol (Boston, MA, USA) with a specified purity of >95% for experimental validation (Table S2). ## 2.5. cAMP Accumulation Assay cAMP accumulation was measured using the LANCE Ultra cAMP kit (PerkinElmer, Boston, MA, USA) according to the manufacturer’s instructions.   (Singles out one named compound (ZINC72191544) as the consensus pick of both virtual-screening workflows, which hints at which compound was carried forward as the hit.)
+  -- leakage review: claude subagent (Opus), leakage review set 4; 1 sentence(s) removed
+  OVERLAP    "plants score 75 and ifp similarity ifp score of 0 6 cutoff were applied to"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 4 (context sections only (introduction + methods))
+  -- token_count 3842 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

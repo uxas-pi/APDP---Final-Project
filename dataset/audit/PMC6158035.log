@@ -1,0 +1,43 @@
+PMC6158035  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                5p   never in context
+  DROP       Abstract (author-highlights)                       4p   never in context
+  CONTEXT    Introduction                                       5p   [title] 11 claim sentence(s) redacted
+  CONTEXT    Materials and methods                             16p   [title]
+  ANSWER     Results                                           12p   [title]
+  ANSWER     Discussion                                         7p   [title]
+  DROP       Acknowledgements                                   1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       Conflict of interest                               1p   [title]
+  DROP       Supplementary data                                 1p   [title] may contain result tables
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    0p   [title]
+  -- sec-type used for 0/10 top-level sections; rest matched on title
+  REDACT     [Introduction] In this report, we provide evidence that KDT501 and, by inference natural isohumulones, exert their anti-diabetic effects via modulation of bitter taste receptor signaling in the gut.
+  REDACT     [Introduction] A principal mediator of these effects is GLP-1, which has broad effects on physiology and in reversing metabolic dysfunction.
+  REDACT     [Introduction] We show that KDT501 activates a single mouse (Tas2r108) or human (TAS2R1) bitter taste receptor (of 35 and 25, respectively).
+  REDACT     [Introduction] Enteroendocrine cells exposed to KDT501 secreted GLP-1, and this effect was blunted in cells depleted of Tas2r108.
+  REDACT     [Introduction] The excellent selectivity of KDT501 enabled us to use this compound as a tool to examine the impact of activation of bitter taste receptor signaling in obesity-diabetes.
+  REDACT     [Introduction] DIO mice treated with a single dose of KDT501 had enhanced glucose tolerance.
+  REDACT     [Introduction] Chronic dosing resulted in weight loss, reduced fat mass, increased energy expenditure, greater glucose tolerance and insulin sensitivity, and a normalization of plasma lipid profiles accompanied by broad suppression of circulating inflammatory markers.
+  REDACT     [Introduction] The basis of these benefits is a remodeling of gut hormone secretion and bile acid homeostasis that includes stimulation of GLP-1 release.
+  REDACT     [Introduction] These findings indicate that targeting gut bitter taste receptors may be of utility in metabolic disease.
+  REDACT     [Introduction] Further, co-treatment with a dipeptidyl peptidase IV (DPP-IV, the enzyme that degrades GLP-1) inhibitor considerably augmented the incretin-based benefits of this pure isohumulone, stressing the potential advantage of combined administration of an incretin secretagogue (e.g., KDT501) with DPP-IV inhibitors in clinical use.
+  REDACT     [Introduction] Our results illustrate an interesting paradigm by which naturally occurring compounds can harness gut signaling to alter whole body metabolism.
+  REDACT     [model-review:introduction] This derivative of hops tetrahydro iso-α-acids retained the desirable properties of natural isohumulone mixtures [13].   (Evaluative prior claim about the compound under study (KDT501 'retained the desirable properties' of isohumulone mixtures).)
+  REDACT     [model-review:introduction] DIO mice and Zucker Diabetic Fatty rats treated orally with KDT501 showed decreased weight and fat mass, increased insulin sensitivity, and reduced plasma lipids.   (Prior published results for KDT501 itself on this study's endpoints: decreased weight and fat mass, increased insulin sensitivity, reduced plasma lipids in DIO mice and ZDF rats.)
+  REDACT     [model-review:methods] Lentiviral shRNA constructs targeting mouse Tas2r108 (TRCN0000418872 and TRCN0000072142) and the corresponding controls (SHC202 and SHC002) were purchased from Sigma–Aldrich.   (Methods name Tas2r108 as the single receptor knocked down, disclosing which of the 34 mouse / 25 human bitter taste receptors in the screening panel was the hit.)
+  REDACT     [model-review:methods] Experimental results were similar with both shRNAs, and results from first- (TRCN0000072142) and second-generation (TRCN0000418872) TRC vectors are shown in the supplementary and main figures, respectively.
+
+## Plasma lipid and hormone measurements
+
+Blood was collected from the tail of non-sedated mice, retro-orbital plexus of isoflurane-sedated mice, or by cardiac puncture upon euthanasia.   (Methods report an own-study result (both shRNA constructs gave similar experimental results).)
+  REDACT     [model-review:methods] Overall recovery of spiked KDT501 in tissue samples was between 90% and 105% (n = 3 for each spiking level), and the matrix effect was similar between tissues, denoting the accuracy and robustness of the analytical methods.
+
+## Activity-based protein profiling (ABPP)
+
+To evaluate the ability of KDT501 to inhibit the serine hydrolase DPP-IV, we used activity-based protein profiling, a chemoproteomic method that allows measurement of the activity of enzymes in native systems using chemical probes.   (Methods report observed values from this study's own experiments (90-105% recovery of spiked KDT501) with an evaluative claim about accuracy and robustness.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 5 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 4187 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

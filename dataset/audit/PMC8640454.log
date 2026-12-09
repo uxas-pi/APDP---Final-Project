@@ -1,0 +1,27 @@
+PMC8640454  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       3p   [title] 3 claim sentence(s) redacted
+  CONTEXT    Methods and Materials                             14p   [sec-type] 1 table-wrap removed
+  ANSWER     Results                                            9p   [sec-type]
+  ANSWER     Discussion                                         4p   [sec-type]
+  DROP       Back: <ack>                                        1p
+  DROP       Back: Data availability statement                  1p
+  DROP       Back: Ethics statement                             1p
+  DROP       Back: Author contributions                         1p
+  DROP       Back: Funding                                      1p
+  DROP       Back: Conflict of Interest                         1p
+  DROP       Back: Publisher’s Note                             1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 3/4 top-level sections; rest matched on title
+  -- removed from context: 1 table-wrap
+  REDACT     [Introduction] In addition, we also found that morroniside, a secoiridoid glycoside from Cornus officinalis, was a class of small molecule non-peptide GLP-1R agonists and attenuated mechanical allodynia and thermal hyperalgesia by both systemic and intrathecal administration, which were completely blocked by pretreatment with intrathecal exendin (9-39), a classic GLP-1 receptor antagonist (Xu et al., 2017).
+  REDACT     [Introduction] Its analgesia in spinal nerve ligation–induced neuropathic pain was further proved to be related to the inducible expression of IL-10 and beta-endorphin, which could be reversed by primary antibodies of IL-10 and beta-endorphin in primary cultured microglia (Tang et al., 2020).
+  REDACT     [Introduction] In current studies, the mechanism of morroniside against ischemic stroke was also elucidated as prohibiting neural apoptosis and MMP2/9 expression, enhancing angiogenesis and improving microvascular functional integrity of the neurovascular unit after cerebral ischemia (Sun et al., 2014; Liu et al., 2016; Zeng et al., 2018).
+  REDACT     [model-review:introduction] This study intended to systematically reveal the promotion of M2 polarization and the enhancement of IL-10 expression by morroniside, and evaluate the pharmacodynamic effect of morroniside in a cell model induced by oxidative damage and a mouse model induced by ischemia/reperfusion.   (The stated aim presupposes the answer: it is to 'reveal the promotion of M2 polarization and the enhancement of IL-10 expression by morroniside', i.e. the direction of this study's main outcomes is asserted.)
+  REDACT     [model-review:introduction] Our previous studies demonstrated that a glucagon-like peptide-1 receptor (GLP-1R) agonist exenatide promoted M2 polarization and the expression of cell-specific anti-inflammatory factor IL-10 through cyclic-AMP (cAMP)/protein kinase A (PKA)/p38β pathway in neuropathological pain model (Wu et al., 2017a; Wu et al., 2018a; Wu et al., 2018b).   (Prior work from the same laboratory giving the identical result pattern (GLP-1R agonist promotes M2 polarization and IL-10 via cAMP/PKA/p38-beta) for this study's endpoints and mechanism.)
+  REDACT     [model-review:methods] Primary antibody anti-phospho-p38 (1:1,000, Novus Biologicals Cat# NBP1-84305) was used for target protein with β-actin antibody (1:5,000, Santa Cruz Biotechnology Cat# sc-47778) as reference protein.   (Although three MAPK inhibitors (SB203580, U0126, SP600125) are used, the Western blot targets only phospho-p38, disclosing which pathway turned out to be the operative one.)
+  -- leakage review: claude subagent (Opus), leakage review set 5; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 5 (context sections only (introduction + methods))
+  -- token_count 3210 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

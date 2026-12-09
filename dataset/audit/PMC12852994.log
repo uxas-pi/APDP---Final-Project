@@ -1,0 +1,33 @@
+PMC12852994  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  DROP       (floating <boxed-text>)                           10p   may contain result tables
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  CONTEXT    Materials and Methods                             19p   [title] 1 fig removed
+  ANSWER     Results                                           32p   [title]
+  ANSWER     Discussion                                        12p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Abbreviations                                     34p   [title]
+  DROP       Contributor Information                           20p   [title]
+  DROP       Funding                                            1p   [title]
+  DROP       Disclosures                                        1p   [title]
+  DROP       Data Availability                                  1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/11 top-level sections; rest matched on title
+  -- removed from context: 1 fig
+  REDACT     [model-review:introduction] Recent work showed the favorable metabolic response to blocking this pathway; male mice with an intestine-specific Acsl5 KO were protected from high-fat diet (HFD)-induced obesity, glucose intolerance, insulin resistance, and hepatic steatosis, and had lower circulating total cholesterol and increased circulating GLP-1 levels, in association with decreased food consumption (FC) and delayed gastric emptying (GE) [12].   (Recounts prior Acsl5-knockout results that map one-to-one onto this study's own endpoints (protection from diet-induced obesity, glucose intolerance, insulin resistance, hepatic steatosis, lower cholesterol, increased GLP-1, decreased food consumption, delayed gastric emptying), giving the direction of nearly every outcome measured here.)
+  REDACT     [model-review:introduction] This HTPS, and confirmatory data from additional mouse cohorts, identified a favorable metabolic phenotype in both male and female Acsl5 KO mice that included the above observations by Griffin et al [12] and extended them by showing minimal loss of lean body mass (LBM) along with ileal brake activation as a likely mechanism behind many of the metabolic effects of intestinal ACSL5 deficiency.   (States this study's own results: the screen plus confirmatory cohorts 'identified a favorable metabolic phenotype in both male and female Acsl5 KO mice', with minimal lean-body-mass loss and ileal brake activation as the mechanism.)
+  REDACT     [model-review:introduction] This favorable metabolic phenotype led to a program for developing small molecule ACSL5 inhibitors (ACSL5i).   (Evaluative conclusion drawn from this study's own phenotype ('This favorable metabolic phenotype led to a program for developing small molecule ACSL5 inhibitors').)
+  REDACT     [model-review:methods] Several classes of hits were identified.   (Reports the outcome of the compound screen ('Several classes of hits were identified').)
+  REDACT     [model-review:methods] After extraction, 500 μL of each extract and 50 μL serum were added to 18 mL Hionic Fluor (PerkinElmer) and DPMs measured as in the TGLL assay.
+
+## Active GLP-1 Studies
+
+The effects of Acsl5 KO, LP-856866 and/or sitagliptin on circulating active GLP-1 (aGLP-1) levels over time were assessed after baseline delivery of a 45% HFD meal.   (Names LP-856866 as the ACSL5 inhibitor taken into the in vivo GLP-1 studies, disclosing which compound was carried forward from the screen.)
+  -- leakage review: claude subagent (Opus), leakage review set 1; 5 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 1 (context sections only (introduction + methods))
+  -- token_count 5614 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

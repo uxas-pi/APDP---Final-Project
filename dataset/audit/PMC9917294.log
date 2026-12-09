@@ -1,0 +1,24 @@
+PMC9917294  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    1. Introduction                                    2p   [sec-type]
+  ANSWER     2. Results                                         8p   [sec-type]
+  ANSWER     3. Discussion                                      5p   [sec-type]
+  CONTEXT    4. Materials and Methods                          13p   [title]
+  ANSWER     5. Conclusions                                     1p   [sec-type]
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Institutional Review Board Statement         1p
+  DROP       Back: Informed Consent Statement                   1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                       7p   figures/tables outside body
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] It was found that the inhibition of UCP-2 by genipin in pancreatic islets increases ATP production, leading to the closure of K(ATP) channels and a subsequent increase in insulin secretion [17,18].   (Prior published results for genipin, the compound under study: UCP-2 inhibition by genipin in islets raises ATP, closes K(ATP) channels and increases insulin secretion - a secretory outcome of the same compound closely related to this study's GLP-1 secretion endpoint.)
+  REDACT     [model-review:introduction] Interestingly, recent studies demonstrated that genipin is an inhibitor of uncoupling protein-2 (UCP-2), a mitochondrial inner membrane carrier protein expressed in various tissues [16].   (Prior result for the compound under study: genipin was demonstrated to be a UCP-2 inhibitor, supplying the mechanism this paper's secretion findings rest on.)
+  -- leakage review: claude subagent (Opus), leakage review set 7; 2 sentence(s) removed
+  OVERLAP    "insulin tolerance test itt pyruvate tolerance test ptt and glucose tolerance test gtt"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 3007 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

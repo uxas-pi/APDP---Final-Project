@@ -1,0 +1,22 @@
+PMC4865917  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       5p   [sec-type]
+  CONTEXT    Experimental Procedures                           13p   [sec-type] 1 graphic removed
+  ANSWER     Results                                           34p   [sec-type]
+  ANSWER     Discussion                                         6p   [sec-type]
+  DROP       Author Contributions                               1p   [title]
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: <fn-group>                                  16p
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  -- removed from context: 1 graphic
+  REDACT     [model-review:introduction] In line with this, the work presented herein shows that BETP potentiates insulin secretion in a glucose- and GLP-1R-dependent manner, therefore bolstering the potential therapeutic utility of allosterically modulating receptor activity.   (States this study's own result outright: BETP potentiates insulin secretion in a glucose- and GLP-1R-dependent manner, with an evaluative conclusion about therapeutic utility.)
+  REDACT     [model-review:introduction] To further interrogate the mechanism whereby covalent modification enhances GLP-1R function, we describe the discovery and characterization of several electrophilic chemotypes that potentiate GLP-1R activity in a Cys-347-dependent manner.   (States the study's own outcome: discovery of several electrophilic chemotypes that potentiate GLP-1R activity in a Cys-347-dependent manner.)
+  REDACT     [model-review:introduction] Importantly, the results indicate that structurally diverse compounds that have the ability to access the third inner membrane loop of the GLP-1R can enhance receptor signaling of this important therapeutic target.   (Explicitly reports this paper's results ('the results indicate...') - structurally diverse compounds accessing ICL3 enhance receptor signalling.)
+  REDACT     [model-review:introduction] Because the positive allosteric mechanism likely occurs through structural modification that results in the formation of an intracellular adduct, strategies aimed at targeting this site may facilitate efforts to stabilize the GLP-1R in an active confirmation and possibly enable new ligand identification approaches.   (Conclusion drawn from this study's own findings about the covalent intracellular-adduct mechanism of positive allosteric modulation.)
+  -- leakage review: claude subagent (Opus), leakage review set 4; 4 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 4 (context sections only (introduction + methods))
+  -- token_count 5242 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

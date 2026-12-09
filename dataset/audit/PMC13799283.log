@@ -1,0 +1,30 @@
+PMC13799283  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  DROP       Abstract (graphical)                               0p   never in context
+  DROP       Abstract (toc-graphic)                             0p   never in context
+  CONTEXT    Introduction                                       8p   [title] 1 fig removed; 3 claim sentence(s) redacted
+  CONTEXT    Material and Methods                              34p   [title] 2 fig removed
+  ANSWER     Results and Discussion                            46p   [title] combined results+discussion -> results
+  ANSWER     Conclusions                                        5p   [title]
+  DROP       Supplementary Material                             0p   [title] may contain result tables
+  DROP       Back: <ack>                                        1p
+  DROP       Back: <notes>                                      1p
+  DROP       Back: <notes>                                      5p
+  DROP       Back: <notes>                                      1p
+  DROP       Back: <notes>                                      1p
+  DROP       Back: <notes>                                      1p
+  DROP       Back: <ref-list>                                   0p
+  -- sec-type used for 0/5 top-level sections; rest matched on title
+  -- removed from context: 3 fig
+  REDACT     [Introduction] Here, we address these challenges by implementing an integrated virtual screening workflow that combines complementary ligand-based and structure-based approaches and exploits consensus across multiple screening methodologies and active GLP-1R conformations.
+  REDACT     [Introduction] By explicitly leveraging methodological complementarity and multiconformation consensus, the proposed framework aims to reduce conformational and chemotype bias while improving hit prioritization robustness.
+  REDACT     [Introduction] Using this strategy, we were able to identify three chemically distinct GLP-1R agonist candidates (Figure ) from large compound libraries: GQB47810 (nonpeptidic small molecule), DPDPE (an endorphin-derived peptide), and neuromedin C, demonstrating the ability of the pipeline to capture diverse activation strategies and efficiently guide experimental validation.
+  REDACT     [model-review:methods] The properties were obtained for the best-known GLP-1R nonpeptidic agonists, orforglipron, TT-OAD2, CHU-128, danuglipron, and the predicted compounds, GQB47810, neuromedin C and DPDPE.   (Narrows the 58 tested compounds down to three named 'predicted compounds' and places them alongside known clinical agonists, implying these are the prioritized/successful hits.)
+  REDACT     [model-review:methods] DPDPE was tested over a concentration range of 10 nM–1 mM using eight 5-fold serial dilutions.   (Implies DPDPE was the hit carried forward into the receptor-mutagenesis mechanism work, i.e. that it was active at GLP-1R; also discloses its active concentration window.)
+  REDACT     [model-review:methods] This analysis enabled direct comparison of functional activity and allowed the identification of compounds displaying dual GLP-1R-selective or dual GLP-1R/GIPR agonistic profiles.   (States an outcome of the selectivity assay: that compounds with GLP-1R-selective or dual GLP-1R/GIPR agonist profiles were identified.)
+  REDACT     [model-review:methods] This knowledge was subsequently incorporated into the design and prioritization strategy of the following cycle, progressively refining the identification of promising GLP-1R agonist candidates.   (Evaluative claim that the workflow identified 'promising GLP-1R agonist candidates', presupposing a successful outcome.)
+  -- leakage review: claude subagent (Opus 5.5), leakage review SM batch C; 4 sentence(s) removed
+  -- extraction: claude subagent (Opus 5.5), SM batch 3 (context sections only (introduction + methods))
+  -- token_count 7417 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

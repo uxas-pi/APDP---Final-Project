@@ -1,0 +1,27 @@
+PMC9068808  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [title]
+  ANSWER     Results                                           16p   [title]
+  ANSWER     Discussion                                         8p   [title]
+  CONTEXT    Methods                                            8p   [title]
+  DROP       Supplementary Information                          2p   [title] may contain result tables
+  DROP       Back: Abbreviations                                6p
+  DROP       Back: <fn-group>                                   2p
+  DROP       Back: Supplementary Information                    1p
+  DROP       Back: Acknowledgements                             1p
+  DROP       Back: Author contributions                         1p
+  DROP       Back: Funding                                      1p
+  DROP       Back: Data availability                            1p
+  DROP       Back: Competing interests                          1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 0/5 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] The flavonoid compound, nobiletin, has recently been identified as a clock-enhancing molecule, acting as a direct RORα agonist31.   (Prior published pharmacology of the compound under study (nobiletin identified as a clock-enhancing molecule and direct ROR-alpha agonist).)
+  REDACT     [model-review:introduction] Nobiletin has also been shown to exert protective effects against metabolic dysfunction, improving glucose tolerance and restoring hepatic clock gene oscillations in HFD-fed mice31,32.   (Prior published results for nobiletin on endpoints this study measures: improved glucose tolerance and restored clock gene oscillations in HFD-fed mice.)
+  REDACT     [model-review:introduction] These actions were determined to be clock-dependent as the metabolic effects of nobiletin were lost in ClockΔ19/Δ19 mice31.   (Prior result for nobiletin establishing clock-dependence of its metabolic effects, the mechanism this study tests.)
+  REDACT     [model-review:introduction] Furthermore, treatment of T2D human islets, which have a disrupted circadian clock, with nobiletin improves circadian gene oscillations and restores glucose-stimulated insulin secretion, albeit some of these effects may be clock-independent33,34.   (Prior result for nobiletin in T2D human islets (improved circadian gene oscillations, restored glucose-stimulated insulin secretion).)
+  REDACT     [model-review:introduction] As a recent report indicated that olive oil-induced GLP-1 secretion is increased following nobiletin administration35, the goal of the present study was to determine the effects of nobiletin on time-dependent GLP-1 secretion and the mechanism(s) by which nobiletin affects L cell function, under both normal and obesogenic, high-fat conditions.   (Cites a prior report that nobiletin increases olive oil-induced GLP-1 secretion - the same compound on this study's primary endpoint.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 5 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 3020 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

@@ -1,0 +1,27 @@
+PMC13299201  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    1. Introduction                                    8p   [title] 1 fig removed
+  ANSWER     2. Results                                        17p   [title]
+  ANSWER     3. Discussion                                     10p   [title]
+  CONTEXT    4. Methods                                         6p   [title]
+  ANSWER     5. Conclusions                                     1p   [title]
+  DROP       Supplementary Materials                            1p   [title] may contain result tables
+  DROP       Author Contributions                               1p   [title]
+  DROP       Institutional Review Board Statement               1p   [title]
+  DROP       Informed Consent Statement                         1p   [title]
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       Conflicts of Interest                              1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/15 top-level sections; rest matched on title
+  -- removed from context: 1 fig
+  REDACT     [model-review:methods] Lower ratio values indicate a greater inhibitory effect of the tested compound on GLP-1R–mediated signaling in HEK293 cells.
+
+## 4.2.   (Interpretive sentence that presupposes the direction of the result: it tells the reader the ginsenosides' effect is inhibitory ('Lower ratio values indicate a greater inhibitory effect of the tested compound on GLP-1R-mediated signaling'), rather than describing a neutral readout.)
+  -- leakage review: claude subagent (Opus), leakage review set 1; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 1 (context sections only (introduction + methods))
+  -- token_count 2800 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

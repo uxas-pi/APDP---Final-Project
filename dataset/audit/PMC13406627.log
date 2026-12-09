@@ -1,0 +1,28 @@
+PMC13406627  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    1. Introduction                                    4p   [title] 5 claim sentence(s) redacted
+  CONTEXT    2. Materials and Methods                          19p   [title]
+  ANSWER     3. Results                                        15p   [title]
+  ANSWER     4. Discussion                                      8p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Supplementary Materials                            1p   [title] may contain result tables
+  DROP       Author Contributions                               1p   [title]
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       Conflicts of Interest                              1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/13 top-level sections; rest matched on title
+  REDACT     [1. Introduction] Here we hypothesize that orforglipron shares many of the previously reported neuroprotective attributes observed with peptide GLP-1R agonists.
+  REDACT     [1. Introduction] As orforglipron only has affinity to the human GLP-1R, we have undertaken this first evaluation of its neuroprotective effects in strictly human cellular models.
+  REDACT     [1. Introduction] Our studies indicate that orforglipron’s utility may extend beyond its approved indications, promoting neurotrophic, neuroprotective, and anti-inflammatory actions in CNS cell culture models.
+  REDACT     [1. Introduction] Unlike traditional injectable peptide GLP-1R agonists, orforglipron’s oral bioavailability and small-molecule format may offer advantages in accessibility, dosing flexibility, and potentially CNS penetration.
+  REDACT     [1. Introduction] These may provide opportunities for neurodegenerative disease therapy in the future, and hence we evaluated its brain-to-plasma concentration ratio following systemic administration under a semi steady-state condition in rats.
+  REDACT     [model-review:introduction] Early clinical trials of orforglipron demonstrated substantial reductions in body weight and improved glycemic control, positioning it as a promising next-generation, orally delivered incretin therapy for type 2 diabetes mellitus (T2DM) and obesity [4,5,6,7].   (Evaluative claim about the tested compound plus quantitative-direction outcome language ('substantial reductions in body weight', 'improved glycemic control', 'promising'), which primes the expected direction of effect for orforglipron.)
+  REDACT     [model-review:introduction] Since orforglipron does not require fasting or food/liquid restrictions, it may become a desirable alternative for many patients.   (Evaluative claim about the tested compound ('may become a desirable alternative for many patients').)
+  -- leakage review: claude subagent (Opus), leakage review set 4; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 4 (context sections only (introduction + methods))
+  -- token_count 4310 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

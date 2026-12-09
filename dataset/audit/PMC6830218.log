@@ -1,0 +1,28 @@
+PMC6830218  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (toc)                                     1p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       3p   [sec-type] 3 claim sentence(s) redacted
+  ANSWER     Results                                            9p   [sec-type]
+  ANSWER     Discussion                                         6p   [title]
+  CONTEXT    Methods                                           12p   [sec-type] 1 claim sentence(s) redacted
+  DROP       Supplementary Material                             4p   [title] may contain result tables
+  DROP       Back: <ack>                                        1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                       7p   figures/tables outside body
+  -- sec-type used for 3/5 top-level sections; rest matched on title
+  REDACT     [Introduction] We have previously described that ten thermal-stabilizing mutations were introduced in the TMD structure of GLP-1R in complex with two negative allosteric modulators (NAMs), PF-06372222 and NNC0640, and we showed that a di­sulfide bond (I3175.47bC—G3616.50bC) and a GCGR mimicking mutation C3476.36bF are indispensable for crystallization (Song et al., 2017 ▸).
+  REDACT     [Introduction] Here, we further summarize all of the 98 mutations that we have tested, analyze the effects of thermal-stabilizing mutations and describe attempts to crystallize several constructs with back mutations.
+  REDACT     [Introduction] Our experimental data combined with molecular dynamic (MD) simulations suggest general principles for mutagenesis design to increase thermal stability and crystallization success rates of GPCRs and other membrane proteins.
+  REDACT     [Methods] A second mutation, S1932.63bC—M2333.36bC, also helped protein homogeneity and was included in the final crystallization construct, though we found that this pair was not di­sulfide linked after solving the structure, which indicated that the two cysteines may function independently to improve the monodispersity or thermal stability at that stage of construct optimization.
+  REDACT     [model-review:methods] One pair, I3175.47bC—G3616.50bC, immediately stood out from the list and was included in the second round (mutations L2453.48bC—N3205.50bC were included in the second round erroneously).   (Names the winning screening hit: the double-cysteine pair I317C-G361C 'immediately stood out from the list', disclosing which mutation pair worked.)
+  REDACT     [model-review:methods] The mutations 8–15 were based on a model where the ligand was docked to the orthosteric pocket that was proven wrong according to a later GCGR–MK0893 structure.   (Reports an outcome of the design effort - the docking model used for mutations 8-15 was 'proven wrong', so that whole mutation subset failed.)
+  REDACT     [model-review:methods] Protein-yield data usually correlated with the monodispersity data so they were only taken into consideration in special cases.   (States an observed relationship from this study's own screen (protein-yield data usually correlated with monodispersity data).)
+  REDACT     [model-review:methods] For example, mutant G3185.48bI did not increase homogeneity but its protein yield was much improved so we included it in the crystallization construct.   (Reports this study's own screening result for a named mutant (G318I did not increase homogeneity but much improved protein yield) and that it was carried forward into the crystallization construct.)
+  REDACT     [model-review:methods] For example, mutant S3897.44bL showed better monodispersity compared with the control, whereas the thermal stability was significantly lower.   (Reports this study's own screening result for a named mutant (S389L: better monodispersity but significantly lower thermal stability).)
+  REDACT     [model-review:methods] Furthermore, at that stage we already had one mutation (C3476.36bF) in the ligand–receptor interface that helped thermal stability.   (Reports this study's own result that mutation C347F at the ligand-receptor interface helped thermal stability.)
+  REDACT     [model-review:methods] Both NNC0640 and PF-06372222 were used in the previous co-crystallization with the M10 construct, while only PF-06372222 was used in the crystallization of the three new constructs (M9, M8, M6) in the current study since PF-06372222 generated higher resolution data than NNC0640 in the M10 construct.   (Discloses a comparative outcome: PF-06372222 generated higher resolution data than NNC0640 in the M10 construct, which also reveals why the ligand carried forward was chosen.)
+  -- leakage review: claude subagent (Opus), leakage review set 3; 7 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 3 (context sections only (introduction + methods))
+  -- token_count 4004 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

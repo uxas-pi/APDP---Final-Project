@@ -1,0 +1,24 @@
+PMC9723222  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [sec-type] 3 claim sentence(s) redacted
+  CONTEXT    Methods                                            9p   [title]
+  ANSWER     Results                                           13p   [sec-type]
+  ANSWER     Discussion                                         4p   [sec-type]
+  DROP       Data availability statement                        1p   [title]
+  DROP       Ethics statement                                   1p   [title]
+  DROP       Author contributions                               1p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Conflict of interest                               1p   [title]
+  DROP       Publisher’s note                                   1p   [title]
+  DROP       Back: References                                   0p
+  -- sec-type used for 3/10 top-level sections; rest matched on title
+  REDACT     [Introduction] In this study, we describe the characterization of compound A, a newly identified site-3 FFAR1 agonist.
+  REDACT     [Introduction] Compound A demonstrated anti-diabetic effects in non-human primates and ZDF rats.
+  REDACT     [Introduction] The mechanisms of these beneficial metabolic effects are explored in healthy NHP and human islets, as well as several models of islet dysfunction including primary T2D human islet, gluco-lipotoxic islets, and islets displaying sulphonylurea secondary failure.
+  REDACT     [model-review:methods] For OGTT, animals were fasted overnight and then orally gavaged with TAK-975 or compound A 60 minutes prior to glucose administration.   (Only 'compound A' (alongside the TAK-875 benchmark) is carried into the diabetic non-human primate study, implying it was the lead that performed best in the earlier in vitro and rodent assays.)
+  -- leakage review: claude subagent (Opus), leakage review set 5; 1 sentence(s) removed
+  OVERLAP    "in enteroendocrine k and l cells where it mediates ffa-induced secretion of insulin and incretins respectively 2 3"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 6 (context sections only (introduction + methods))
+  -- token_count 3847 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

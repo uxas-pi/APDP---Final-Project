@@ -1,0 +1,34 @@
+PMC13697276  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                5p   never in context
+  DROP       Abstract (graphical)                               0p   never in context
+  DROP       Abstract (author-highlights)                       5p   never in context
+  CONTEXT    Introduction                                       5p   [title]
+  CONTEXT    Methods                                            4p   [title]
+  ANSWER     Results                                           36p   [title]
+  ANSWER     Discussion                                         8p   [title]
+  ANSWER     Limitations                                        1p   [title]
+  ANSWER     Conclusion                                         4p   [title]
+  DROP       CRediT author statement                           10p   [title]
+  DROP       Ethics review                                      1p   [title]
+  DROP       Disclosures                                        4p   [title]
+  DROP       Declaration of artificial intelligence (AI) and    1p   [title]
+  DROP       Source of funding                                  1p   [title]
+  DROP       Conflict of interest                               4p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       Supplementary data                                 1p   [title] may contain result tables
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    0p   [title]
+  -- sec-type used for 0/17 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] Orforglipron is approved for the treatment of obesity or overweight with obesity-related medical conditions [15].   (States orforglipron is approved for obesity/overweight, implying positive efficacy/safety in the parent program.)
+  REDACT     [model-review:introduction] In the phase 3 ATTAIN-1 trial of adults with obesity or overweight with adiposity-related complication and without diabetes, orforglipron 5.5, 9, and 17.2 mg (equivalent to 6, 12, and 36 mg, respectively [16]) reduced body weight by 7.8%, 9.3%, and 12.4%, respectively, versus 0.9% with placebo at Week 72 (efficacy estimand), and improved cardiometabolic parameters like waist circumference, systolic blood pressure, triglycerides, and non-high-density lipoprotein (HDL) cholesterol; adverse events (AEs) were predominantly gastrointestinal and mostly mild-to-moderate, consistent with other GLP-1 medicines [14].   (Reports parent ATTAIN-1 trial results per dose (7.8%/9.3%/12.4% vs 0.9% weight loss; cardiometabolic improvements; mostly mild-moderate GI AEs) that anchor the subgroup outcomes.)
+  REDACT     [model-review:introduction] Cardiometabolic risk and BMI have previously been shown to have sex-specific associations with health outcomes and treatment response [14], [17], [18].   (Cites the parent trial [14] for sex-specific associations with treatment response, hinting at the sex-subgroup finding.)
+  REDACT     [model-review:introduction] While both men and women have historically derived clinically meaningful benefit from obesity medications [14], the higher percentage of body fat in women and the distinct adipose tissue distribution pattern may result in differential treatment response over time compared with men [19].   (Claims men and women derived clinically meaningful benefit (citing parent trial [14]) and that women may respond differently, implying direction of sex-subgroup results.)
+  -- leakage review: claude subagent (Opus 5.5), leakage review SM batch A; 4 sentence(s) removed
+  OVERLAP    "participants with bmi 27 to 30 kg m2 and at least one adiposity-related complication"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "participants with bmi 27 to 30 kg m2 and at least one adiposity-related complication"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "with bmi 27 to 30 kg m2 and at least one adiposity-related complication"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus 5.5), SM batch 1 (context sections only (introduction + methods))
+  -- token_count 2509 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

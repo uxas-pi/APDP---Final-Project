@@ -1,0 +1,22 @@
+PMC4152014  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [title] 1 claim sentence(s) redacted
+  CONTEXT    Experimental Procedures                            7p   [title]
+  ANSWER     Results                                            9p   [title]
+  ANSWER     Discussion                                         7p   [title]
+  DROP       Supporting Information                            12p   [title] may contain result tables
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Data Availability                                  1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                   13p   [title]
+  -- sec-type used for 0/10 top-level sections; rest matched on title
+  REDACT     [Introduction] In addition, we demonstrate that HDX-MS is capable of detecting conformational changes to the nGLP-1R upon binding peptide ligands and extend this to confirm binding interactions of proposed small molecule ligands.
+  REDACT     [model-review:introduction] Conformational changes at the FxxWL motif of peptide ligands were observed upon binding nGLP-1R.   (States a result of this study: conformational changes at the FxxWL motif were observed on binding nGLP-1R.)
+  REDACT     [model-review:introduction] Fragmentation using ETD of a proteolytic peptide from exendin-4[9-39] provided single amino acid resolution HDX at the binding site and indicated weaker thermodynamic stability at the hydrogen bond network in-between the two peptide ligand α-helices.   (States this study's ETD finding, including its direction - weaker thermodynamic stability of the hydrogen-bond network between the two peptide alpha-helices.)
+  -- leakage review: claude subagent (Opus), leakage review set 5; 2 sentence(s) removed
+  OVERLAP    "the spacial resolution of a bottom-up hdx experiment is limited by the"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 5 (context sections only (introduction + methods))
+  -- token_count 3507 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

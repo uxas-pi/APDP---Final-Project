@@ -1,0 +1,23 @@
+PMC8228075  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    1. Introduction                                    5p   [title] 1 fig removed
+  ANSWER     2. Results                                        30p   [title]
+  ANSWER     3. Discussion                                      9p   [title]
+  CONTEXT    4. Materials and Methods                          18p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Supplementary Materials                            2p   [title] may contain result tables
+  DROP       Author Contributions                               1p   [title]
+  DROP       Funding                                            1p   [title]
+  DROP       Institutional Review Board Statement               1p   [title]
+  DROP       Conflicts of Interest                              1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/13 top-level sections; rest matched on title
+  -- removed from context: 1 fig
+  REDACT     [model-review:methods] X-ray crystallographic structures of GPCRs were obtained from the RCSB protein data bank (PDB) with respective PDB IDs—hA2AR (3eml) [31], hα2CAR (6kuw), hδ-OP (4ej4) [64], hCB1R (6kqi) [65], and hGLP-1 [66].   (The docking step is run only against a subset of the ten receptors screened functionally (A2A, alpha2C, delta-opioid, CB1 and GLP-1R, plus the separately homology-modelled 5-HT1A and V1A), which discloses which functional assays gave hits and which (e.g. FFA1R/GPR40, 5-HT1B) were not carried forward.)
+  -- leakage review: claude subagent (Opus), leakage review set 2; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 2 (context sections only (introduction + methods))
+  -- token_count 5908 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

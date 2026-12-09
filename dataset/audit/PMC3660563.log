@@ -1,0 +1,19 @@
+PMC3660563  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [title] 3 claim sentence(s) redacted
+  CONTEXT    Materials and Methods                              8p   [sec-type]
+  ANSWER     Results                                           16p   [title]
+  ANSWER     Discussion                                         8p   [title]
+  DROP       Supporting Information                            12p   [title] may contain result tables
+  DROP       Back: <ack>                                        1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 1/5 top-level sections; rest matched on title
+  REDACT     [Introduction] In this paper, we studied the allosteric activity between OEA and the first small molecule GPR119 agonist, AR-231453 [13].
+  REDACT     [Introduction] A high-throughput screening (HTS) assay was developed and applied to search for GPR119 PAMs and agonists.
+  REDACT     [Introduction] A novel GPR119 agonist (MW1219) was subsequently identified and characterized both in vitro and in vivo using a variety of bioassays as well as diabetic db/db mice.
+  REDACT     [model-review:methods] The experimental groups and respective doses of compounds were as follows: (1) 0.5% w/v sodium carboxyl methyl cellulose (CMC), (2) 10 mg/kg AR-231453, (3) 1 mg/kg sitagliptin (Beijing Huikang Boyuan Chemical Technology Co., Ltd., Beijing, China), (4) 10 mg/kg AR-231453 plus 1 mg/kg sitagliptin, (5) 100 mg/kg MW1219, and (6) 100 mg/kg MW1219 plus 1 mg/kg sitagliptin.   (Names MW1219 as the single compound carried from the in vitro work into the 6-week in vivo db/db study (and into the sitagliptin combination arm), disclosing which candidate was active; it also reveals that MW1219 was advanced alongside the reference agonist AR-231453.)
+  -- leakage review: claude subagent (Opus), leakage review set 1; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 1 (context sections only (introduction + methods))
+  -- token_count 2459 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

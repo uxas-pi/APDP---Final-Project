@@ -1,0 +1,25 @@
+PMC13481929  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                6p   never in context
+  CONTEXT    Background                                         5p   [title] 1 fig removed
+  CONTEXT    Material and methods                              25p   [title] 1 fig removed; 1 graphic removed
+  ANSWER     Results                                           18p   [title]
+  ANSWER     Discussion                                        11p   [title]
+  ANSWER     Conclusion                                         1p   [title]
+  DROP       Supplementary Information                          3p   [title] may contain result tables
+  DROP       Acknowledgements                                   1p   [title]
+  DROP       Author contributions                               1p   [title]
+  DROP       Funding                                            1p   [title]
+  DROP       Data availability                                  1p   [title]
+  DROP       Declarations                                       3p   [title]
+  DROP       Footnotes                                          3p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    3p   [title]
+  -- sec-type used for 0/14 top-level sections; rest matched on title
+  -- removed from context: 2 fig, 1 graphic
+  REDACT     [model-review:introduction] Importantly, there were no significant differences in functional activity between the methyl (CH3-V-0219) and trifluoromethyl (V-0219) analogues, as replacement of the trifluoromethyl group with a methyl substituent did not improve GLP-1 potentiation in the reported cAMP assay (Decara et al.   (Reports a pharmacological comparison result for the exact molecule radiolabelled here (methyl vs trifluoromethyl analogue show no significant difference in functional activity in a cAMP assay), telling the reader in advance that the labelled analogue retains target engagement.)
+  -- leakage review: claude subagent (Opus), leakage review set 1; 1 sentence(s) removed
+  OVERLAP    "rokka et al 2021 milicevic sephton et al 2020 koyama et al 2013 doi et al 2009 watanabe et al 2014"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 1 (context sections only (introduction + methods))
+  -- token_count 4779 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

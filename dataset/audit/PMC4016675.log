@@ -1,0 +1,21 @@
+PMC4016675  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    Introduction                                       5p   [sec-type] 2 fig removed; 3 claim sentence(s) redacted
+  CONTEXT    Materials and methods                             37p   [sec-type]
+  ANSWER     Results and discussion                            22p   [title] combined results+discussion -> results
+  DROP       Electronic supplementary material                  2p   [title] may contain result tables
+  DROP       Back: <ack>                                        1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 2/4 top-level sections; rest matched on title
+  -- removed from context: 2 fig
+  REDACT     [Introduction] To evaluate the structure–activity relationship, we designed and synthesized a series of heterocyclic derivatives containing a ring-junction nitrogen using a three-dimensional (3D) pharmacophore model reported previously (Gong et al. 2010) (Fig. 2).
+  REDACT     [Introduction] For the first stage, only combinations of five- and six-membered rings are considered, including imidazo[1,5-α]pyridine, imidazo[1,2-α]pyrimidine and imidazo[1,2-α]pyrazine.
+  REDACT     [Introduction] We employed short synthetic steps and reactions that are tolerant of the presence of various functional groups and suitable for parallel operations to enable the rapid generation of libraries of diverse, structurally complex, small molecules.
+  REDACT     [model-review:methods] ### 3-(6-(Trifluoromethyl)imidazo[1,2-a]pyridin-2-yl)phenyl acetate (6a)
+
+Pale yellow solid; Yield: 64 %;1H NMR (500 MHz, CDCl3): δ 2.   (Representative of a systemic disclosure: the synthetic experimental section reports this study's own measured isolated yields (and NMR/HRMS characterisation) for every compound. 'Isolated product yield (%)' is listed in measurements_taken, so these observed values are results of this study given away in the context. The same pattern recurs at met24, met48, met59, met69, met79, met90, met101, met123, met136, met148, met187, met205, met214, met230, met239, met263, met277, met291, met303, met317 and others.)
+  -- leakage review: claude subagent (Opus), leakage review set 3; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 3 (context sections only (introduction + methods))
+  -- token_count 6514 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

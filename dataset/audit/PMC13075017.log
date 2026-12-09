@@ -1,0 +1,25 @@
+PMC13075017  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    1. Introduction                                    9p   [sec-type]
+  ANSWER     2. Results and Discussion                         16p   [sec-type] combined results+discussion -> results
+  CONTEXT    3. Materials and Methods                           6p   [title]
+  ANSWER     4. Conclusions                                     2p   [sec-type]
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: <app-group>                                  1p   may contain result tables
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Institutional Review Board Statement         1p
+  DROP       Back: Informed Consent Statement                   1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: Abbreviations                                1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                       9p   figures/tables outside body
+  -- sec-type used for 3/4 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] The aim of this study was to design and synthesize new potent GLP-1RAs containing a 1H-benzo[d]imidazole-5-carboxylic acid scaffold or its heteroaromatic analogs and to identify key SAR trends in this structural series.   (Aim asserts the compounds made here are 'potent' GLP-1RAs, an evaluative claim about this study's own compounds that presupposes the activity result.)
+  REDACT     [model-review:introduction] It should be noted that in this part of research our objectives were related not only to the discovery of active agonists but, first of all, to the development of effective synthetic approaches to key compounds.   (Implies this study's screening outcome by describing its objective as 'the discovery of active agonists', signalling that active agonists were obtained.)
+  -- leakage review: claude subagent (Opus), leakage review set 4; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 4 (context sections only (introduction + methods))
+  -- token_count 5444 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

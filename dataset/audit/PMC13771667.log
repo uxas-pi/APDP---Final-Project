@@ -1,0 +1,36 @@
+PMC13771667  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  DROP       Abstract (graphical)                               1p   never in context
+  CONTEXT    Introduction                                       3p   [title] 5 claim sentence(s) redacted
+  ANSWER     Results                                           25p   [title]
+  ANSWER     Discussion                                        12p   [title]
+  ANSWER     Conclusions                                        2p   [title]
+  CONTEXT    Experimental Methods                              47p   [title]
+  DROP       Author Contributions                               1p   [title]
+  DROP       Conflicts of Interest                              1p   [title]
+  DROP       Supporting information                             1p   [title] may contain result tables
+  DROP       Acknowledgements                                   1p   [title]
+  DROP       Contributor Information                            3p   [title]
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    2p   [title]
+  -- sec-type used for 0/13 top-level sections; rest matched on title
+  REDACT     [Introduction] In the present study, Ses ameliorated IR in genetically diabetic leptin receptor‐deficient db/db mice, and reshaped the gut microbiota, most notably by enriching Ligilactobacillus.
+  REDACT     [Introduction] Fecal microbiota transplantation (FMT) from Ses‐treated donors partially transferred these metabolic benefits, supporting a contributory role of gut microbiota remodeling.
+  REDACT     [Introduction] Integrated microbiome, metabolomic, fermentation, and clinical analyses identified indole‐3‐carboxaldehyde (ICA) as a Ses‐responsive microbiota‐associated metabolite linked to improved glucose metabolism.
+  REDACT     [Introduction] Mechanistically, ICA activated aryl hydrocarbon receptor (AhR) signaling in intestinal L cells and intestinal organoids and increased glucagon‐like peptide‐1 (GLP‐1) secretion, whereas AhR inhibition reduced Ses‐induced GLP‐1 production and blunted its improvement of IR in vivo.
+  REDACT     [Introduction] Together, these findings suggest that a gut microbiota‐associated ICA–AhR–GLP‐1 pathway may contribute to the improvement in glucose homeostasis associated with Ses treatment, linking Ses‐associated microbiota remodeling to intestinal endocrine regulation and metabolic improvement.
+  REDACT     [model-review:methods] LC‐MS/MS analysis showed that undiluted Ses‐CMS contained 15.4 µM ICA, corresponding to an estimated final ICA concentration of approximately 3.08 µM.   (Own measured result: ICA concentration produced in sesamin-conditioned L. murinus supernatant; reveals that the bacterium generates ICA from sesamin, a core finding.)
+  REDACT     [model-review:methods] The estimated equilibrium dissociation constant (K_D) for the ICA–AhR interaction was 2.76 µM.   (Own SPR result: binding affinity value, a quantitative outcome of the study.)
+  REDACT     [model-review:methods] The goodness of kinetic fitting was assessed using the χ2 value, which was 2.9.   (Reports the fitted value from the study's own SPR experiment, confirming a good binding fit.)
+  REDACT     [model-review:methods] Ses was not detected (ND) under the analytical conditions used.   (Own analytical result for the FMT suspensions; states the outcome of a control measurement (no sesamin carryover), supporting the microbiota-dependence conclusion.)
+  REDACT     [model-review:methods] Because siAhr‐1 showed the greater knockdown efficiency, it was used for subsequent functional experiments.   (Own result of the knockdown-validation experiment (relative efficiency of two siRNAs).)
+  -- leakage review: claude subagent (Opus 5.5), leakage review SM batch C; 5 sentence(s) removed
+  OVERLAP    "with one independently prepared scrna seq library generated from each mouse no samples were pooled"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "stc 1 cells including con ica ica ahri ses ses cms and ses cms ahri groups"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "ns not significant p 0 05 p 0 01 to determine whether"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "for sbp tg hdl c ldl c alt creatinine and uric acid"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus 5.5), SM batch 3 (context sections only (introduction + methods))
+  -- token_count 10331 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

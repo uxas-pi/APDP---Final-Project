@@ -1,0 +1,23 @@
+PMC4551797  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       6p   [title] 3 claim sentence(s) redacted
+  CONTEXT    Materials and Methods                             10p   [title]
+  ANSWER     Results                                           17p   [title]
+  ANSWER     Discussion                                         4p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Data Availability                                  1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/9 top-level sections; rest matched on title
+  REDACT     [Introduction] Our results demonstrate that compound 18 induces GLP-1 and PYY secretion, promotes weight loss, and lowers glucose in OGTT experiments, but only at doses that also cause gallbladder filling.
+  REDACT     [Introduction] Moreover, by employing Tgr5 KO mice, we show the effects of compound 18 on GLP-1 and PYY secretion and gallbladder filling are TGR5-dependent.
+  REDACT     [Introduction] Overall, these data suggest that the glucoregulatory benefits for TGR5 agonists in rodents for the treatment of diabetes and metabolic syndrome likely cannot be separated from concurrent pharmacology in the gallbladder.
+  REDACT     [model-review:introduction] Thomas et al. showed that INT-777 increases GLP-1 secretion from L-cells, may possess some effects on acute GLP-1 secretion in vivo, leads to modest weight loss with chronic administration, and has the potential for improvement in lowering glucose excursion in an OGTT in chronically treated mice [22].   (Prior published results for INT-777, one of the compounds tested in this paper, on exactly this study's endpoints (L-cell GLP-1 secretion, acute in vivo GLP-1, weight loss, OGTT glucose excursion).)
+  REDACT     [model-review:introduction] In 2011, Li et al. reported that two bile acids, cholic acid and lithocholic acid, as well as the bile acid derivative INT-777, caused smooth muscle relaxation and stimulated gallbladder filling with bile [24].   (Prior published result for INT-777 on the gallbladder endpoint this study measures (smooth muscle relaxation and gallbladder filling with bile).)
+  REDACT     [model-review:introduction] Together, these results suggest that while a TGR5 agonist may stimulate GLP-1 secretion and subsequent improved glucose homeostasis, there may be potential to exacerbate gallstone formation or other gallbladder-related conditions.   (Pre-states the study's dual conclusion: TGR5 agonism stimulates GLP-1 and improves glucose homeostasis while risking gallbladder/gallstone effects.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 3132 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

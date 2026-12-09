@@ -1,0 +1,26 @@
+PMC12142847  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                6p   never in context
+  DROP       Research awareness                                 8p   [title]
+  CONTEXT    Introduction                                       4p   [title]
+  CONTEXT    Methods                                            6p   [title]
+  ANSWER     Results                                           20p   [title]
+  ANSWER     Discussion                                        12p   [title]
+  DROP       Electronic supplementary material                  2p   [title] may contain result tables
+  DROP       Acknowledgements                                   1p   [title]
+  DROP       Abbreviations                                     30p   [title]
+  DROP       Author contributions                               1p   [title]
+  DROP       Funding                                            1p   [title]
+  DROP       Data availability                                  1p   [title]
+  DROP       Declarations                                       2p   [title]
+  DROP       Footnotes                                          2p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    2p   [title]
+  -- sec-type used for 0/15 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] Orforglipron (OFG), an oral, once daily, non-peptide GLP-1 receptor agonist, demonstrated effective weight loss of up to − 10.1 kg at 26 weeks in T2D, and up to − 15.4 kg at 36 weeks in participants with obesity without T2D [25, 26].   (Quantitative efficacy results for the compound under study, taken from the very phase 2 trials (refs 25, 26) whose data this paper analyses: weight loss up to -10.1 kg at 26 weeks in T2D and -15.4 kg at 36 weeks in obesity.)
+  REDACT     [model-review:introduction] This molecule also demonstrated improvement in HbA1c (glycated haemoglobin) with reductions of up to − 2.1% at 26 weeks in participants with T2D in Phase 2 studies [25, 26].   (Quantitative HbA1c result (up to -2.1% at 26 weeks) for the same compound from the same parent phase 2 trials; discloses the magnitude of this analysis' treatment effect.)
+  -- leakage review: claude subagent (Opus), leakage review set 6; 2 sentence(s) removed
+  OVERLAP    "cardiovascular risk factors in people with t2d and in people with overweight"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 6 (context sections only (introduction + methods))
+  -- token_count 2476 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

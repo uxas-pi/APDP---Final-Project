@@ -1,0 +1,21 @@
+PMC13722397  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  DROP       Abstract (toc)                                     1p   never in context
+  CONTEXT    Introduction                                       4p   [sec-type]
+  ANSWER     Results                                           28p   [sec-type]
+  ANSWER     Discussion                                        15p   [sec-type]
+  CONTEXT    Methods                                           39p   [sec-type]
+  DROP       Manuscript information                            15p   [title]
+  DROP       Supplementary Material                             0p   [title] may contain result tables
+  DROP       Back: <ack>                                        1p
+  DROP       Back: <fn-group>                                   2p
+  DROP       Back: <ref-list>                                   0p
+  DROP       Back: <notes>                                      2p
+  DROP       Floats group                                       5p   figures/tables outside body
+  -- sec-type used for 4/6 top-level sections; rest matched on title
+  REDACT     [model-review:methods] Our study examined male and female animals, and some sex-dimorphic effects are reported.   (States an own result of this study - that sex-dimorphic effects were found and are reported.)
+  -- leakage review: claude subagent (Opus 5.5), leakage review batch A; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus 5.5), batch 1 (context sections only (introduction + methods))
+  -- token_count 6292 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

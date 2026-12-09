@@ -1,0 +1,857 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article xml:lang="EN" article-type="research-article" dtd-version="1.4"><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">J Med Chem</journal-id><journal-id journal-id-type="iso-abbrev">J Med Chem</journal-id><journal-id journal-id-type="pmc-domain-id">822</journal-id><journal-id journal-id-type="pmc-domain">acssd</journal-id><journal-id journal-id-type="nlm-id">9716531</journal-id><journal-id journal-id-type="publisher-id">jm</journal-id><journal-title-group><journal-title>Journal of Medicinal Chemistry</journal-title></journal-title-group><issn pub-type="ppub">0022-2623</issn><issn pub-type="epub">1520-4804</issn><?publisher_abbrev acs?><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>ACS AuthorChoice</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC9014410</article-id><article-id pub-id-type="pmcid-ver">PMC9014410.1</article-id><article-id pub-id-type="pmcaid">9014410</article-id><article-id pub-id-type="pmcaiid">9014410</article-id><article-id pub-id-type="pmid">35349261</article-id><article-id pub-id-type="doi">10.1021/acs.jmedchem.1c01842</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group><subject>Article</subject></subj-group></article-categories><title-group><article-title>Discovery of V-0219:
+A Small-Molecule Positive
+Allosteric Modulator of the Glucagon-Like Peptide-1 Receptor
+toward Oral Treatment for “Diabesity”</article-title></title-group><contrib-group><contrib contrib-type="author" id="ath1"><name name-style="western"><surname>Decara</surname><given-names initials="JM">Juan M.</given-names></name><xref rid="aff1" ref-type="aff">†</xref></contrib><contrib contrib-type="author" id="ath2"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0001-7911-3160</contrib-id><name name-style="western"><surname>Vázquez-Villa</surname><given-names initials="H">Henar</given-names></name><xref rid="aff2" ref-type="aff">‡</xref></contrib><contrib contrib-type="author" id="ath3"><name name-style="western"><surname>Brea</surname><given-names initials="J">José</given-names></name><xref rid="aff3" ref-type="aff">∥</xref></contrib><contrib contrib-type="author" id="ath4"><name name-style="western"><surname>Alonso</surname><given-names initials="M">Mónica</given-names></name><xref rid="aff1" ref-type="aff">†</xref></contrib><contrib contrib-type="author" id="ath5"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0001-9328-146X</contrib-id><name name-style="western"><surname>Srivastava</surname><given-names initials="RK">Raj Kamal</given-names></name><xref rid="aff4" ref-type="aff">⊥</xref><xref rid="notes1" ref-type="notes">#</xref></contrib><contrib contrib-type="author" id="ath6"><name name-style="western"><surname>Orio</surname><given-names initials="L">Laura</given-names></name><xref rid="aff5" ref-type="aff">∇</xref></contrib><contrib contrib-type="author" id="ath7"><name name-style="western"><surname>Alén</surname><given-names initials="F">Francisco</given-names></name><xref rid="aff5" ref-type="aff">∇</xref></contrib><contrib contrib-type="author" id="ath8"><name name-style="western"><surname>Suárez</surname><given-names initials="J">Juan</given-names></name><xref rid="aff1" ref-type="aff">†</xref></contrib><contrib contrib-type="author" id="ath9"><name name-style="western"><surname>Baixeras</surname><given-names initials="E">Elena</given-names></name><xref rid="aff1" ref-type="aff">†</xref></contrib><contrib contrib-type="author" id="ath10"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0003-4614-9639</contrib-id><name name-style="western"><surname>García-Cárceles</surname><given-names initials="J">Javier</given-names></name><xref rid="aff2" ref-type="aff">‡</xref></contrib><contrib contrib-type="author" id="ath11"><name name-style="western"><surname>Escobar-Peña</surname><given-names initials="A">Andrea</given-names></name><xref rid="aff2" ref-type="aff">‡</xref></contrib><contrib contrib-type="author" id="ath12"><name name-style="western"><surname>Lutz</surname><given-names initials="B">Beat</given-names></name><xref rid="aff4" ref-type="aff">⊥</xref></contrib><contrib contrib-type="author" id="ath13"><name name-style="western"><surname>Rodríguez</surname><given-names initials="R">Ramón</given-names></name><xref rid="aff6" ref-type="aff">○</xref></contrib><contrib contrib-type="author" id="ath14"><name name-style="western"><surname>Codesido</surname><given-names initials="E">Eva</given-names></name><xref rid="aff6" ref-type="aff">○</xref></contrib><contrib contrib-type="author" id="ath15"><name name-style="western"><surname>Garcia-Ladona</surname><given-names initials="FJ">F. Javier</given-names></name><xref rid="aff7" ref-type="aff">◆</xref></contrib><contrib contrib-type="author" id="ath16"><name name-style="western"><surname>Bennett</surname><given-names initials="TA">Teresa A.</given-names></name><xref rid="aff8" ref-type="aff">¶</xref><xref rid="notes2" ref-type="notes">§</xref></contrib><contrib contrib-type="author" id="ath17"><name name-style="western"><surname>Ballesteros</surname><given-names initials="JA">Juan A.</given-names></name><xref rid="aff8" ref-type="aff">¶</xref></contrib><contrib contrib-type="author" id="ath18"><name name-style="western"><surname>Cruces</surname><given-names initials="J">Jacobo</given-names></name><xref rid="aff6" ref-type="aff">○</xref></contrib><contrib contrib-type="author" id="ath19"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0003-4730-0863</contrib-id><name name-style="western"><surname>Loza</surname><given-names initials="MI">María I.</given-names></name><xref rid="aff3" ref-type="aff">∥</xref></contrib><contrib contrib-type="author" id="ath20"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0002-0864-026X</contrib-id><name name-style="western"><surname>Benhamú</surname><given-names initials="B">Bellinda</given-names></name><xref rid="aff2" ref-type="aff">‡</xref></contrib><contrib contrib-type="author" corresp="yes" id="ath21"><name name-style="western"><surname>Rodríguez de Fonseca</surname><given-names initials="F">Fernando</given-names></name><xref rid="cor1" ref-type="other">*</xref><xref rid="aff1" ref-type="aff">†</xref><xref rid="aff5" ref-type="aff">∇</xref></contrib><contrib contrib-type="author" corresp="yes" id="ath22"><contrib-id contrib-id-type="orcid" authenticated="true">https://orcid.org/0000-0001-8607-1085</contrib-id><name name-style="western"><surname>López-Rodríguez</surname><given-names initials="ML">María L.</given-names></name><xref rid="cor2" ref-type="other">*</xref><xref rid="aff2" ref-type="aff">‡</xref></contrib><aff id="aff1"><label>†</label>Unidad
+de Gestión Clínica de Salud Mental, Instituto IBIMA, <institution>Hospital Regional Universitario</institution>, Málaga E-29010, <country>Spain</country></aff><aff id="aff2"><label>‡</label>Departamento
+de Química Orgánica, <institution>Universidad
+Complutense de Madrid</institution>, Madrid E-28040, <country>Spain</country></aff><aff id="aff3"><label>∥</label>Biofarma
+Research group, USEF Screening Platform, <institution>CIMUS, USC</institution>, Santiago
+de Compostela E-15782, <country>Spain</country></aff><aff id="aff4"><label>⊥</label>Institute
+of Physiological Chemistry, University Medical Center of the Johannes
+Gutenberg, <institution>University of Mainz</institution>, Mainz 55128, <country>Germany</country></aff><aff id="aff5"><label>∇</label>Departamento
+de Psicobiología, Facultad de Psicología, <institution>Universidad Complutense de Madrid</institution>, Madrid E-28040, <country>Spain</country></aff><aff id="aff6"><label>○</label><institution>Galchimia</institution>, O Pino, A
+Coruña E-15823, <country>Spain</country></aff><aff id="aff7"><label>◆</label><institution>ABAXYS
+Therapeutics</institution>, Rue du
+Berceau, 91, Villers-la-Ville 1495, <country>Belgium</country></aff><aff id="aff8"><label>¶</label><institution>ViviaBiotech
+S.L., Parque Científico de Madrid</institution>, Madrid E-28760, <country>Spain</country></aff></contrib-group><author-notes><corresp id="cor1"><label>*</label>Email: <email>fernando.rodriguez@ibima.eu</email>. Tel.: <phone>34 952 614 012</phone>.</corresp><corresp id="cor2"><label>*</label>Email: <email>mluzlr@ucm.es</email>. Tel.: <phone>34-91-3944239</phone>.</corresp></author-notes><pub-date pub-type="epub"><day>29</day><month>03</month><year>2022</year></pub-date><pub-date pub-type="ppub"><day>14</day><month>04</month><year>2022</year></pub-date><volume>65</volume><issue>7</issue><issue-id pub-id-type="pmc-issue-id">405524</issue-id><fpage>5449</fpage><lpage>5461</lpage><history><date date-type="received"><day>26</day><month>10</month><year>2021</year></date></history><pub-history><event event-type="pmc-release"><date><day>18</day><month>04</month><year>2022</year></date></event><event event-type="pmc-live"><date><day>19</day><month>04</month><year>2022</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2022-06-08 17:16:42.477"><day>08</day><month>06</month><year>2022</year></date></event></pub-history><permissions><copyright-statement>© 2022 American Chemical Society</copyright-statement><copyright-year>2022</copyright-year><copyright-holder>American Chemical Society</copyright-holder><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbylicense">https://creativecommons.org/licenses/by/4.0/</ali:license_ref><license-p>Permits the broadest form of re-use including for commercial purposes, provided that author attribution and integrity are maintained (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</ext-link>).</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="jm1c01842.pdf"><?pdf-name jm1c01842.pdf?><?pdf-size 4699531?><?pdf-md5 35b6f636a0d79324b7782667a6a7fb53?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:e429/9014410/35b6f636a0d7/jm1c01842.pdf?></self-uri><abstract><p content-type="toc-graphic"><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="ab-tgr1" position="float" orientation="portrait" xlink:href="jm1c01842_0011.jpg"><?image-name jm1c01842_0011.jpg?><?image-size 64018?><?image-md5 2cfee9fcb7e0d813ccb315968a5ea284?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 439?><?image-original-width 945?><?image-scaled-height 293?><?image-scaled-width 630?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/2cfee9fcb7e0/jm1c01842_0011.jpg?><?thumb-name jm1c01842_0011.gif?><?thumb-size 15553?><?thumb-md5 a79f0a5c4e4b8d5d06bb553082669d69?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 172?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/a79f0a5c4e4b/jm1c01842_0011.gif?></graphic></p><p>Peptidic
+agonists of the glucagon-like peptide-1 receptor (GLP-1R)
+have gained a prominent role in the therapy of type-2 diabetes and
+are being considered for reducing food intake in obesity. Potential
+advantages of small molecules acting as positive allosteric modulators
+(PAMs) of GLP-1R, including oral administration and reduced unwanted
+effects, could improve the utility of this class of drugs. Here, we
+describe the discovery of compound <bold>9</bold> (4-{[1-({3-[4-(trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidin-3-yl]methyl}morpholine,
+V-0219) that exhibits enhanced efficacy of GLP-1R stimulation, subnanomolar
+potency in the potentiation of insulin secretion, and no significant
+off-target activities. The identified GLP-1R PAM shows a remarkable
+in vivo activity, reducing food intake and improving glucose handling
+in normal and diabetic rodents. Enantioselective synthesis revealed
+oral efficacy for (<italic toggle="yes">S</italic>)-<bold>9</bold> in animal models.
+Compound <bold>9</bold> behavior bolsters the interest of a small-molecule
+PAM of GLP-1R as a promising therapeutic approach for the increasingly
+prevalent obesity-associated diabetes.</p></abstract><funding-group><award-group><funding-source><institution-wrap><institution>FP7 Health</institution><institution-id institution-id-type="doi">10.13039/100011272</institution-id></institution-wrap></funding-source><award-id>HEALTH-F2-2008-223713</award-id></award-group></funding-group><funding-group><award-group><funding-source><institution-wrap><institution>ViviaBiotech S.L.</institution><institution-id institution-id-type="doi">NA</institution-id></institution-wrap></funding-source><award-id>NA</award-id></award-group></funding-group><funding-group><award-group><funding-source><institution-wrap><institution>Xunta de Galicia</institution><institution-id institution-id-type="doi">10.13039/501100010801</institution-id></institution-wrap></funding-source><award-id>GRC2014/011</award-id></award-group></funding-group><funding-group><award-group><funding-source><institution-wrap><institution>European Regional Development Fund</institution><institution-id institution-id-type="doi">10.13039/501100008530</institution-id></institution-wrap></funding-source><award-id>CTS-8221</award-id></award-group></funding-group><funding-group><award-group><funding-source><institution-wrap><institution>European Regional Development Fund</institution><institution-id institution-id-type="doi">10.13039/501100008530</institution-id></institution-wrap></funding-source><award-id>CTS-433</award-id></award-group></funding-group><funding-group><award-group><funding-source><institution-wrap><institution>Ministerio de EducaciÃ³n, Cultura y Deporte</institution><institution-id institution-id-type="doi">10.13039/501100003176</institution-id></institution-wrap></funding-source><award-id>SAF2016-78792-R</award-id></award-group></funding-group><funding-group><award-group><funding-source><institution-wrap><institution>Ministerio de EducaciÃ³n, Cultura y Deporte</institution><institution-id institution-id-type="doi">10.13039/501100003176</institution-id></institution-wrap></funding-source><award-id>PID2019-106279RB-I00</award-id></award-group></funding-group><funding-group><award-group><funding-source><institution-wrap><institution>Ministerio de EducaciÃ³n, Cultura y Deporte</institution><institution-id institution-id-type="doi">10.13039/501100003176</institution-id></institution-wrap></funding-source><award-id>INNPACTO 01/12-CL-0-12-09</award-id></award-group></funding-group><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY</meta-value></custom-meta><custom-meta><meta-name>document-id-old-9</meta-name><meta-value>jm1c01842</meta-value></custom-meta><custom-meta><meta-name>document-id-new-14</meta-name><meta-value>jm1c01842</meta-value></custom-meta><custom-meta><meta-name>ccc-price</meta-name><meta-value/></custom-meta></custom-meta-group></article-meta></front><body><sec id="sec1"><title>Introduction</title><p>Diabetes and obesity
+are serious public health concerns worldwide
+with increasing prevalence. “Diabesity”, the term for
+diabetes occurring in the context of obesity, is a newly evolving
+and fast growing epidemic of health impact worldwide.<sup><xref ref-type="bibr" rid="ref1">1</xref>,<xref ref-type="bibr" rid="ref2">2</xref></sup> The lack of innovative therapies capable of preventing or effectively
+treating this syndrome is producing a severe impairment on the quality
+of human life and a substantial economic burden to the health care
+systems of the developed and developing countries. Diabetes is the
+resulting metabolic disorder of diminished production, bioavailability,
+and sensitivity of insulin against pathologically increased plasma
+glucose level. Current therapies for most common type 2 diabetes aim
+at normalizing glycemia and reducing the glycosylated hemoglobin HbA1c
+to 6%, with the long-term goal of preventing fatal consequences derived
+from the associated vascular damage. This is managed by means of multiple
+drugs aiming at reducing blood glucose or at increasing insulin secretion
+by the endocrine pancreas. However, most of the antidiabetic agents
+that are available in the market—biguanides (e.g., metformin),
+thiazolidinediones (e.g., pioglitazone), sulphonylureas (e.g., tolbutamide),
+meglitinides (e.g., repaglinide), and α-glucosidase inhibitors
+(e.g., acarbose)—lose efficacy over time, so combined treatments
+with more than one drug from the previous groups are used in the following
+phase. Despite all this, the treatment algorithms become complicated
+since diabetes is a disease that progresses, and a loss of pancreatic
+β-cell mass occurs, which leads to the need to treat with insulin.
+Therefore, the satisfactory management of glycemic control has remained
+a major clinical challenge in diabetic patients, and the alarmingly
+increasing incidence of type 2 diabetes worldwide has promoted the
+urgent need for novel therapeutic approaches. The discovery of glucagon-like
+peptide (GLP) and the development of therapeutic strategies aiming
+at favoring its physiological action have offered a possibility of
+addressing that unmet clinical need.<sup><xref ref-type="bibr" rid="ref3">3</xref></sup></p><p>GLP type 1 (GLP-1(7-36)-NH<sub>2</sub>, GLP-1) is a gastrointestinal
+peptide that is released by the cells of intestine and the α-cells
+of the endocrine pancreas in response to the elevation of certain
+nutrients in the plasma (for example, glucose). This peptide acts
+both in the free terminals of the peripheral sensory system innervating
+the intestine and in the insulin-secreting cells of the pancreatic
+islets of Langerhans. The actions of endogenous GLP-1 are threefold;
+on the one hand, it inhibits intestinal motility reducing the absorption
+of glucose and reduces intake by means of a net appetite decrease,
+and on the other hand, GLP-1 enhances glucose-dependent insulin release.<sup><xref ref-type="bibr" rid="ref4">4</xref></sup> This selectivity of action defines a special
+subtype of physiological signals that are generically referred to
+as incretins<sup><xref ref-type="bibr" rid="ref5">5</xref></sup> and are defined as those
+signals capable of increasing insulin release only in hyperglycemic
+conditions.<sup><xref ref-type="bibr" rid="ref3">3</xref></sup> In other words, endogenous
+GLP-1 acts only at high circulating glucose levels. However, the half-life
+time of this native peptide in blood is very low (1–2 min)
+as it is rapidly degraded mainly by the circulating dipeptidyl peptidase
+(DPP-4). Based on this principle, two alternative classes of antidiabetic
+drugs have been recently approved: DPP-4 inhibitors, which avoid the
+degradation of endogenous GLP-1,<sup><xref ref-type="bibr" rid="ref3">3</xref>,<xref ref-type="bibr" rid="ref6">6</xref></sup> for example, vildagliptin
+(Galvus, Novartis),<sup><xref ref-type="bibr" rid="ref7">7</xref></sup> sitagliptin (Januvia,
+Merck),<sup><xref ref-type="bibr" rid="ref8">8</xref></sup> saxagliptin (Onglyza, Bristol-Myers-Squibb,
+and AstraZeneca),<sup><xref ref-type="bibr" rid="ref9">9</xref></sup> and linagliptin (Tradjenta,
+Boehringer Ingelheim),<sup><xref ref-type="bibr" rid="ref10">10</xref></sup> and synthetic
+GLP-1 peptide analogues<sup><xref ref-type="bibr" rid="ref11">11</xref>,<xref ref-type="bibr" rid="ref12">12</xref></sup> with improved stability
+and duration of action that are agonists of the GLP-1R, a class B
+G-protein coupled receptor (GPCR) responsible for GLP-1-derived actions—e.g.,
+exenatide (Byetta, AstraZeneca),<sup><xref ref-type="bibr" rid="ref13">13</xref></sup> liraglutide
+(Victoza, Novo Nordisk),<sup><xref ref-type="bibr" rid="ref14">14</xref></sup> albiglutide
+(Eperzan in Europe and Tanzeum in the US, GlaxoSmithKline),<sup><xref ref-type="bibr" rid="ref15">15</xref></sup> dulaglutide (Trulicity, Eli Lilly),<sup><xref ref-type="bibr" rid="ref16">16</xref></sup> lixisenatide (Lyxumia, Sanofi Aventis),<sup><xref ref-type="bibr" rid="ref17">17</xref></sup> and semaglutide (Ozempic, Novo Nordisk).<sup><xref ref-type="bibr" rid="ref18">18</xref></sup> These drugs capable of either increasing endogenous
+GLP-1 levels by preventing its degradation (DPP-4 inhibitors) or improving
+internal GLP-1 signaling (GLP-1R agonists) cover the need to treat
+those diabetic patients where the drugs used in the traditional algorithms
+fail. Overall, these drugs are insulin-releasing agents that do not
+produce unadvertised hypoglycemia episodes. Moreover, GLP-1R agonists
+have the capacity to reduce body weight and prevent the obesity-associated
+diabetes type 2, as demonstrated with the clinical use of liraglutide
+as an adjunct to a reduced-calorie diet and increased physical activity
+for the long-term management of body weight in adult overweight patients.</p><p>The highly potent medicinal performance of peptide-based GLP-1
+therapy in the treatment of type 2 diabetes, currently administered
+by injection except for oral semaglutide, has stimulated the search
+for more convenient, orally administered drugs. Hence, there is significant
+interest in the identification and development of nonpeptide agonists
+and PAMs of the GLP-1R<sup><xref ref-type="bibr" rid="ref19">19</xref></sup> with enhanced
+bioavailability, particularly oral absorption. In the present study,
+we have addressed GLP-1R activation via allosteric modulation, which
+is now a well-established paradigm for GPCR targets that provides
+both challenges and advantages for drug discovery over classic orthosteric
+ligands. Drugs that target a GLP-1R allosteric site may improve receptor
+specificity, thereby reducing side effects. Most of the allosteric
+modulators of the GLP-1R that have been described (<xref rid="fig1" ref-type="fig">Figure <xref rid="fig1" ref-type="fig">1</xref></xref>) display suboptimal potency
+and/or pharmacokinetics.<sup><xref ref-type="bibr" rid="ref20">20</xref>−<xref ref-type="bibr" rid="ref25">25</xref></sup> Recently, a program toward optimization of LSN3160440 has succeeded
+in the discovery of structurally related LSN3318839 as an orally efficacious
+GLP-1 modulator.<sup><xref ref-type="bibr" rid="ref26">26</xref></sup> Herein, we report the
+discovery of the small molecule V-0219 (compound <bold>9</bold>),
+a very potent PAM of the GLP-1R that doubles insulin secretion at
+nanomolar concentrations and shows oral activity in rodent models
+of food intake and glucose handling.</p><fig id="fig1" position="float" orientation="portrait"><label>Figure 1</label><caption><p>Representative small molecules reported
+as allosteric modulators
+of the GLP-1R.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr1" position="float" orientation="portrait" xlink:href="jm1c01842_0002.jpg"><?image-name jm1c01842_0002.jpg?><?image-size 343069?><?image-md5 008fc088329fd289a6fdbeb38c133884?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 350?><?image-original-width 802?><?image-scaled-height 1457?><?image-scaled-width 3340?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/008fc088329f/jm1c01842_0002.jpg?><?thumb-name jm1c01842_0002.gif?><?thumb-size 2659?><?thumb-md5 3044ca8a7bc1e0a0eaeb4f1c46531caf?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 183?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/3044ca8a7bc1/jm1c01842_0002.gif?></graphic></fig></sec><sec id="sec2"><title>Results and Discussion</title><sec id="sec2.1"><title>Identification of Compound <bold>9</bold> as a PAM of the GLP-1R</title><p>The proprietary ExviTech
+platform developed by Vivia Biotech is
+a highly sensitive method based on flow cytometry to assess activation
+of GPCRs, as described in previous reports.<sup><xref ref-type="bibr" rid="ref27">27</xref></sup> A functional whole cell assay is used to assess activity by measuring
+calcium mobilization in response to receptor activation. For screening,
+the tested compounds were added to HEK-293 cells stably expressing
+human GLP-1R, and after 10 min, 25% of the maximal effective concentration
+(EC<sub>25</sub>) of GLP-1 was added. The resulting percentage of
+cells that responded was then determined. The response for each well
+(i.e., compound) was compared to the control receiving only an EC<sub>25</sub> concentration of GLP-1; any response above this level indicated
+a potential modulator. A Vivia Biotech chemical library of approximately
+2500 compounds was screened on the ExviTech platform at a concentration
+of 10 μM. Oxadiazole derivative <bold>1</bold>, identified as
+a putative modulator of the GLP-1R, was considered a starting hit
+compound (<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>).
+A series of compounds related to <bold>1</bold> that contain different
+sulfonamide groups as the R substituent in the piperidine ring were
+synthesized (<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S1</ext-link>). Further structural diversity
+of the piperidine substituent was also explored, and analogues related
+to <bold>1</bold> were acquired from commercial libraries (<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S2</ext-link>). The generated compounds were evaluated at 10 μM
+for their ability to stimulate the GLP-1R in a cAMP assay in the presence
+of GLP-1, and the data for compounds <bold>2–10</bold> exhibiting
+a remarkable potentiation of the effect of GLP-1 (&gt;30%) are displayed
+in <xref rid="tbl1" ref-type="other">Table <xref rid="tbl1" ref-type="other">1</xref></xref>. Among them,
+the most active analogues <bold>7–10</bold> were further assayed
+in vitro for their ability to potentiate GLP-1 (10 nM)-induced insulin
+secretion in INS-1 β-cells. INS-1 insulinoma cell line is a
+rat β-cell line that retains the ability of secreting insulin
+in a glucose-dependent manner. At 3 mM glucose, insulin secretion
+is low, and at 15 mM glucose, insulin secretion is boosted. Using
+this property and according to the data shown in <xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>A, <bold>7–10</bold> were considered allosteric potentiators of the GLP-1R, being capable
+of enhancing GLP-1-induced secretion at 1 μM concentration,
+and selected for in vivo studies. The compounds were assessed for
+their ability to potentiate the feeding suppression induced by the
+GLP-1R agonist exendin-4 (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>B) and their capacity to improve glucose handling in
+a glucose load test (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>C–F). The selected compounds were found to display
+in vitro and in vivo activity as PAMs at GLP-1R. Altogether, <bold>9</bold> was found to be the most efficient one, being capable of
+(i) boosting glucose-dependent GLP-1-induced secretion of insulin
+from β-cells (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>A); (ii) enhancing satiety induced by the GLP-1R agonist exendin-4
+(<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>B); and (iii)
+inducing the most optimal response to glucose load, reducing the time
+spent in hyperglycemia in Wistar rats (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>E).</p><fig id="fig2" position="float" orientation="portrait"><label>Figure 2</label><caption><p>High-throughput screening of Vivia Biotech chemical
+library led
+to the identification of hit compound <bold>1</bold>. Subsequent functional
+evaluation of synthetic and commercial libraries of related oxadiazole
+derivatives allowed to identify compound <bold>9</bold> as a PAM of
+the GLP-1R.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr2" position="float" orientation="portrait" xlink:href="jm1c01842_0003.jpg"><?image-name jm1c01842_0003.jpg?><?image-size 39923?><?image-md5 d3f2e3753f5a6e817c6b16f4cfd55f97?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 360?><?image-original-width 1900?><?image-scaled-height 144?><?image-scaled-width 760?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/d3f2e3753f5a/jm1c01842_0003.jpg?><?thumb-name jm1c01842_0003.gif?><?thumb-size 9463?><?thumb-md5 18977ef2e9126905acd73dade104d354?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 38?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/18977ef2e912/jm1c01842_0003.gif?></graphic></fig><fig id="fig3" position="float" orientation="portrait"><label>Figure 3</label><caption><p>Functional screening of compounds <bold>7–10</bold> led
+to the selection of <bold>9</bold> for validation as PAM of the GLP-1R.
+(A) In vitro effects of compounds at a concentration of 1 μM
+on GLP-1 (10 nM) potentiation of high glucose (15 mM)-dependent insulin
+release by rat INS-1 β-cells (data are means of 4–6 replicate
+measures). * <italic toggle="yes">P</italic> &lt; 0.05 versus same treatment without
+GLP-1. (B) Effects of compounds (1 μg/kg injected in 5 μL,
+icv) on the inhibition of feeding behavior induced by the GLP-1R agonist
+exendin-4 (100 ng per injection in 5 μL icv) in 12-h fasted
+male Wistar rats (<italic toggle="yes">N</italic> = 8 animals per group). * <italic toggle="yes">P</italic> &lt; 0.05 versus vehicle. # <italic toggle="yes">P</italic> &lt; 0.05
+versus exendin-4 group. (C–F) Effect of the tested compound
+(1 mg/kg, ip) on plasma glucose levels after an ip 2 g/kg glucose
+load in 12-h fasted Wistar rats (<italic toggle="yes">N</italic> = 8 animals per
+group).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr3" position="float" orientation="portrait" xlink:href="jm1c01842_0004.jpg"><?image-name jm1c01842_0004.jpg?><?image-size 164220?><?image-md5 8dc19bea5b3e0af93b304539a5295cb1?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 4296?><?image-original-width 2788?><?image-scaled-height 1227?><?image-scaled-width 796?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/8dc19bea5b3e/jm1c01842_0004.jpg?><?thumb-name jm1c01842_0004.gif?><?thumb-size 14705?><?thumb-md5 3c5f47b80ae929002625dac761fbb3b2?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 154?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/3c5f47b80ae9/jm1c01842_0004.gif?></graphic></fig><table-wrap id="tbl1" position="float" orientation="portrait"><label>Table 1</label><caption><title>Identified PAMs of
+the GLP-1R<xref rid="t1fn1" ref-type="table-fn">a</xref></title></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr8" position="float" orientation="portrait" xlink:href="jm1c01842_0009.jpg"><?image-name jm1c01842_0009.jpg?><?image-size 25775?><?image-md5 45abb887de24163bc08a92c307ecd3f8?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1286?><?image-original-width 2400?><?image-scaled-height 434?><?image-scaled-width 810?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/45abb887de24/jm1c01842_0009.jpg?><?thumb-name jm1c01842_0009.gif?><?thumb-size 9636?><?thumb-md5 37ee971c652cab2be7743e7e6da1a40c?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 536?><?thumb-scaled-width 1000?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/37ee971c652c/jm1c01842_0009.gif?></graphic><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr9" position="float" orientation="portrait" xlink:href="jm1c01842_0010.jpg"><?image-name jm1c01842_0010.jpg?><?image-size 97835?><?image-md5 57ab318598566e49f89c7db76bb63a61?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 3124?><?image-original-width 2400?><?image-scaled-height 1074?><?image-scaled-width 825?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/57ab31859856/jm1c01842_0010.jpg?><?thumb-name jm1c01842_0010.gif?><?thumb-size 4111?><?thumb-md5 64af685e50db53f5d053cadcae48caad?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 130?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/64af685e50db/jm1c01842_0010.gif?></graphic><table-wrap-foot><fn id="t1fn1"><label>a</label><p>Potentiation of GLP-1 <italic toggle="yes">E</italic><sub>max</sub> at a fixed concentration of compound = 10 μM;
+values are the mean ± SEM of two experiments.</p></fn></table-wrap-foot></table-wrap><p>Accordingly, new analogues were
+synthesized maintaining the morpholin-4-ylmethyl
+fragment in the piperidine ring present in compound <bold>9</bold>, while the aryl moiety linked to the oxadiazole ring was modified
+(<xref rid="fig2" ref-type="fig">Figure <xref rid="fig2" ref-type="fig">2</xref></xref>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S3</ext-link>). None of the different substituents—i.e.,
+methyl, methoxy, halogen, amino, methoxycarbonyl, carbamoyl—introduced
+at different positions in the phenyl ring afforded a potentiation
+of the GLP-1 effect higher than <bold>9</bold> in the cAMP assay.</p></sec><sec id="sec2.2"><title>Chemistry</title><p>Synthetic derivatives related to hit <bold>1</bold> containing different sulfonamide groups (compounds <bold>2–6</bold> and <bold>S1-S64</bold>, <xref rid="tbl1" ref-type="other">Tables <xref rid="tbl1" ref-type="other">1</xref></xref> and <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">S1</ext-link>) were
+obtained as indicated in <xref rid="sch1" ref-type="scheme">Scheme <xref rid="sch1" ref-type="scheme">1</xref></xref>. Thus, common intermediate <bold>11</bold> was synthesized
+from 4-trifluoromethylbenzonitrile via reaction with hydroxylamine
+to form an <italic toggle="yes">N</italic>′-hydroxy-4-arylcarboximidamide,
+followed by acylation with chloroacetyl chloride and in situ condensation
+to obtain the 1,2,4-oxadiazole ring. Next, reaction with the appropriated
+substituted piperidine provided intermediates <bold>S88</bold>–<bold>S91</bold>, which after deprotection or hydrolysis of the amino or
+ester group, respectively, and subsequent coupling with the corresponding
+sulfonyl derivative afforded sulfonamides <bold>2</bold>–<bold>5</bold> and <bold>S1</bold>–<bold>S36</bold>, and acylsulfonamides <bold>6</bold> and <bold>S37</bold>–<bold>S64</bold>. Identified
+commercial allosteric potentiators <bold>7–10</bold> (<xref rid="tbl1" ref-type="other">Table <xref rid="tbl1" ref-type="other">1</xref></xref>) selected for in
+vivo assays were prepared by reaction of intermediate <bold>11</bold> with the appropriate substituted piperidine (<xref rid="sch1" ref-type="scheme">Scheme <xref rid="sch1" ref-type="scheme">1</xref></xref>). 3-(Morpholin-4-ylmethyl)piperidine (<bold>12</bold>), necessary for the synthesis of final compound <bold>9</bold>, was obtained starting from <italic toggle="yes">tert</italic>-butyl 3-(hydroxymethyl)piperidine-1-carboxylate,
+which was transformed into mesylate derivative <bold>13</bold> for
+its reaction with morpholine and subsequent deprotection with trifluoroacetic
+acid (<xref rid="sch1" ref-type="scheme">Scheme <xref rid="sch1" ref-type="scheme">1</xref></xref>).</p><fig id="sch1" position="float" orientation="portrait"><label>Scheme 1</label><caption><title>Synthesis of Compounds <bold>2–10</bold> and <bold>S1–S64</bold></title><p id="sch1-fn1">Reagents and conditions: (a)
+(i) hydroxylamine hydrochloride, NaHCO<sub>3</sub>, ethanol, reflux,
+16 h, 99%, (ii) chloroacetyl chloride, pyridine, 1,2-dichloroethane,
+reflux, 4 h, 48%; (b) <italic toggle="yes">tert</italic>-butyl piperidin-4-ylcarbamate, <italic toggle="yes">tert</italic>-butyl (piperidin-4-ylmethyl)carbamate, ethyl piperidine-4-carboxylate,
+methyl piperidin-4-ylacetate, piperidine-4-carboxamide, 3-phenyl-1-piperidin-3-ylpropan-1-one,
+or 2-(2-piperidin-2-ylethyl)pyridine, Cs<sub>2</sub>CO<sub>3</sub>, cat. NaI, ACN, reflux, 4–12 h, 57–96%; (c) 4 M HCl
+in dioxane, 50 °C, 12 h, 71–86%; (d) LiOH·H<sub>2</sub>O, THF/EtOH/H<sub>2</sub>O, rt., 12 h, 69–86%; (e) R<sup>1</sup>SO<sub>2</sub>Cl, Et<sub>3</sub>N, DCM, rt., 12 h, 18–86%;
+(f) R<sup>1</sup>SO<sub>2</sub>NH<sub>2</sub>, Et<sub>3</sub>N, 2-chloro-1-methylpyridinium
+iodide, cat. DMAP, DCM, rt., 12 h, 6–88%; (g) <italic toggle="yes">rac</italic>-, (<italic toggle="yes">R</italic>)-, or (<italic toggle="yes">S</italic>)-<bold>12</bold>, DIPEA, ACN, reflux, 4 h, 80–84%; (h) methanesulfonyl chloride,
+Et<sub>3</sub>N, DCM, rt., 4 h, 92–97%; (i) morpholine, 80
+°C, 3 h, 85–87%; (j) TFA, DCM, 16 h, 99%. ACN, acetonitrile;
+DCM, dichloromethane; DIPEA, <italic toggle="yes">N</italic>,<italic toggle="yes">N</italic>-diisopropylethylamine; DMAP, 4-dimethylaminopyridine; THF, tetrahydrofuran;
+TFA, trifluoroacetic acid.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr6" position="float" orientation="portrait" xlink:href="jm1c01842_0007.jpg"><?image-name jm1c01842_0007.jpg?><?image-size 702791?><?image-md5 d2f39150ae35f2c6dc4c0910c2ec26c2?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 710?><?image-original-width 1006?><?image-scaled-height 2960?><?image-scaled-width 4192?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/d2f39150ae35/jm1c01842_0007.jpg?><?thumb-name jm1c01842_0007.gif?><?thumb-size 3436?><?thumb-md5 f9340f06d32e53eb58beb59b8665e593?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 113?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/f9340f06d32e/jm1c01842_0007.gif?></graphic></fig><p>New analogues of
+compound <bold>9</bold> bearing different substituents
+in the phenyl ring (compounds <bold>S65</bold>–<bold>S87</bold>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S3</ext-link>) were synthesized as shown
+in <xref rid="sch2" ref-type="scheme">Scheme <xref rid="sch2" ref-type="scheme">2</xref></xref>. The corresponding
+chloromethyloxadiazole intermediates <bold>S96–S118</bold> were
+prepared starting from the proper benzonitriles, according to the
+synthetic approach described for <bold>11</bold>; subsequent reaction
+with derivative <bold>12</bold> afforded target final compounds.</p><fig id="sch2" position="float" orientation="portrait"><label>Scheme 2</label><caption><title>Synthesis of Compounds <bold>S65-S87</bold></title><p id="sch2-fn1">Reagents and conditions: (a)
+(i) hydroxylamine hydrochloride, NaHCO<sub>3</sub>, ethanol, reflux,
+16 h, 95–99%, (ii) chloroacetyl chloride, pyridine, 1,2-dichloroethane,
+reflux, 4 h, 25–56%; (b) <italic toggle="yes">rac</italic>-<bold>12</bold>, DIPEA, ACN, reflux, 4 h, 40–91%. ACN, acetonitrile; DIPEA, <italic toggle="yes">N</italic>,<italic toggle="yes">N</italic>-diisopropylethylamine.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr7" position="float" orientation="portrait" xlink:href="jm1c01842_0008.jpg"><?image-name jm1c01842_0008.jpg?><?image-size 18819?><?image-md5 865875f75a6878a9c78ceb38c6a0545f?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 445?><?image-original-width 2400?><?image-scaled-height 153?><?image-scaled-width 827?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/865875f75a68/jm1c01842_0008.jpg?><?thumb-name jm1c01842_0008.gif?><?thumb-size 1408?><?thumb-md5 a15d02426b3adc7350b86b99efe7b126?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 37?><?thumb-scaled-width 200?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/a15d02426b3a/jm1c01842_0008.gif?></graphic></fig></sec><sec id="sec2.3"><title>In Vitro Characterization of Compound <bold>9</bold></title><p>Based on the above-described results from the set of screening functional
+tests, compound <bold>9</bold> was selected for further pharmacological
+characterization at the GLP-1R.</p><sec id="sec2.3.1"><title>cAMP Accumulation in hGLP-1R-Transfected
+Cells</title><p>cAMP
+production stimulated by increasing concentrations of GLP-1 was determined
+in HEK-293 cells expressing GLP-1R, in the presence of compound <bold>9</bold>. A clear concentration-dependent potentiation activity was
+observed for <bold>9</bold> in the range of 10<sup>–12</sup> to 10<sup>–9</sup> M, as shown in <xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>A. Maximum efficacy was achieved at 0.1 nM
+concentration of compound <bold>9</bold> that produced a maximal potentiation
+effect of GLP-1R stimulation 42% higher than that of GLP-1, and it
+was demonstrated to be a reversible effect (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S1</ext-link>). Changes in EC<sub>50</sub> value of GLP-1 were not significant
+(10.1 nM for GLP-1 alone versus 7.7 nM in the presence of 0.1 nM <bold>9</bold>) (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>A). In addition, compound <bold>9</bold> was also able to potentiate
+cAMP production stimulated by GLP-1R agonist exendin-4 in a dose-dependent
+manner (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S2</ext-link>).</p><fig id="fig4" position="float" orientation="portrait"><label>Figure 4</label><caption><p>Characterization of compound <bold>9</bold>. (A) Potentiating effects
+of <bold>9</bold> on cAMP accumulation on HEK-GLP-1 cells stimulated
+by increasing doses of GLP-1. (B) Potentiation of the incretin effect
+of GLP-1 by a fixed concentration of <bold>9</bold> on INS-1E insulinoma
+cells. (C) Potentiation of the incretin effect of a fixed concentration
+of 0.2 nM GLP-1 by increasing concentrations of <bold>9</bold> on
+INS-1 insulinoma cells. An EC<sub>50</sub> value of 0.008 nM was obtained
+(confidence interval, CI = 0.002–0.03 nM). (D) The GLP-1R antagonist
+exendin(9–39)-NH<sub>2</sub> blocks the effects of <bold>9</bold> + GLP-1 on insulin release on INS-1E insulinoma cells. (E) <bold>9</bold> (0.1 mg/kg, ip) administered to wild-type C57BL/6N male
+mice improves glucose handling after an ip 2 g/kg glucose load. (F)
+No effect on glucose handling was seen for <bold>9</bold> (0.1 mg/kg,
+ip) administered to GLP-1R KO mice. (G) <bold>9</bold> (1 μg/kg
+injected in 5 μL, icv) potentiates exendin-4 (1, 5, 25, 200
+and 500 ng injected in 5 μL, icv)-induced inhibition of feeding
+in male Wistar rats. Treatment with <bold>9</bold> lowered the IC<sub>50</sub> of the feeding inhibitory effect of exendin-4 from a dose
+of 394 ng (CI = 172 to 903 ng) to 89 ng (CI = 15 to 509 ng). (H) <bold>9</bold> (0.5 and 1 mg/kg, doses effective for reducing time spent
+in hyperglycemia in glucose tolerance tests) does not induce anxiety-like
+behavior in male Wistar rats as measured in the elevated plus-maze.
+Points represent the mean ± SD (vertical bars) of triplicate
+measurements (in vitro) or 8 measures (in vivo).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr4" position="float" orientation="portrait" xlink:href="jm1c01842_0005.jpg"><?image-name jm1c01842_0005.jpg?><?image-size 151102?><?image-md5 27031c2f0deb54b80ac3adb6ca68f5f6?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 4151?><?image-original-width 3333?><?image-scaled-height 922?><?image-scaled-width 740?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/27031c2f0deb/jm1c01842_0005.jpg?><?thumb-name jm1c01842_0005.gif?><?thumb-size 15966?><?thumb-md5 bdd061d17926bff2a3669af7e7689a3d?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 125?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/bdd061d17926/jm1c01842_0005.gif?></graphic></fig></sec><sec id="sec2.3.2"><title>Insulin Release in Rat INS-1 Insulinoma Cells</title><p>Based
+on the potency observed in the cAMP assay, the effects of several
+concentrations of compound <bold>9</bold> (0.01, 0.1, and 1 nM) on
+insulin release induced by GLP-1 under high glucose conditions were
+studied in INS-1 β-cells (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>B). The best response was observed at 0.1 nM of <bold>9</bold>, where a 1.8-fold potentiation of insulin secretion was
+detected, with an EC<sub>50</sub> value of 0.25 nM. When a fixed concentration
+of 0.2 nM of GLP-1 was added to the dose–response curve of <bold>9</bold>, the maximal response observed reached a plateau at 0.1
+nM, with an EC<sub>50</sub> value of 0.008 nM (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>C). These data confirm the extraordinary
+potency of this allosteric modulator. Importantly, the potentiation
+of insulin secretion promoted by GLP-1 in the presence of 0.1 nM <bold>9</bold> was antagonized by the GLP-1R antagonist exendin(9–39)-NH<sub>2</sub> (IC<sub>50</sub> = 6.3 nM, <xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>D), which supports the effect of the compound
+is mediated by the GLP-1R.</p></sec><sec id="sec2.3.3"><title>Target Selectivity</title><p>Compound <bold>9</bold> was assayed
+for binding affinity in a panel of 54 GPCRs. At a concentration of
+10 μM, a displacement lower than 50% of the specific binding
+was determined in all cases (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S4</ext-link>),
+indicating that this compound is not acting at the orthosteric site
+of any of the tested receptors.</p></sec></sec><sec id="sec2.4"><title>In Vivo Characterization
+of Compound <bold>9</bold></title><sec id="sec2.4.1"><title>Glucose Handling</title><p>As previously observed
+in rats (<xref rid="fig3" ref-type="fig">Figure <xref rid="fig3" ref-type="fig">3</xref></xref>E),
+administration
+of compound <bold>9</bold> (0.1 mg/kg, ip) to wild-type C57BL/6N mice
+improved glucose handling after a parenteral (ip) glucose load (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>E), whereas this
+effect was not observed in GLP-1R knockout (KO) mice (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>F). Similar effects were observed
+when glucose was administered by the oral route (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S3</ext-link>). These data further support the selectivity of
+compound <bold>9</bold> for the GLP-1R. The improvement of glucose
+release was also observed after administration of <bold>9</bold> (2
+but not 0.1 mg/kg, ip) in diabetic fatty Zucker rats, where the glucose
+handling improvement was characterized to occur along the first phase
+of insulin secretion promoted by the glucose load (2 g/kg), an effect
+typically mediated by incretin signals such as GLP-1 (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S4</ext-link>).</p></sec><sec id="sec2.4.2"><title>Effects on Feeding Inhibition</title><p>The injection of compound <bold>9</bold> (1 μg/kg, icv) was
+found to potentiate the feeding
+inhibition induced by the potent GLP-1R agonist exendin-4 (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>G). Thus, while the
+IC<sub>50</sub> of the feeding inhibitory effect of exendin-4 occurred
+at a dose of 394 ng, treatment with <bold>9</bold> lowered this IC<sub>50</sub> to 89 ng. The in vitro potentiation of exendin-4 by compound <bold>9</bold> (see <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S2</ext-link>) supports that
+the effect in feeding is mediated by the GLP-1R.</p></sec><sec id="sec2.4.3"><title>Effects on
+Anxiety-Like Behavior</title><p>Since activation of
+GLP-1R can induce anxiety and malaise, we tested the appearance of
+anxiety-like behaviors in Wistar rats after the administration of
+compound <bold>9</bold> (1 and 0.5 mg/kg, ip). Results showed that
+this PAM did not result in the emergence of anxiety-like behaviors
+nor hypolocomotion, as measured in the elevated plus-maze (<xref rid="fig4" ref-type="fig">Figure <xref rid="fig4" ref-type="fig">4</xref></xref>H).</p></sec></sec><sec id="sec2.5"><title>Pharmacokinetics
+of Compound <bold>9</bold></title><p>Following
+with the preclinical development of <bold>9</bold>, pharmacokinetic
+studies were addressed. PAMPA-BBB data suggest a moderate brain penetration
+for compound <bold>9</bold> (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S5</ext-link>).
+Clearance in a microsomal stability test yielded a half-life time
+greater than 30 min (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S6</ext-link>), and low
+inhibitory effect was determined on P450 liver cytochrome activity
+(<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S7</ext-link>). In addition, <bold>9</bold> is a weak inhibitor of the hERG channel at micromolar concentrations
+(<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S8</ext-link>), far away from those needed
+to act as a GLP-1R allosteric modulator. In vivo pharmacokinetic experiments
+(<xref rid="tbl2" ref-type="other">Table <xref rid="tbl2" ref-type="other">2</xref></xref>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S5</ext-link>) revealed a half-life time of around
+3 h in plasma (2 mg/kg, iv and 10 mg/kg, po) and a quick absorption
+by the oral route, showing a maximal concentration at 50 min post-ingestion.
+The oral bioavailability of <bold>9</bold> was found to be 39%. Overall,
+the pharmacokinetic profile of compound <bold>9</bold> in rats can
+be considered promising for an orally active drug.</p><table-wrap id="tbl2" position="float" orientation="portrait"><label>Table 2</label><caption><title>In Vivo Pharmacokinetic Data of <bold>9</bold> in Rats after Oral and Intravenous Administration (Mean
+± SD, <italic toggle="yes">N</italic> = 4)</title></caption><table frame="hsides" rules="groups" border="0"><colgroup span="1"><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/><col align="left" span="1"/></colgroup><thead><tr><th style="border:none;" align="center" colspan="1" rowspan="1">route/dose
+(mg/kg)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic toggle="yes">T</italic><sub>max</sub> (h)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic toggle="yes">C</italic><sub>0</sub> (ng/mL)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic toggle="yes">C</italic><sub>max</sub> (ng/mL)</th><th style="border:none;" align="center" colspan="1" rowspan="1">AUC<sub>0–<italic toggle="yes">t</italic></sub> (h*ng/mL)</th><th style="border:none;" align="center" colspan="1" rowspan="1">AUC<sub>0–inf</sub> (h*ng/mL)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic toggle="yes">T</italic><sub>1/2</sub> (h)</th><th style="border:none;" align="center" colspan="1" rowspan="1">CL (mL/min/kg)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic toggle="yes">V</italic><sub>ss</sub> (L/kg)</th><th style="border:none;" align="center" colspan="1" rowspan="1"><italic toggle="yes">F</italic> (%)</th></tr></thead><tbody><tr><td style="border:none;" align="left" colspan="1" rowspan="1">IV (2)</td><td style="border:none;" align="left" colspan="1" rowspan="1">NA</td><td style="border:none;" align="left" colspan="1" rowspan="1">491.99 ± 81.89</td><td style="border:none;" align="left" colspan="1" rowspan="1">NA</td><td style="border:none;" align="left" colspan="1" rowspan="1">277.61 ±
+20.02</td><td style="border:none;" align="left" colspan="1" rowspan="1">310.92 ±
+12.94</td><td style="border:none;" align="left" colspan="1" rowspan="1">3.25 ±
+1.03</td><td style="border:none;" align="left" colspan="1" rowspan="1">107.34 ±
+4.58</td><td style="border:none;" align="left" colspan="1" rowspan="1">18.05 ±
+6.62</td><td style="border:none;" align="left" colspan="1" rowspan="1">NA</td></tr><tr><td style="border:none;" align="left" colspan="1" rowspan="1">PO (10)</td><td style="border:none;" align="left" colspan="1" rowspan="1">0.83 ± 0.29</td><td style="border:none;" align="left" colspan="1" rowspan="1">NA</td><td style="border:none;" align="left" colspan="1" rowspan="1">184.91 ± 14.54</td><td style="border:none;" align="left" colspan="1" rowspan="1">540.25 ± 132.15</td><td style="border:none;" align="left" colspan="1" rowspan="1">644.45 ± 266.94</td><td style="border:none;" align="left" colspan="1" rowspan="1">2.86 ± 1.88</td><td style="border:none;" align="left" colspan="1" rowspan="1">NA</td><td style="border:none;" align="left" colspan="1" rowspan="1">NA</td><td style="border:none;" align="left" colspan="1" rowspan="1">38.92 ±
+9.52</td></tr></tbody></table></table-wrap></sec><sec id="sec2.6"><title>Enantiomers
+of Compound <bold>9</bold>: Synthesis and Pharmacological
+Characterization</title><p>Since identified GLP-1R PAM <bold>9</bold> contains a stereocenter, the evaluation of the activity of each
+enantiomer is mandatory. Hence, an enantioselective synthesis was
+set up. According to the synthetic route used for the preparation
+of the racemic compound, (<italic toggle="yes">R</italic>)- and (<italic toggle="yes">S</italic>)-<bold>9</bold> were obtained by reaction of intermediate <bold>11</bold> with the appropriate enantiomer of piperidine <bold>12</bold> (see <xref rid="sch1" ref-type="scheme">Scheme <xref rid="sch1" ref-type="scheme">1</xref></xref>). (<italic toggle="yes">R</italic>)- and (<italic toggle="yes">S</italic>)-<bold>12</bold> were synthesized
+starting from the corresponding enantiomerically pure form of <italic toggle="yes">tert</italic>-butyl 3-(hydroxymethyl)piperidine-1-carboxylate.</p><p>Data of the pharmacological characterization of (<italic toggle="yes">R</italic>)- and (<italic toggle="yes">S</italic>)-<bold>9</bold> are shown in <xref rid="fig5" ref-type="fig">Figures <xref rid="fig5" ref-type="fig">5</xref></xref>, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">S6, and S7</ext-link>. Both enantiomers (0.1 nM) were capable of activating
+calcium fluxes in HEK cells stably expressing hGLP-1R (<xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>A) and induced a similar potentiation
+of the receptor activation stimulated by GLP-1, with a two-fold increase
+of the maximum agonist signal. In this in vitro assay, the same efficacy
+(EC<sub>50</sub> = 10 nM) was also obtained for both (<italic toggle="yes">S</italic>)- and (<italic toggle="yes">R</italic>)-<bold>9</bold>, compared to 45 nM for
+GLP-1. The compounds were also able to similarly potentiate insulin
+secretion stimulated by GLP-1 in the stable human pancreatic cell
+line EndoC-βH1 under high glucose concentration (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S6A</ext-link>), whereas in rat INS-1E insulinoma
+cells the profile of both compounds under low glucose was similar
+to that observed for GLP-1; the moderate stimulation of insulin secretion
+observed for (<italic toggle="yes">R</italic>)- and (<italic toggle="yes">S</italic>)-<bold>9</bold> might be attributed to the release of GLP-1 from INS<bold>-</bold>1E cells (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S6B</ext-link>). According
+to the comparable in vitro behavior observed for both enantiomers,
+(<italic toggle="yes">S</italic>)-<bold>9</bold> was used for assessment of in
+vivo activity. Thus, this enantiomer (0.04 and 0.2 mg/kg, ip) clearly
+improved glucose handling after injection of 2 g/kg glucose in normal
+male Wistar rats (<xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>B), was orally active (0.4 mg/kg) in fatty diabetic Zucker
+rats (<xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>C), and
+was inactive in GLP-1R KO mice (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Figure S7</ext-link>). In addition, (<italic toggle="yes">S</italic>)-<bold>9</bold> (5 μg/kg,
+icv) decreased feeding, and the effect lasted up to 2 h after injection
+(<xref rid="fig5" ref-type="fig">Figure <xref rid="fig5" ref-type="fig">5</xref></xref>D). Further
+studies of compounds (<italic toggle="yes">S</italic>)- and (<italic toggle="yes">R</italic>)-<bold>9</bold> will support their suitability as candidates for
+ulterior clinical development.</p><fig id="fig5" position="float" orientation="portrait"><label>Figure 5</label><caption><p>Characterization of (<italic toggle="yes">S</italic>)- and (<italic toggle="yes">R</italic>)-<bold>9</bold>. (A). Both enantiomers
+potentiate calcium fluxes
+in GLP-1R expressing cells with the same efficacy. (B) The (<italic toggle="yes">S</italic>) enantiomer (0.04 and 0.2 mg/kg, ip) improved glucose
+handling after ip injection of 2 g/kg glucose in 12-h fasted male
+Wistar rats. (C) The (<italic toggle="yes">S</italic>) enantiomer (0.4 mg/kg administered
+intragastrically) is orally active, improving glucose handling after
+ip injection of 2 g/kg glucose in 12-h fasted fatty Zucker rats. (D)
+Injection of (<italic toggle="yes">S</italic>)-<bold>9</bold> (0.1, 0.5, and 5
+μg/kg in 5 μL, icv) reduced feeding in 12-h fasted male
+Wistar rats. Points represent the mean ± SD (vertical bars) of
+triplicate measurements (in vitro) and 8 measures (in vivo).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" id="gr5" position="float" orientation="portrait" xlink:href="jm1c01842_0006.jpg"><?image-name jm1c01842_0006.jpg?><?image-size 98484?><?image-md5 720e76ffa587331e38b9cfa5d8a3dd4c?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 2644?><?image-original-width 3834?><?image-scaled-height 528?><?image-scaled-width 766?><?image-cloudpmc-urn urn:cdn:blobs/e429/9014410/720e76ffa587/jm1c01842_0006.jpg?><?thumb-name jm1c01842_0006.gif?><?thumb-size 12817?><?thumb-md5 458544e3145843971592ebe11bd00ab0?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 116?><?thumb-cloudpmc-urn urn:cdn:blobs/e429/9014410/458544e31458/jm1c01842_0006.gif?></graphic></fig></sec></sec><sec id="sec3"><title>Conclusions</title><p>In this work we have
+identified compound <bold>9</bold> (4-{[1-({3-[4-(trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidin-3-yl]methyl}morpholine,
+V-0219) as an allosteric modulator of the GLP-1R that exhibits enhanced
+efficacy of GLP-1R stimulation dose-dependently, a subnanomolar potency
+in the potentiation of insulin secretion, and no observable off-target
+activities. The compound showed a remarkable in vivo activity, reducing
+food intake and improving glucose handling in normal and diabetic
+rodents, which was not observed in the genetic absence of the GLP-1R
+in a KO mouse model. The hERG and selectivity profiles were suitable
+for further development. Notably, synthesized (<italic toggle="yes">S</italic>)-<bold>9</bold> enantiomer was found to show oral efficacy in animal models.
+The characteristics of this compound are valuable as an orally active
+PAM of the GLP-1R. These results support the interest of this class
+of small-molecule drugs as a promising therapeutic approach for the
+increasingly prevalent obesity-associated diabetes.</p></sec><sec id="sec4"><title>Experimental Section</title><sec id="sec4.1"><title>Synthesis</title><p>Unless otherwise stated,
+the starting materials,
+reagents, and solvents were purchased as high-grade commercial products
+from Sigma-Aldrich, Acros, or Scharlab, and were used without further
+purification. Triethylamine, <italic toggle="yes">N</italic>,<italic toggle="yes">N</italic>-diisopropylethylamine (DIPEA), and pyridine were dried over potassium
+hydroxide pellets, filtered, and distilled from calcium hydride. 1,2-Dichloroethane
+was distilled from calcium hydride. Dichloromethane (DCM) and diethyl
+ether were dried by passing the previously degassed solvents through
+activated alumina columns using a Pure Solv Micro 100 Liter solvent
+purification system. Analytical thin-layer chromatography (TLC) was
+run on Merck silica gel plates (Kieselgel 60F-254) with detection
+by UV light (254 nm), 5% ninhydrin solution in ethanol, or 10% phosphomolybdic
+acid solution in ethanol. Flash chromatography was performed on a
+Varian 971-FP flash purification system using silica gel cartridges
+(Varian, particle size 50 μm). Melting points (<italic toggle="yes">M</italic><sub>p</sub>) were determined on a Stuart Scientific electrothermal
+apparatus. Infrared (IR) spectra were measured on a Bruker Tensor
+27 instrument equipped with a Specac ATR accessory of 5200–650
+cm<sup>–1</sup> transmission range; frequencies (ν) are
+expressed in cm<sup>–1</sup>. Nuclear magnetic resonance (NMR)
+spectra were recorded on a Bruker Avance 500 MHz (<sup>1</sup>H, 500
+MHz; <sup>13</sup>C, 125 MHz) or Bruker DPX 300 MHz (<sup>1</sup>H,
+300 MHz; <sup>13</sup>C, 75 MHz) at room temperature (rt.) at the
+Universidad Complutense de Madrid (UCM) NMR facilities. Bruker DPX
+300 MHz equipment was used unless otherwise stated. Chemical shifts
+(δ) are expressed in parts per million relative to the residual
+solvent peak for <sup>1</sup>H and <sup>13</sup>C nucleus (CDCl<sub>3</sub>: δ<sub>H</sub> = 7.26, δ<sub>C</sub> = 77.16;
+methanol-<italic toggle="yes">d4</italic>: δ<sub>H</sub> = 3.31, δ<sub>C</sub> = 49.00; DMSO-<italic toggle="yes">d6</italic>: δ<sub>H</sub> =
+2.50, δ<sub>C</sub> = 39.52); coupling constants (<italic toggle="yes">J</italic>) are in hertz (Hz). The following abbreviations are used to describe
+peak patterns when appropriate: s (singlet), d (doublet), t (triplet),
+q (quartet), m (multiplet), and br (broad).</p><p>For all final compounds,
+purity was determined by high-performance liquid chromatography (HPLC)
+coupled to mass spectrometry (MS) using an Agilent 1200LC-MSD VL instrument,
+and satisfactory chromatograms confirmed a purity of at least 95%
+for all tested compounds. LC separation was achieved with an Eclipse
+XDB-C18 column (5 μm, 4.6 mm × 15 mm) together with a guard
+column (5 μm, 4.6 mm × 12.5 mm). The gradient mobile phases
+consisted of A (95:5 water:acetonitrile) and B (5:95 water:acetonitrile)
+with 0.1% ammonium hydroxide and 0.1% formic acid as solvent modifiers.
+MS analysis was performed with an electrospray ionization (ESI) source.
+Spectra were acquired in positive or negative ionization mode from
+80 to 800 <italic toggle="yes">m/z</italic> and in UV-mode at four different wavelengths
+(210, 230, 254, and 280 nm). Elemental analyses (C, H, N) were obtained
+on a LECO CHNS-932 apparatus at the Elementary Chemical Analysis Laboratory
+of the Universidad Autónoma de Madrid, and were within 0.5%
+of the theoretical values, confirming a purity of at least 95% for
+all tested compounds.</p><p>Optical rotations were recorded on an
+Anton Paar MCP 100 modular
+circular polarimeter using a 1 dm path length, and concentrations
+are given as g/100 mL. The enantiomeric excess (ee) was determined
+by chiral HPLC analysis carried out on an Agilent 1200 series system
+using a Chiralpak IA column and 90/10 hexane/isopropanol mixture as
+mobile phase. Detection was performed with a diode array detector
+at 240 nm.</p><p>Racemic and enantiopure <italic toggle="yes">tert</italic>-butyl
+3-{[(methylsulfonyl)oxy]methyl}piperidine-1-carboxylate
+(<bold>13</bold>)<sup><xref ref-type="bibr" rid="ref29">29</xref>−<xref ref-type="bibr" rid="ref31">31</xref></sup> were synthesized according to previously reported
+procedures and spectroscopic data are in agreement with those reported.</p></sec><sec id="sec4.2"><title>General Procedure for the Synthesis of Intermediates <bold>11</bold>, <bold>S96–S118</bold></title><p><italic toggle="yes">N</italic>′-hydroxy-4-arylcarboximidamide
+intermediates were synthesized according to previously described.<sup><xref ref-type="bibr" rid="ref28">28</xref></sup> Briefly, hydroxylamine hydrochloride (1.5 equiv)
+and NaHCO<sub>3</sub> (2 equiv) were added to a solution of the corresponding
+benzonitrile (1 equiv, 2 mmol scale for intermediates <bold>S96–S118</bold>) in absolute ethanol (1.2 mL/mmol) at rt. under an argon atmosphere,
+and the reaction was refluxed for 15 h. Then the mixture was cooled
+to rt., filtered, and evaporated under reduced pressure. The residue
+was dissolved in ethyl acetate and washed with water and a saturated
+aqueous solution of NaCl. The organic layer was dried over Na<sub>2</sub>SO<sub>4</sub>, filtered, and evaporated under reduced pressure
+to yield the corresponding <italic toggle="yes">N</italic>′-hydroxy-4-arylcarboximidamide
+as a white solid (95–99% yield), which was used in the next
+step without further purification.</p><p>Pyridine (3 equiv) was added
+to a solution of the corresponding <italic toggle="yes">N</italic>′-hydroxy-4-arylcarboximidamide
+described above (1 equiv, 1.5 mmol scale) in anhydrous 1,2-dichloroethane
+(1 mL/mmol) at 0 °C under an argon atmosphere. A solution of
+chloroacetyl chloride (1.3 equiv) in anhydrous 1,2-dichloroethane
+(0.2 mL/mmol) was added dropwise, and the reaction mixture was then
+refluxed for 4 h. After cooling to rt., an aqueous 1.5 M solution
+of HCl was added till pH 1 and the organic layer was separated. The
+aqueous layer was extracted with ethyl acetate, and the combined organic
+layers were washed with water and a saturated aqueous solution of
+NaCl, dried (Na<sub>2</sub>SO<sub>4</sub>), filtered and evaporated
+under reduced pressure. The residue was purified by flash chromatography
+(hexane to 7:3 hexane/ethyl acetate) to yield the corresponding intermediate <bold>11</bold> or <bold>S96–S118</bold> (25–26% yield, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S3</ext-link>).</p></sec><sec id="sec4.3"><title>5-(Chloromethyl)-3-[4-(trifluoromethyl)phenyl]-1,2,4-oxadiazole
+(<bold>11</bold>)</title><p>Following the previous general procedure, <bold>11</bold> was obtained from 4-(trifluoromethyl)benzonitrile (4.8
+g, 28 mmol) in 48% yield (3.4 g) as a pale yellow oil. Chromatography:
+hexane to 7:3 hexane/ethyl acetate. Spectroscopic data are in agreement
+with those reported.<sup><xref ref-type="bibr" rid="ref32">32</xref></sup><italic toggle="yes">R</italic><sub>f</sub> = 0.75 (hexane/ethyl acetate, 1:1). <sup>1</sup>H-NMR
+(CDCl<sub>3</sub>): δ 4.77 (s, 2H, CH<sub>2</sub>), 7.75 (d, <italic toggle="yes">J</italic> = 8.2, 2H, 2CH<sub>Ar</sub>), 8.21 (d, <italic toggle="yes">J</italic> = 8.2, 2H, 2CH<sub>Ar</sub>). <sup>13</sup>C-NMR (CDCl<sub>3</sub>): δ 33.4 (CH<sub>2</sub>), 123.8 (q, <italic toggle="yes">J</italic> =
+272.5, CF<sub>3</sub>), 126.1 (q, <italic toggle="yes">J</italic> = 3.7, 2CH<sub>Ar</sub>), 128.0 (2CH<sub>Ar</sub>), 129.7 (C<sub>Ar</sub>), 133.4
+(q, <italic toggle="yes">J</italic> = 32.4, <underline>C</underline>CF<sub>3</sub>), 168.1 (C(N)=N), 175.0 (C(O)=N). MS (ESI): 261.1
+(M – H)<sup>−</sup>.</p></sec><sec id="sec4.4"><title>General Procedure for the
+Synthesis of Intermediates <bold>S88–S91</bold> and Compounds <bold>7, 8,</bold> and <bold>10</bold></title><p>Sodium
+iodide (0.5 equiv), Cs<sub>2</sub>CO<sub>3</sub> (2 equiv) and the
+corresponding piperidine derivative (1.1 equiv) were added to a solution
+of intermediate <bold>11</bold> (1 equiv) in anhydrous acetonitrile
+(5 mL/mmol) under an argon atmosphere, and the reaction mixture was
+refluxed until consumption of starting material (4–12 h). Then,
+the mixture was cooled to rt. and the solvent was evaporated under
+reduced pressure. The residue was dissolved in ethyl acetate and washed
+with a saturated aqueous solution of NaCl. The organic layer was dried
+(Na<sub>2</sub>SO<sub>4</sub>), filtered and evaporated under reduced
+pressure. The crude was triturated with hexane, filtered, and dried
+in the case of intermediates <bold>S88–S91</bold> (57–96%
+yield, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S1</ext-link>), or purified by flash
+chromatography for final compounds <bold>7</bold>, <bold>8</bold>,
+and <bold>10</bold>.</p><p>The free amines of compounds <bold>7</bold>, <bold>8</bold>, and <bold>10</bold> were characterized (IR, NMR,
+HPLC-MS) and transformed into the corresponding hydrochloride salts.
+Thus, a 2 M HCl in Et<sub>2</sub>O solution (3 mL/mmol) was added
+to a solution of the free amine in anhydrous Et<sub>2</sub>O or DCM
+(6 mL/mmol) under an argon atmosphere, and the mixture was allowed
+to stand for 2 h. The hydrochloride salt was isolated by filtration
+or evaporation, washed with anhydrous diethyl ether and dried under
+high vacuum, to obtain an off-white solid that was characterized (HPLC-MS
+and elemental analysis).</p><sec id="sec4.4.1"><title>1-({3-[4-(Trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidine-4-carboxamide
+(<bold>7</bold>)</title><p>Following the previous procedure, <bold>7</bold> was obtained from piperidine-4-carboxamide (38 mg, 0.30
+mmol) and <bold>11</bold> (75 mg, 0.285 mmol) in 89% yield (90 mg).
+Chromatography: DCM to 9:1 DCM/MeOH. <italic toggle="yes">M</italic><sub>p</sub> = 187–188 °C. <italic toggle="yes">R</italic><sub>f</sub> = 0.38
+(DCM/MeOH, 9:1). IR (ATR): ν 1628, 1428, 1326, 1123. <sup>1</sup>H-NMR (DMSO-<italic toggle="yes">d6</italic>): δ 1.57 (ddd, <italic toggle="yes">J</italic> = 24.5, 12.1, 3.6, 2H, CH<sub>2</sub>), 1.69 (dd, <italic toggle="yes">J</italic> = 12.7, 2.7, 2H, CH<sub>2</sub>), 2.04 (tt, <italic toggle="yes">J</italic> =
+11.4, 3.9, 1H, CH), 2.18 (td, <italic toggle="yes">J</italic> = 11.3, 2.4, 2H,
+CH<sub>2</sub>N), 2.92 (br d, <italic toggle="yes">J</italic> = 11.3, 2H, CH<sub>2</sub>N), 3.98 (s, 2H, CH<sub>2</sub>pip), 6.74 (s, 1H, NH), 7.21
+(s, 1H, NH), 7.95 (d, <italic toggle="yes">J</italic> = 8.2, 2H, 2CH<sub>Ar</sub>), 8.23 (d, <italic toggle="yes">J</italic> = 8.1, 2H, 2CH<sub>Ar</sub>). <sup>13</sup>C-NMR (DMSO-<italic toggle="yes">d6</italic>): δ 28.4 (2CH<sub>2</sub>), 41.1 (CH), 52.2 (2CH<sub>2</sub>N), 52.4 (CH<sub>2</sub>pip),
+123.8 (q, <italic toggle="yes">J</italic> = 272.5, CF<sub>3</sub>), 126.3 (q, <italic toggle="yes">J</italic> = 3.8, 2CH<sub>Ar</sub>), 127.9 (2CH<sub>Ar</sub>), 130.0
+(C<sub>Ar</sub>), 131.4 (q, <italic toggle="yes">J</italic> = 32.0, <underline>C</underline>CF<sub>3</sub>), 166.5 (C(N)=N), 176.3 (CONH<sub>2</sub>), 177.7 (C(O)=N). MS (ESI): 355.1 (M + H)<sup>+</sup>. HPLC-MS retention time: 13.29 min. Elemental analysis calculated
+for C<sub>16</sub>H<sub>17</sub>F<sub>3</sub>N<sub>4</sub>O<sub>2</sub>·HCl·H<sub>2</sub>O: C, 47.01; H, 4.93; N, 13.71; found:
+C, 47.32; H, 5.01; N, 13.98.</p></sec><sec id="sec4.4.2"><title>3-Phenyl-1-[1-({3-[4-(trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidin-3-yl]propan-1-one
+(<bold>8</bold>)</title><p>Following the previous procedure, <bold>8</bold> was obtained from 3-phenyl-1-piperidin-3-ylpropan-1-one
+(75 mg, 0.342 mmol) and <bold>11</bold> (75 mg, 0.285 mmol) in 84%
+yield (107 mg). Chromatography: hexane to 8:2 hexane/ethyl acetate. <italic toggle="yes">R</italic><sub>f</sub> = 0.7 (hexane/ethyl acetate, 1:1). IR (ATR):
+ν 3062, 1707, 1448, 1323, 1167, 1125. <sup>1</sup>H-NMR (CDCl<sub>3</sub>): δ 1.35 (ddd, <italic toggle="yes">J</italic> = 24.4, 11.8, 4.4,
+1H, 1/2CH<sub>2pip</sub>), 1.61–1.82 (m, 2H, CH<sub>2pip</sub>), 1.83–1.96 (m, 1H, 1/2CH<sub>2pip</sub>), 2.25 (td, <italic toggle="yes">J</italic> = 11.0, 3.1, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 2.39
+(t, <italic toggle="yes">J</italic> = 10.6, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 2.68 (tt, <italic toggle="yes">J</italic> = 10.8, 3.5, 1H, CH), 2.75–2.83
+(m, 2H, COCH<sub>2</sub>), 2.84–2.93 (m, 3H, 1/2CH<sub>2</sub>N<sub>pip</sub>, CH<sub>2</sub>Ph), 3.02 (br d, <italic toggle="yes">J</italic> = 11.2, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 3.92 (s, 2H, CH<sub>2</sub>pip), 7.13–7.21 (m, 3H, 3CH<sub>Ph</sub>), 7.26 (t, <italic toggle="yes">J</italic> = 7.1, 2H, 2CH<sub>Ph</sub>), 7.74 (d, <italic toggle="yes">J</italic> = 8.3, 2H, 2CH<sub>Ar</sub>), 8.22 (d, <italic toggle="yes">J</italic> = 8.2,
+2H, 2CH<sub>Ar</sub>). <sup>13</sup>C-NMR (CDCl<sub>3</sub>): δ
+24.7 (CH<sub>2pip</sub>), 26.2 (CH<sub>2pip</sub>), 29.7 (CH<sub>2</sub>Ph), 42.8 (CO<underline>C</underline>H<sub>2</sub>), 49.2 (CH), 53.6
+(CH<sub>2</sub>pip, CH<sub>2</sub>N<sub>pip</sub>), 54.8 (CH<sub>2</sub>N<sub>pip</sub>), 123.9 (q, <italic toggle="yes">J</italic> = 271.0, CF<sub>3</sub>), 126.0 (q, <italic toggle="yes">J</italic> = 3.7, 2CH<sub>Ar</sub>), 126.3 (CH<sub>Ph</sub>), 128.0 (2CH<sub>Ar</sub>), 128.4 (2CH<sub>Ph</sub>), 128.6
+(2CH<sub>Ph</sub>), 130.1 (C<sub>Ar</sub>), 133.1 (q, <italic toggle="yes">J</italic> = 32.6, <underline>C</underline>CF<sub>3</sub>), 141.2 (C<sub>Ph</sub>), 167.5 (C(N)=N), 176.9 (C(O)=N), 210.8 (C=O).
+MS (ESI): 443.9 (M + H)<sup>+</sup>. HPLC-MS retention time: 24.71
+min. Elemental analysis calculated for C<sub>24</sub>H<sub>24</sub>F<sub>3</sub>N<sub>3</sub>O<sub>2</sub>·HCl·0.5H<sub>2</sub>O: C, 58.96; H, 5.36; N, 8.59; found: C, 59.27; H, 5.23; N, 8.56.</p></sec><sec id="sec4.4.3"><title>2-{2-[1-({3-[4-(Trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidin-2-yl]ethyl}pyridine
+(<bold>10</bold>)</title><p>Following the previous procedure, <bold>10</bold> was obtained from 2-(2-piperidin-2-ylethyl)pyridine (56
+μL, 0.29 mmol) and <bold>11</bold> (72 mg, 0.274 mmol) in 84%
+yield (96 mg). Chromatography: hexane/ethyl acetate, 10:1 to 1:1. <italic toggle="yes">R</italic><sub>f</sub> = 0.12 (hexane:ethyl acetate, 1:1). IR (ATR):
+ν 2934, 2856, 1592, 1420, 1324, 1169, 1128. <sup>1</sup>H-NMR
+(CDCl<sub>3</sub>): δ 1.25–1.33 (m, 1H, 1/2CH<sub>2pip</sub>), 1.43–1.64 (m, 3H, 1/2CH<sub>2pip</sub>, CH<sub>2pip</sub>), 1.71–1.81 (m, 2H, CH<sub>2pip</sub>), 2.00–2.16
+(m, 2H, C<underline>H</underline><sub>2</sub>CH<sub>2</sub>Py), 2.44–2.54
+(m, 2H, CH, 1/2CH<sub>2</sub>N<sub>pip</sub>), 2.78–3.02 (m,
+3H, 1/2CH<sub>2</sub>N<sub>pip</sub>, CH<sub>2</sub>Py), 4.14 (d, <italic toggle="yes">J</italic> = 13.9, 2H, CH<sub>2</sub>pip), 7.08 (ddd, <italic toggle="yes">J</italic> = 7.4, 4.9, 0.9, 1H, CH<sub>Py</sub>), 7.17 (d, <italic toggle="yes">J</italic> = 7.8, 1H, CH<sub>Py</sub>), 7.56 (td, <italic toggle="yes">J</italic> = 7.7,
+1.9, 1H, CH<sub>Py</sub>), 7.74 (d, <italic toggle="yes">J</italic> = 8.1, 2H,
+2CH<sub>Ar</sub>), 8.21 (d, <italic toggle="yes">J</italic> = 8.1, 2H, 2CH<sub>Ar</sub>), 8.51 (dd, <italic toggle="yes">J</italic> = 4.9, 0.9, 1H, CH<sub>Py</sub>). <sup>13</sup>C-NMR (CDCl<sub>3</sub>): δ 23.8 (CH<sub>2pip</sub>), 25.5 (CH<sub>2pip</sub>), 30.3 (CH<sub>2pip</sub>), 32.1 (<underline>C</underline>H<sub>2</sub>CH<sub>2</sub>Py), 33.7 (CH<sub>2</sub>Py), 48.6 (CH<sub>2</sub>pip), 53.3 (CH<sub>2</sub>N<sub>pip</sub>), 59.3 (CH), 121.2 (CH<sub>Py</sub>), 122.9 (CH<sub>Py</sub>), 123.9
+(q, <italic toggle="yes">J</italic> = 272.7, CF<sub>3</sub>), 125.9 (q, <italic toggle="yes">J</italic> = 3.6, 2CH<sub>Ar</sub>), 128.0 (2CH<sub>Ar</sub>), 130.4
+(C<sub>Ar</sub>), 133.2 (q, <italic toggle="yes">J</italic> = 32.2, <underline>C</underline>CF<sub>3</sub>), 136.6 (CH<sub>Py</sub>), 149.4 (CH<sub>Py</sub>), 162.1 (C<sub>Py</sub>), 167.3 (C(N)=N), 177.8 (C(O)=N).
+MS (ESI): 417.2 (M + H)<sup>+</sup>. HPLC-MS retention time: 25.70
+min. Elemental analysis calculated for C<sub>22</sub>H<sub>23</sub>F<sub>3</sub>N<sub>4</sub>O·2HCl·2H<sub>2</sub>O: C, 50.29;
+H, 5.56; N, 10.66; found: C, 50.41; H, 5.29; N, 10.60.</p></sec></sec><sec id="sec4.5"><title>General
+Procedure for the Synthesis of Intermediates <bold>S92–S93</bold></title><p>A 4 M solution of HCl in dioxane (2.5 mL/mmol) was added
+to a solution of the corresponding <italic toggle="yes">N</italic>-Boc-protected
+intermediate <bold>S88</bold> or <bold>S89</bold> in anhydrous dioxane
+(2.5 mL/mmol) under an argon atmosphere, and the reaction was stirred
+at 50 °C for 12 h. After this time, the mixture was cooled to
+rt. and evaporated under reduced pressure. The residue was triturated
+with diethyl ether to yield the hydrochloride salt of the deprotected
+compound <bold>S92</bold> or <bold>S93</bold> as an off-white solid
+(71–86% yield, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S1</ext-link>).</p></sec><sec id="sec4.6"><title>General
+Procedure for the Synthesis of Intermediates <bold>S94–S95</bold></title><p>To a stirred solution of ester derivative <bold>S90</bold> or <bold>S91</bold> (1 equiv) in a 1:1:0.2 mixture of THF/ethanol/water
+(8 mL/mmol) at 0 °C, LiOH·H<sub>2</sub>O (2 equiv) was added
+and the reaction was stirred at rt. for 12 h. Next, the mixture was
+concentrated under reduced pressure and the residue was dissolved
+in water and acidified until pH 2 using 1.5 N aqueous HCl. The resulting
+solid was filtered, washed with water, and dried under vacuum to afford <bold>S94</bold> or <bold>S95</bold> as an off-white solid (69–86%
+yield, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S1</ext-link>).</p></sec><sec id="sec4.7"><title>General Procedure for the
+Synthesis of Sulfonamide Derivatives <bold>2</bold>–<bold>5</bold>, <bold>S1–S36</bold></title><p>Triethylamine (3.0 equiv) and
+the corresponding sulfonyl chloride
+derivative (1.1 equiv) were added to an ice-cooled solution of the
+hydrochloride salt of the appropriate intermediate <bold>S92</bold> or <bold>S93</bold> (1.0 equiv, 0.241–0.519 mmol scale) in
+anhydrous DCM (10 mL/mmol) under an argon atmosphere and the reaction
+was stirred at rt. for about 12 h. After completion of the reaction
+(monitored by TLC), the mixture was washed with 10% citric acid solution
+(5 mL) and brine (5 mL), and the organic phase was dried over Na<sub>2</sub>SO<sub>4</sub> and evaporated under reduced pressure. The
+residue was recrystallized from ethanol to obtain the desired final
+product <bold>2–5, S1</bold>–<bold>S36</bold> as a solid
+(18–86% yield, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S1</ext-link>).</p></sec><sec id="sec4.8"><title>General
+Procedure for the Synthesis of Acylsulfonamide Derivatives <bold>6</bold>, <bold>S37–S64</bold></title><p>The corresponding
+sulfonamide derivative (1.5 equiv) was added to an ice-cooled solution
+of the appropriate carboxylic acid intermediate <bold>S94–S95</bold> (1.0 equiv, 0.270 mmol scale) in anhydrous DCM (15 mL/mmol). Next,
+triethylamine (3.0 equiv), Mukaiyama reagent (2-chloro-1-methylpyridinium
+iodide, 1.2 equiv), and DMAP (0.2 equiv) were sequentially added,
+and reaction mixture was stirred at rt. for about 12 h. After completion
+of the reaction (monitored by TLC), the reaction mixture was washed
+with 10% citric acid solution (5 mL) and brine (5 mL), and the organic
+phase was dried over Na<sub>2</sub>SO<sub>4</sub> and evaporated under
+reduced pressure. The residue was recrystallized from ethanol to obtain
+the desired final product <bold>6</bold>, <bold>S37–S64</bold> as a solid (6–88% yield, <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S1</ext-link>).</p></sec><sec id="sec4.9"><title>General Procedure for the Synthesis of <italic toggle="yes">rac</italic>-,
+(<italic toggle="yes">R</italic>)-, (<italic toggle="yes">S</italic>)-<bold>14</bold></title><p>A solution of racemic or enantiopure <bold>13</bold> and morpholine
+(0.8 mL/mmol) was heated at 80 °C for 3 h under an argon atmosphere.
+The reaction mixture was evaporated, and the residue was dissolved
+with ethyl acetate. The organic solution was washed with water and
+a saturated aqueous solution of NaCl, dried (Na<sub>2</sub>SO<sub>4</sub>), filtered and evaporated under reduced pressure. The residue
+was purified by flash chromatography (hexane to 6:4 hexane/ethyl acetate)
+to yield racemic <bold>14</bold> or the corresponding enantiomer as
+a white solid.</p><sec id="sec4.9.1"><title>tert-Butyl 3-(morpholin-4-ylmethyl)piperidine-1-carboxylate
+(<bold>14</bold>)</title><p>Following the previous procedure, racemic <bold>14</bold> was obtained from racemic <bold>13</bold> (390 mg, 1.33
+mmol) in 85% yield (322 mg). <italic toggle="yes">M</italic><sub>p</sub> = 58–59
+°C. <italic toggle="yes">R</italic><sub>f</sub> = 0.31 (hexane/ethyl acetate,
+1:1). IR (ATR): ν 2975, 2936, 1689, 1365, 1271, 1167, 1125. <sup>1</sup>H-NMR (CDCl<sub>3</sub>): δ 1.06–1.13 (m, 1H,
+1/2CH<sub>2pip</sub>), 1.48 (s, 10H, 3CH<sub>3</sub>, 1/2CH<sub>2pip</sub>), 1.58–1.82 (m, 3H, CH<sub>2pip</sub>, CH), 2.17–2.20
+(m, 2H, CH<sub>2</sub>morph), 2.32–2.50 (m, 5H, 1/2CH<sub>2</sub>N<sub>pip</sub>, 2CH<sub>2</sub>N<sub>morph</sub>), 2.77 (br t, <italic toggle="yes">J</italic> = 11.2 , 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 3.71–3.74
+(m, 4H, 2CH<sub>2</sub>O<sub>morph</sub>), 3.94 (br d, <italic toggle="yes">J</italic> = 13.2, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 4.14 (br s, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>). <sup>13</sup>C-NMR (CDCl<sub>3</sub>): δ
+24.9 (CH<sub>2pip</sub>), 28.6 (3CH<sub>3</sub>), 29.6 (CH<sub>2pip</sub>), 33.2 (CH), 45.0 (CH<sub>2</sub>N<sub>pip</sub>), 52.2 (CH<sub>2</sub>N<sub>pip</sub>), 54.2 (2CH<sub>2</sub>N<sub>morph</sub>),
+62.4 (CH<sub>2</sub>morph), 67.2 (2CH<sub>2</sub>O<sub>morph</sub>), 79.3 (<underline>C</underline>(CH<sub>3</sub>)<sub>3</sub>), 155.0
+(CO). MS (ESI): 285.2 (M + H)<sup>+</sup>.</p></sec><sec id="sec4.9.2"><title>tert-Butyl (3<italic toggle="yes">S</italic>)-(-)-3-(morpholin-4-ylmethyl)piperidine-1-carboxylate
+[(<italic toggle="yes">S</italic>)-(-)-<bold>14</bold>]</title><p>Following the
+previous procedure, (<italic toggle="yes">S</italic>)-(-)-<bold>14</bold> was obtained
+from (<italic toggle="yes">R</italic>)-(-)-<bold>13</bold> (1.10 g, 3.75 mmol)
+in 85% yield (906 mg). [α]<sub>D</sub><sup>20</sup> = −6.3
+(<italic toggle="yes">c</italic> = 1, CHCl<sub>3</sub>). Spectroscopic data were
+in agreement with those described for racemic <bold>14</bold>.</p></sec><sec id="sec4.9.3"><title>tert-Butyl
+(3<italic toggle="yes">R</italic>)-(+)-3-(morpholin-4-ylmethyl)piperidine-1-carboxylate
+[(<italic toggle="yes">R</italic>)-(+)-<bold>14</bold>]</title><p>Following the
+previous procedure, (<italic toggle="yes">R</italic>)-(+)-<bold>14</bold> was obtained
+from (<italic toggle="yes">S</italic>)-(+)-<bold>13</bold> (1.28 g, 4.38 mmol)
+in 87% yield (1.09 g). [α]<sub>D</sub><sup>20</sup> = +6.2 (<italic toggle="yes">c</italic> = 1, CHCl<sub>3</sub>). Spectroscopic data were in agreement
+with those described for racemic <bold>14</bold>.</p></sec><sec id="sec4.9.4"><title>General Procedure
+for the Synthesis of <italic toggle="yes">rac</italic>-,
+(<italic toggle="yes">R</italic>)-, (<italic toggle="yes">S</italic>)-<bold>12</bold></title><p>Trifluoroacetic acid (TFA) (20 equiv) was added to a solution of
+racemic or enantiopure <bold>14</bold> (1 equiv) in anhydrous DCM
+(20 mL/mmol) at rt. under an argon atmosphere. The reaction mixture
+was stirred at rt. for 16 h and solvent was then removed under reduced
+pressure. The excess of TFA was removed by azeotropic distillation
+with toluene (2×) and the resulting residue was dried under vacuum
+to afford the trifluoroacetate salt of racemic <bold>12</bold> or
+of the corresponding enantiomer as a white solid.</p></sec><sec id="sec4.9.5"><title>3-(Morpholin-4-ylmethyl)piperidinium
+trifluoroacetate (<bold>12</bold>)</title><p>Following the previous
+procedure, racemic <bold>12</bold> was obtained from racemic <bold>14</bold> (310 mg, 1.09
+mmol) in 99% yield (447 mg). <italic toggle="yes">M</italic><sub>p</sub> = 70–72
+°C. <italic toggle="yes">R</italic><sub>f</sub> = 0.15 (hexane/ethyl acetate,
+1:1). IR (ATR): ν 3431, 1670, 1455, 1423, 1200, 1171, 1130. <sup>1</sup>H-NMR (methanol-<italic toggle="yes">d4</italic>): δ 1.34–1.46
+(m, 1H, 1/2CH<sub>2pip</sub>), 1.78–1.87 (m, 1H, 1/2CH<sub>2pip</sub>), 1.94–2.03 (m, 2H, CH<sub>2pip</sub>), 2.36–2.43
+(m, 1H, CH), 2.80 (t, <italic toggle="yes">J</italic> = 12.2, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 2.93 (td, <italic toggle="yes">J</italic> = 12.7, 3.2, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 3.11–3.19 (m, 2H, CH<sub>2</sub>morph),
+3.21–3.40 (br m, 4H, 2CH<sub>2</sub>N<sub>morph</sub>), 3.37
+(br d, <italic toggle="yes">J</italic> = 12.6, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 3.53 (d, <italic toggle="yes">J</italic> = 12.5, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 3.93 (br s, 4H, 2CH<sub>2</sub>O<sub>morph</sub>). <sup>13</sup>C-NMR (methanol-<italic toggle="yes">d4</italic>): δ 22.7 (CH<sub>2pip</sub>), 27.7 (CH<sub>2pip</sub>), 30.2 (CH), 44.9 (CH<sub>2</sub>N<sub>pip</sub>), 47.3 (CH<sub>2</sub>N<sub>pip</sub>), 53.7 (2CH<sub>2</sub>N<sub>morph</sub>), 60.7 (CH<sub>2</sub>morph), 64.8 (2CH<sub>2</sub>O<sub>morph</sub>). MS (ESI): 185.2 (M + H)<sup>+</sup>.</p></sec><sec id="sec4.9.6"><title>(3<italic toggle="yes">R</italic>)-(+)-3-(Morpholin-4-ylmethyl)piperidinium
+trifluoroacetate [(<italic toggle="yes">R</italic>)-(+)-<bold>12</bold>]</title><p>Following the previous procedure, (<italic toggle="yes">R</italic>)-(+)-<bold>12</bold> was obtained from (<italic toggle="yes">S</italic>)-(−)-<bold>14</bold> (890 mg, 3.13 mmol) in 99% yield (1.28 g). [α]<sub>D</sub><sup>20</sup> = +1.8 (<italic toggle="yes">c</italic> = 1, MeOH). Spectroscopic
+data were in agreement with those described for racemic <bold>12</bold>.</p></sec><sec id="sec4.9.7"><title>(3<italic toggle="yes">S</italic>)-(−)-3-(Morpholin-4-ylmethyl)piperidinium
+trifluoroacetate [(<italic toggle="yes">S</italic>)-(−)-<bold>12</bold>]</title><p>Following the previous procedure, (<italic toggle="yes">S</italic>)-(−)-<bold>12</bold> was obtained from (<italic toggle="yes">R</italic>)-(+)-<bold>14</bold> (1 g, 3.52 mmol) in 99% yield (1.43 g). [α]<sub>D</sub><sup>20</sup> = −2.4 (<italic toggle="yes">c</italic> = 1, MeOH). Spectroscopic
+data were in agreement with those described for racemic <bold>12</bold>.</p></sec><sec id="sec4.9.8"><title>General Procedure for the Synthesis of <italic toggle="yes">rac</italic>-,
+(<italic toggle="yes">R</italic>)-, (<italic toggle="yes">S</italic>)-<bold>9</bold></title><p>DIPEA (6 equiv) and racemic or enantiopure <bold>12</bold> (1.1 equiv)
+were added to a solution of <bold>11</bold> (1 equiv) in dry acetonitrile
+(10 mL/mmol) under an argon atmosphere, and the reaction mixture was
+refluxed for 4 h. After this time, the reaction was cooled to rt.
+and evaporated under reduced pressure. The residue was dissolved in
+ethyl acetate and washed with a saturated aqueous solution of NaCl.
+The organic layer was dried (Na<sub>2</sub>SO<sub>4</sub>), filtered
+and evaporated under reduced pressure. The residue was purified by
+flash chromatography (DCM to DCM:methanol, 9:1) to yield racemic <bold>9</bold> or the corresponding enantiomer as a pale yellow syrup.
+The free amines of racemic and enantiopure forms of <bold>9</bold> were transformed into the corresponding hydrochloride salts as detailed
+above for compounds <bold>7</bold>, <bold>8</bold>, <bold>10</bold>.</p></sec><sec id="sec4.9.9"><title>4-{[1-({3-[4-(Trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidin-3-yl]methyl}morpholine
+(<bold>9</bold>)</title><p>Following the previous procedure, racemic <bold>9</bold> was obtained from <bold>11</bold> (202 mg, 0.769 mmol) and
+racemic <bold>12</bold> (349 mg, 0.846 mmol) in 80% yield (254 mg). <italic toggle="yes">M</italic><sub>p</sub> = 206–207 °C. <italic toggle="yes">R</italic><sub>f</sub> = 0.48 (DCM:methanol, 10:1). IR (ATR): ν 2934,
+2854, 1322, 1167, 1122. <sup>1</sup>H-NMR (CDCl<sub>3</sub>): δ
+0.84–0.97 (m, 1H, 1/2CH<sub>2pip</sub>), 1.61–1.78 (m,
+3H, 1/2CH<sub>2pip</sub>, CH<sub>2pip</sub>), 1.88–1.97 (m,
+2H, 1/2CH<sub>2</sub>N<sub>pip</sub>, CH), 2.13–2.17 (m, 2H,
+CH<sub>2</sub>morph), 2.21 (td, <italic toggle="yes">J</italic> = 10.9, 3.2, 1H,
+1/2CH<sub>2</sub>N<sub>pip</sub>), 2.31–2.52 (m, 4H, 2CH<sub>2</sub>N<sub>morph</sub>), 2.93 (br d, <italic toggle="yes">J</italic> = 10.7,
+1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 3.09 (d, <italic toggle="yes">J</italic> = 7.2, 1H, 1/2CH<sub>2</sub>N<sub>pip</sub>), 3.63–3.71 (m,
+4H, 2CH<sub>2</sub>O<sub>morph</sub>), 3.93 (d, <italic toggle="yes">J</italic> = 6.2, 2H, CH<sub>2</sub>pip), 7.74 (d, <italic toggle="yes">J</italic> = 8.2,
+2H, 2CH<sub>Ar</sub>), 8.23 (d, <italic toggle="yes">J</italic> = 8.2, 2H, 2CH<sub>Ar</sub>). <sup>13</sup>C-NMR (CDCl<sub>3</sub>): δ 25.1 (CH<sub>2pip</sub>), 28.9 (CH<sub>2pip</sub>), 33.4 (CH), 53.7 (CH<sub>2</sub>pip), 54.2 (CH<sub>2</sub>N<sub>pip</sub>, 2CH<sub>2</sub>N<sub>morph</sub>), 58.7 (CH<sub>2</sub>N<sub>pip</sub>), 63.1 (CH<sub>2</sub>morph),
+67.1 (2CH<sub>2</sub>O<sub>morph</sub>), 123.9 (q, <italic toggle="yes">J</italic> = 270.8, CF<sub>3</sub>), 125.9 (q, <italic toggle="yes">J</italic> = 3.7, 2CH<sub>Ar</sub>), 127.9 (2CH<sub>Ar</sub>), 130.3 (C<sub>Ar</sub>), 133.1
+(q, <italic toggle="yes">J</italic> = 32.4, <underline>C</underline>CF<sub>3</sub>), 167.4 (C(N)=N), 177.3 (C(O)=N). MS (ESI): 411.2
+(M + H)<sup>+</sup>. HPLC-MS retention time: 18.88 min. Elemental
+analysis calculated for C<sub>20</sub>H<sub>25</sub>F<sub>3</sub>N<sub>4</sub>O<sub>2</sub>·2HCl·2H<sub>2</sub>O: C, 46.25; H,
+6.02; N, 10.79; found: C, 46.47; H, 5.99; N, 10.91.</p></sec><sec id="sec4.9.10"><title>(+)-4-{[(3<italic toggle="yes">S</italic>)-1-({3-[4-(Trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidin-3-yl]methyl}morpholine
+[(<italic toggle="yes">S</italic>)-(+)-<bold>9</bold>]</title><p>Following the previous
+procedure, (<italic toggle="yes">S</italic>)-(+)-<bold>9</bold> was obtained from <bold>11</bold> (202 mg, 0.769 mmol) and (<italic toggle="yes">R</italic>)-(+)-<bold>12</bold> (349 mg, 0.846 mmol) in 84% yield (265 mg). [α]<sub>D</sub><sup>20</sup> = +25.4 (<italic toggle="yes">c</italic> = 1, CHCl<sub>3</sub>). Enantiomeric excess &gt;98% (Chiral HPLC retention time: 5.66
+min).
+Elemental analysis calculated for C<sub>20</sub>H<sub>25</sub>F<sub>3</sub>N<sub>4</sub>O<sub>2</sub>·2HCl·3H<sub>2</sub>O:
+C, 44.70; H, 6.19; N, 10.43; found: C, 45.02; H, 6.02; N, 10.58. Spectroscopic
+data were in agreement with those described for racemic <bold>9</bold>.</p></sec><sec id="sec4.9.11"><title>(−)-4-{[(3<italic toggle="yes">R</italic>)-1-({3-[4-(Trifluoromethyl)phenyl]-1,2,4-oxadiazol-5-yl}methyl)piperidin-3-yl]methyl}morpholine
+[(<italic toggle="yes">R</italic>)-(−)-<bold>9</bold>]</title><p>Following
+the previous procedure, (<italic toggle="yes">R</italic>)-(−)-<bold>9</bold> was obtained from <bold>11</bold> (300 mg, 1.14 mmol) and (<italic toggle="yes">S</italic>)-(−)-<bold>12</bold> (518 mg, 1.26 mmol) in 83%
+yield (390 mg). [α]<sub>D</sub><sup>20</sup> = −25.9
+(<italic toggle="yes">c</italic> = 1, CHCl<sub>3</sub>). Enantiomeric excess =
+99% (Chiral HPLC retention time: 6.38 min). Elemental analysis calculated
+for C<sub>20</sub>H<sub>25</sub>F<sub>3</sub>N<sub>4</sub>O<sub>2</sub>·2HCl·2H<sub>2</sub>O: C, 46.25; H, 6.02; N, 10.79; found:
+C, 46.37; H, 5.86; N, 10.81. Spectroscopic data were in agreement
+with those described for racemic <bold>9</bold>.</p></sec></sec><sec id="sec4.10"><title>General Procedure
+for the Synthesis of Compounds <bold>S65–S87</bold></title><p>To a solution of the appropriate intermediate <bold>S96-S118</bold> (1 equiv, 0.250 mmol scale) in dry acetonitrile (10 mL/mmol) under
+an argon atmosphere, DIPEA (6 equiv) and racemic <bold>12</bold> (1.1
+equiv) were added and the reaction mixture was refluxed for 4 h. After
+this time, the reaction was cooled to rt. and evaporated under reduced
+pressure. The residue was dissolved in ethyl acetate and washed with
+a saturated aqueous solution of NaCl. The organic layer was dried
+over Na<sub>2</sub>SO<sub>4</sub>, filtered and evaporated under reduced
+pressure. The residue was purified by flash chromatography (DCM to
+DCM:methanol, 9:1) to yield the corresponding final compound <bold>S65–S87</bold> (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">Table S3</ext-link>). The
+free amines of the compounds were transformed into the corresponding
+hydrochloride salts as detailed for compounds <bold>7–10</bold>.</p></sec><sec id="sec4.11"><title>Functional Activity at GLP-1R in Cell Lines Expressing hGLP-1R</title><p>HEK-GLP-1 cells were maintained in Dulbecco’s Modified Eagle
+Medium (DMEM) containing 10% FBS in the presence of 0.25 mg/mL hygromycin
+and 1 μg/mL puromycin at 37 °C in a 5% CO<sub>2</sub> atmosphere.
+Cells were seeded in 96-well plates (10<sup>4</sup> cells/well) in
+20 μL Opti-MEM and grown for 24 h. After this time the culture
+medium was replaced by 20 μL fresh Opti-MEM containing 500 μM
+IBMX and 100 μM K579 and incubated with gentle stirring for
+10 min at rt. Test compounds were added to the cells and incubated
+for 15 min at rt. After this time GLP-1(7-36)-NH<sub>2</sub> or exendin-4
+was added to the cells and incubated for 15 min at rt. cAMP formation
+was measured by employing the cAMP dynamic range kit from CisBio following
+manufacturer instructions. Concentration-response curves were fitted
+to a 4-parameter logistic equation by using GraphPad Prism 2.1 software.</p></sec><sec id="sec4.12"><title>In Vitro Secretion of Insulin by Rat INS-1 and Human EndoC-βH1
+Cells</title><p>Both cell lines were cultured in RPMI 1640 medium supplemented
+with 10% fetal calf serum as described. Cell monolayers were incubated
+at 37 °C in a 7.5% CO<sub>2</sub> atmosphere. For insulin secretion
+studies, cells were detached, washed once with glucose-free medium
+and placed in 48 multiwell plates (100,000 cells per well) and kept
+in glucose-free medium for 1.5 h prior to incubation with drugs. The
+incubation was done using two types of culture media, defined as low
+glucose (0.5–3 mM) and high glucose (15 mM). Both conditions
+were selected for analyzing the glucose dependency of GLP-1(7-36)-NH<sub>2</sub> actions, since this incretin acts at high glucose concentration.
+Compounds were tested both, alone and in association with GLP-1(7-36)-NH<sub>2</sub> for excluding potential agonistic effects at the GLP-1R.
+Incubation with compounds lasted 30 min, and then the media was collected,
+centrifuged at 4 °C for 2 min until assayed for insulin using
+commercial ELISA kit.</p></sec><sec id="sec4.13"><title>In Vivo Experiments</title><p>All procedures
+for animal experiments
+were conducted in adherence to the European Communities Council Directive
+(86/609/ECC) and Spanish regulations (BOE 252/34367-91, 2005) for
+the use of laboratory animals.</p></sec><sec id="sec4.14"><title>Glucose Handling in Experimental
+Animals</title><p>Glucose tolerance
+test was carried out both in Wistar and Zucker (fa/fa) obese male
+rats and in wild-type and GLP-1R KO mice, by injecting an ip glucose
+load of 2 g/kg body weight (diluted in saline) or by oral administration
+of a glucose solution (2 g/kg in a volume of water of 1 mL/kg body
+weight). Animals were food-deprived overnight (12 h fasting) before
+testing. Thirty minutes before glucose load, animals received by ip
+administration the compound being tested dissolved in saline/DMSO
+(0.2%) as vehicle. Tail blood samples were collected before (0 min)
+and 5, 10, 15, 30, 45, 60, and 120 min after glucose administration.
+Glucose was determined using a commercial glucometer (Accu-check,
+Roche Diagnostic).</p></sec><sec id="sec4.15"><title>Feeding Inhibition in Experimental Rodents</title><p>Stimulation
+of central GLP-1R induces satiety in food-deprived animals.<sup><xref ref-type="bibr" rid="ref33">33</xref>,<xref ref-type="bibr" rid="ref34">34</xref></sup> Thus, we used icv administration of a GLP-1R agonist (exendin-4)
+for compound screening, testing satiety induced by either the compound
+alone or combined with a submaximal active dose of exendin-4 (100
+ng, icv). Male Wistar rats (Panlab, Barcelona, Spain) weighing 400
+± 35 g at the start of the experiment were housed individually
+and maintained in a temperature and light-controlled environment on
+a 12-h light/dark cycle (lights on at 8:00 am) with free access to
+food and water. Zucker obese (fa/fa) animals and lean controls (fa/−)
+aged 12–16 weeks (Panlab, Barcelona, Spain) and weighing 380–450
+g and 294–349 g, respectively, at the start of the experiments
+were used in the studies for peripheral and oral administration. For
+the icv administration of the different compounds, a 7-mm stainless
+steel guide cannula aimed at the lateral ventricle was implanted in
+the rats (the implantation coordinates were 0.6 mm posterior to the
+bregma, ±2.0 mm lateral, and 3.2 mm below the surface of the
+skull). After a 7-day postsurgical recovery period, cannula patency
+was confirmed by gravity flow of isotonic saline through an 8-mm-long
+30-gauge injector inserted within the guide to 1 mm beyond its tip.
+This procedure allowed the animals to become familiar with the injection
+technique.</p><p>Animals were food-deprived overnight for 12 h prior
+to compound testing, and total amount of food and water intake was
+measured at 30, 60, 120, and 240 min post injection. Results were
+analyzed and presented either as g (food)/kg (body weight) or normalized
+as % over control group intake. Both GLP-1(7-36)-NH<sub>2</sub> and
+exendin-4 were used as GLP-1R agonists and icv injected together with
+testing compounds or vehicle (0.2% DMSO in saline) in a volume of
+5 μL. When oral administration was addressed, compounds were
+delivered intragastrically in a volume of 1 mL/kg.</p></sec><sec id="sec4.16"><title>Anxiety-like
+Behavior<sup><xref ref-type="bibr" rid="ref33">33</xref></sup></title><p>Animals naïve
+to the maze were manipulated for 7 days before
+testing. The day of the experiment, 30 min after ip injection of <bold>9</bold>, animals were placed in the center of the maze, facing an
+open arm. The number of entries and the % of time spent in the exposed
+arms of the maze were measured. Test length was 5 min and animals
+were not retested.</p></sec></sec></body><back><notes id="notes6" notes-type="si"><title>Supporting Information Available</title><p>The Supporting Information
+is
+available free of charge at <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/10.1021/acs.jmedchem.1c01842?goto=supporting-info">https://pubs.acs.org/doi/10.1021/acs.jmedchem.1c01842</ext-link>.<list id="silist" list-type="simple"><list-item><p>Structures of all compounds
+(Tables S1–S3), CEREP
+panel results (Table S4), pharmacokinetic profile of compound <bold>9</bold> (detailed experimental procedures, Tables S5–S8,
+Figure S5), pharmacological characterization of compounds <italic toggle="yes">rac</italic>-, (<italic toggle="yes">S</italic>)-, and (<italic toggle="yes">R</italic>)-<bold>9</bold> (Figures S1–S4, S6, S7) (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_001.pdf">PDF</ext-link>)</p></list-item><list-item><p>Molecular formula strings (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://pubs.acs.org/doi/suppl/10.1021/acs.jmedchem.1c01842/suppl_file/jm1c01842_si_002.csv">CSV</ext-link>)</p></list-item></list></p></notes><sec sec-type="supplementary-material"><title>Supplementary Material</title><supplementary-material content-type="local-data" id="sifile1" position="float" orientation="portrait"><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="jm1c01842_si_001.pdf" position="float" orientation="portrait"><?suppdata-name jm1c01842_si_001.pdf?><?suppdata-size 2797550?><?suppdata-md5 cf9a5d26b797361ab37d410dea342951?><?suppdata-image-server-status NEVER_LOAD?><?suppdata-mime-type application?><?suppdata-mime-sub-type pdf?><?suppdata-cloudpmc-urn urn:app:e429/9014410/cf9a5d26b797/jm1c01842_si_001.pdf?><caption><p>jm1c01842_si_001.pdf</p></caption></media></supplementary-material><supplementary-material content-type="local-data" id="sifile2" position="float" orientation="portrait"><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="jm1c01842_si_002.csv" position="float" orientation="portrait"><?suppdata-name jm1c01842_si_002.csv?><?suppdata-size 7756?><?suppdata-md5 519fac61ddc02f8ef775d622e81cf270?><?suppdata-image-server-status NEVER_LOAD?><?suppdata-mime-type text?><?suppdata-mime-sub-type plain?><?suppdata-cloudpmc-urn urn:app:e429/9014410/519fac61ddc0/jm1c01842_si_002.csv?><caption><p>jm1c01842_si_002.csv</p></caption></media></supplementary-material></sec><notes notes-type="" id="notes2"><title>Author Present Address</title><p><sup>§</sup> Oregon
+Health and Science University, 3181 SW Sam Jackson Park
+Road, Portland, Oregon 97239, United States (T.A.B.)</p></notes><notes notes-type="" id="notes1"><title>Author Present Address</title><p><sup>#</sup> Indira Gandhi National Tribal University, Amarkantak, Madhya Pradesh
+484887, India (R.K.S.)</p></notes><notes notes-type="" id="notes3"><title>Author Contributions</title><p>J.M.D. and
+H.V.-V. contributed equally to this work. This manuscript was written
+through contributions of all authors. All authors have given approval
+to the final version of the manuscript.</p></notes><notes notes-type="funding-statement" id="notes4"><p>This work was
+supported by Vivia Biotech S.L. and grants from European Regional
+Development Fund (ERDF): Proyectos de Aplicación del conocimiento
+y Proyectos de Excelencia Junta de Andalucia (CTS-433 and CTS-8221)
+and Xunta de Galicia (GRC2014/011). Additional support came from the
+seventh Framework Programme of European Union (HEALTH-F2-2008-223713,
+REPROBESITY) and MECD (INNPACTO 01/12-CL-0-12-09, SAF2016-78792-R,
+and PID2019-106279RB-I00).</p></notes><notes notes-type="COI-statement" id="notes5"><p>The authors
+declare the following competing financial interest(s): The compounds,
+synthetic pathways and data reported in the present article have been
+originated at Vivia Biotech S.L., Universidad Complutense, IBIMA,
+CIMUS, Galchimia, and University of Mainz. At present, they are property
+of ABAXYS Therapeutics S.A. (Belgium). Compounds have been protected
+and thus any use is strictly prohibited unless a license is agreed
+by the owner. Any request related to the compounds reported here should
+be addressed to F. J. Garcia-Ladona at ABAXYS Therapeutics S.A., FJGarciaL@abaxysth.com.</p></notes><ack><title>Acknowledgments</title><p>The authors thank the NMR Core Facilities
+from Universidad
+Complutense de Madrid. J.G.-C. and A.E.-P. are grateful to MECD for
+predoctoral FPU fellowships.</p></ack><glossary id="dl1"><def-list><title>Abbreviations</title><def-item><term>br</term><def><p>broad</p></def></def-item><def-item><term>DIPEA</term><def><p><italic toggle="yes">N,N</italic>-diisopropylethylamine</p></def></def-item><def-item><term>DMEM</term><def><p>Dulbecco’s
+modified Eagle medium</p></def></def-item><def-item><term>DPP-4</term><def><p>dipeptidyl peptidase</p></def></def-item><def-item><term>GLP-1R</term><def><p>glucagon-like peptide-1 receptor</p></def></def-item><def-item><term>KO</term><def><p>knockout</p></def></def-item><def-item><term>PAM</term><def><p>positive allosteric modulator</p></def></def-item></def-list></glossary><ref-list><title>References</title><ref id="ref1"><mixed-citation publication-type="undeclared" id="cit1"><source>WHO Global report on diabetes</source>. <uri xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.who.int/publications/i/item/9789241565257">https://www.who.int/publications/i/item/9789241565257</uri> (accessed
+2022-02-02).</mixed-citation></ref><ref id="ref2"><mixed-citation publication-type="journal" id="cit2"><article-title>Type 2 Diabetes:
+The Urgent Need to Protect Young People</article-title>. <source>Lancet</source><year>2018</year>, <volume>392</volume>, <fpage>2325</fpage>, <pub-id pub-id-type="doi">10.1016/S0140-6736(18)33015-0</pub-id>.<pub-id pub-id-type="pmid">30527598</pub-id></mixed-citation></ref><ref id="ref3"><mixed-citation publication-type="journal" id="cit3"><name name-style="western"><surname>Ma</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Rayner</surname><given-names>C. K.</given-names></name>; <name name-style="western"><surname>Jones</surname><given-names>K. L.</given-names></name>; <name name-style="western"><surname>Horowitz</surname><given-names>M.</given-names></name>
+<article-title>Insulin Secretion in
+Healthy Subjects and Patients with Type 2 Diabetes - Role of the Gastrointestinal
+Tract</article-title>. <source>Best Pract. Res. Clin. Endocrinol. Metab.</source>
+<year>2009</year>, <volume>23</volume>, <fpage>413</fpage>–<lpage>424</lpage>. <pub-id pub-id-type="doi">10.1016/j.beem.2009.03.009</pub-id>.<pub-id pub-id-type="pmid">19748059</pub-id></mixed-citation></ref><ref id="ref4"><mixed-citation publication-type="journal" id="cit4"><name name-style="western"><surname>Graaf</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Donnelly</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Wootten</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Lau</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Sexton</surname><given-names>P. M.</given-names></name>; <name name-style="western"><surname>Miller</surname><given-names>L. J.</given-names></name>; <name name-style="western"><surname>Ahn</surname><given-names>J. M.</given-names></name>; <name name-style="western"><surname>Liao</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Fletcher</surname><given-names>M. M.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Brown</surname><given-names>A. J.</given-names></name>; <name name-style="western"><surname>Zhou</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Deng</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Wang</surname><given-names>M. W.</given-names></name>
+<article-title>Glucagon-like Peptide-1 and its Class
+B G Protein-Coupled
+Receptors: A Long March to Therapeutic Successes</article-title>. <source>Pharmacol. Rev.</source>
+<year>2016</year>, <volume>68</volume>, <fpage>954</fpage>–<lpage>1013</lpage>. <pub-id pub-id-type="doi">10.1124/pr.115.011395</pub-id>.<pub-id pub-id-type="pmid">27630114</pub-id><pub-id pub-id-type="pmcid">PMC5050443</pub-id></mixed-citation></ref><ref id="ref5"><mixed-citation publication-type="journal" id="cit5"><name name-style="western"><surname>Drucker</surname><given-names>D. J.</given-names></name>
+<article-title>The Biology
+of Incretin Hormones</article-title>. <source>Cell Metab.</source>
+<year>2006</year>, <volume>3</volume>, <fpage>153</fpage>–<lpage>165</lpage>. <pub-id pub-id-type="doi">10.1016/j.cmet.2006.01.004</pub-id>.<pub-id pub-id-type="pmid">16517403</pub-id></mixed-citation></ref><ref id="ref6"><mixed-citation publication-type="journal" id="cit6"><name name-style="western"><surname>Drucker</surname><given-names>D. J.</given-names></name>; <name name-style="western"><surname>Nauck</surname><given-names>M. A.</given-names></name>
+<article-title>The Incretin System: Glucagon-like
+Peptide-1 Receptor
+Agonists and Dipeptidyl Peptidase-4 Inhibitors in Type 2 Diabetes</article-title>. <source>Lancet</source>
+<year>2006</year>, <volume>368</volume>, <fpage>1696</fpage>–<lpage>1705</lpage>. <pub-id pub-id-type="doi">10.1016/S0140-6736(06)69705-5</pub-id>.<pub-id pub-id-type="pmid">17098089</pub-id></mixed-citation></ref><ref id="ref7"><mixed-citation publication-type="patent" id="cit7"><person-group person-group-type="allauthors"><name name-style="western"><surname>Foley</surname><given-names>J. E.</given-names></name></person-group><article-title>Use of Organic
+Compounds</article-title>. <patent>WO2007/120936</patent>, <year>2007</year>.</mixed-citation></ref><ref id="ref8"><mixed-citation publication-type="patent" id="cit8"><person-group person-group-type="allauthors"><name name-style="western"><surname>Babu</surname><given-names>I.</given-names></name>; <name name-style="western"><surname>Kavitha</surname><given-names>N.</given-names></name>; <name name-style="western"><surname>Shailaja</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Reddy</surname><given-names>P.
+P.</given-names></name>; <name name-style="western"><surname>Srinivas</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Anand</surname><given-names>R.
+V.</given-names></name>; <name name-style="western"><surname>Reddy</surname><given-names>V.
+R.</given-names></name></person-group><article-title>Processes for the
+Preparation of Sitagliptin and Pharmaceutically Acceptable Salts Thereof</article-title>. <patent>WO2009/085990</patent>, <year>2009</year>.</mixed-citation></ref><ref id="ref9"><mixed-citation publication-type="patent" id="cit9"><person-group person-group-type="allauthors"><name name-style="western"><surname>Dimarco</surname><given-names>J. D.</given-names></name>; <name name-style="western"><surname>Gougoutas</surname><given-names>J. Z.</given-names></name>; <name name-style="western"><surname>Jones</surname><given-names>G. S.</given-names></name>; <name name-style="western"><surname>Malley</surname><given-names>M. F.</given-names></name>; <name name-style="western"><surname>Savage</surname><given-names>S. A.</given-names></name>; <name name-style="western"><surname>Vu</surname><given-names>T.
+C.</given-names></name>; <name name-style="western"><surname>Wei</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Yin</surname><given-names>X. S.</given-names></name>; <name name-style="western"><surname>Yu</surname><given-names>J.</given-names></name></person-group><article-title>Crystal Forms of Saxagliptin and Processes
+for Preparing Same</article-title>. <patent>WO2008/131149</patent>, <year>2008</year>.</mixed-citation></ref><ref id="ref10"><mixed-citation publication-type="patent" id="cit10"><person-group person-group-type="allauthors"><name name-style="western"><surname>Dugi</surname><given-names>K.</given-names></name>; <name name-style="western"><surname>Graefe-Mody</surname><given-names>E. U.</given-names></name>; <name name-style="western"><surname>Mark</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Woerle</surname><given-names>H.-J.</given-names></name>; <name name-style="western"><surname>Zimdahl-Gelling</surname><given-names>H.</given-names></name></person-group><article-title>Treatment
+of Genotyped Diabetic Patients with DPP-IV Inhibitors such as Linagliptin</article-title>. <patent>WO2011/064352</patent>, <year>2011</year>.</mixed-citation></ref><ref id="ref11"><mixed-citation publication-type="journal" id="cit11"><name name-style="western"><surname>Manandhar</surname><given-names>B.</given-names></name>; <name name-style="western"><surname>Ahn</surname><given-names>J.-M.</given-names></name>
+<article-title>Glucagon-like
+Peptide-1 (GLP-1) Analogs: Recent Advances,
+New Possibilities, and Therapeutic Implications</article-title>. <source>J. Med. Chem.</source>
+<year>2015</year>, <volume>58</volume>, <fpage>1020</fpage>–<lpage>1037</lpage>. <pub-id pub-id-type="doi">10.1021/jm500810s</pub-id>.<pub-id pub-id-type="pmid">25349901</pub-id><pub-id pub-id-type="pmcid">PMC4329993</pub-id></mixed-citation></ref><ref id="ref12"><mixed-citation publication-type="journal" id="cit12"><name name-style="western"><surname>Suzuki</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Brown</surname><given-names>G. A.</given-names></name>; <name name-style="western"><surname>Christopher</surname><given-names>J. A.</given-names></name>; <name name-style="western"><surname>Scully</surname><given-names>C. C. G.</given-names></name>; <name name-style="western"><surname>Congreve</surname><given-names>M.</given-names></name>
+<article-title>Recent Developments
+in Therapeutic Peptides for the Glucagon-like Peptide 1 and 2 Receptors</article-title>. <source>J. Med. Chem.</source>
+<year>2020</year>, <volume>63</volume>, <fpage>905</fpage>–<lpage>927</lpage>. <pub-id pub-id-type="doi">10.1021/acs.jmedchem.9b00835</pub-id>.<pub-id pub-id-type="pmid">31577440</pub-id></mixed-citation></ref><ref id="ref13"><mixed-citation publication-type="patent" id="cit13"><person-group person-group-type="allauthors"><name name-style="western"><surname>Fineman</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Macconell</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Taylor</surname><given-names>K.</given-names></name></person-group><article-title>Methods for Treating
+Diabetes and Reducing Body Weight</article-title>. <patent>WO2007/024700</patent>, <year>2007</year>.</mixed-citation></ref><ref id="ref14"><mixed-citation publication-type="patent" id="cit14"><person-group person-group-type="allauthors"><name name-style="western"><surname>Carr</surname><given-names>R. D.</given-names></name>; <name name-style="western"><surname>Godtfredsen</surname><given-names>C. F.</given-names></name>; <name name-style="western"><surname>Knudsen</surname><given-names>L. B.</given-names></name>; <name name-style="western"><surname>Petersen</surname><given-names>J. S.</given-names></name></person-group><article-title>Use of GLP-1
+Agonists for the Inhibition of Beta Cell Degeneration</article-title>. <patent>WO2001/035988</patent>, <year>2001</year>.</mixed-citation></ref><ref id="ref15"><mixed-citation publication-type="patent" id="cit15"><person-group person-group-type="allauthors"><name name-style="western"><surname>Bush</surname><given-names>M. A.</given-names></name>; <name name-style="western"><surname>Stewart</surname><given-names>M. W.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Bush</surname><given-names>M.
+A.</given-names></name>; <name name-style="western"><surname>Stewart</surname><given-names>M. W.</given-names></name>; <name name-style="western"><surname>Yang</surname><given-names>Y.</given-names></name></person-group><article-title>Pharmaceutical
+Compositions of Albiglutide</article-title>. <patent>EP2373681</patent>, <year>2011</year>.</mixed-citation></ref><ref id="ref16"><mixed-citation publication-type="patent" id="cit16"><person-group person-group-type="allauthors"><name name-style="western"><surname>Liu</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Ma</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Wang</surname><given-names>B.</given-names></name>; <name name-style="western"><surname>Yuan</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Zheng</surname><given-names>C.</given-names></name></person-group><article-title>Dulaglutide Injection and Preparation Method Thereof</article-title>. <patent>WO2014/187302</patent>, <year>2014</year>.</mixed-citation></ref><ref id="ref17"><mixed-citation publication-type="patent" id="cit17"><person-group person-group-type="allauthors"><name name-style="western"><surname>Silvestre</surname><given-names>L. S. E.</given-names></name>; <name name-style="western"><surname>Wei</surname><given-names>X.</given-names></name></person-group><article-title>Lixisenatide as
+Add-On Therapy to Insulin Glargine and Metformin for Treating Type
+2 Diabetes</article-title>. <patent>EP2329848</patent>, <year>2009</year>.</mixed-citation></ref><ref id="ref18"><mixed-citation publication-type="patent" id="cit18"><person-group person-group-type="allauthors"><name name-style="western"><surname>Engelund</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Jensen</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Lundqvist</surname><given-names>J.</given-names></name></person-group><article-title>Stable Semaglutide
+Compositions and Uses Thereof</article-title>. <patent>WO2017/86896</patent>, <year>2017</year>.</mixed-citation></ref><ref id="ref19"><mixed-citation publication-type="journal" id="cit19"><name name-style="western"><surname>Malik</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>Li</surname><given-names>Z.</given-names></name>
+<article-title>Non-Peptide Agonists
+and Positive Allosteric Modulators of Glucagon-like
+Peptide-1 Receptors: Alternative Approaches for Treatment of Type
+2 Diabetes</article-title>. <source>Br. J. Pharmacol.</source>
+<year>2022</year>, <volume>179</volume>, <fpage>511</fpage>–<lpage>525</lpage>. <pub-id pub-id-type="doi">10.1111/bph.15446</pub-id>.<pub-id pub-id-type="pmid">33724441</pub-id><pub-id pub-id-type="pmcid">PMC8820177</pub-id></mixed-citation></ref><ref id="ref20"><mixed-citation publication-type="journal" id="cit20"><name name-style="western"><surname>Knudsen</surname><given-names>L. B.</given-names></name>; <name name-style="western"><surname>Kiel</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Teng</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Behrens</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Bhumralkar</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Kodra</surname><given-names>J. T.</given-names></name>; <name name-style="western"><surname>Holst</surname><given-names>J. J.</given-names></name>; <name name-style="western"><surname>Jeppesen</surname><given-names>C. B.</given-names></name>; <name name-style="western"><surname>Johnson</surname><given-names>M. D.</given-names></name>; <name name-style="western"><surname>de Jong</surname><given-names>J. C.</given-names></name>; <name name-style="western"><surname>Jorgensen</surname><given-names>A. S.</given-names></name>; <name name-style="western"><surname>Kercher</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Kostrowicki</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Madsen</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Olesen</surname><given-names>P. H.</given-names></name>; <name name-style="western"><surname>Petersen</surname><given-names>J. S.</given-names></name>; <name name-style="western"><surname>Poulsen</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>Sidelmann</surname><given-names>U. G.</given-names></name>; <name name-style="western"><surname>Sturis</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Truesdale</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>May</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Lau</surname><given-names>J.</given-names></name>
+<article-title>Small-Molecule Agonists for the Glucagon-like Peptide
+1 Receptor</article-title>. <source>Proc. Natl. Acad. Sci. U. S. A.</source>
+<year>2007</year>, <volume>104</volume>, <fpage>937</fpage>–<lpage>942</lpage>. <pub-id pub-id-type="doi">10.1073/pnas.0605701104</pub-id>.<pub-id pub-id-type="pmid">17213325</pub-id><pub-id pub-id-type="pmcid">PMC1783418</pub-id></mixed-citation></ref><ref id="ref21"><mixed-citation publication-type="journal" id="cit21"><name name-style="western"><surname>Sloop</surname><given-names>K. W.</given-names></name>; <name name-style="western"><surname>Willard</surname><given-names>F. S.</given-names></name>; <name name-style="western"><surname>Brenner</surname><given-names>M. B.</given-names></name>; <name name-style="western"><surname>Ficorilli</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Valasek</surname><given-names>K.</given-names></name>; <name name-style="western"><surname>Showalter</surname><given-names>A. D.</given-names></name>; <name name-style="western"><surname>Farb</surname><given-names>T. B.</given-names></name>; <name name-style="western"><surname>Cao</surname><given-names>J. X.</given-names></name>; <name name-style="western"><surname>Cox</surname><given-names>A. L.</given-names></name>; <name name-style="western"><surname>Michael</surname><given-names>M. D.</given-names></name>; <name name-style="western"><surname>Gutierrez Sanfeliciano</surname><given-names>S. M.</given-names></name>; <name name-style="western"><surname>Tebbe</surname><given-names>M. J.</given-names></name>; <name name-style="western"><surname>Coghlan</surname><given-names>M. J.</given-names></name>
+<article-title>Novel Small Molecule Glucagon-like
+Peptide-1 Receptor Agonist Stimulates Insulin Secretion in Rodents
+and from Human Islets</article-title>. <source>Diabetes</source>
+<year>2010</year>, <volume>59</volume>, <fpage>3099</fpage>–<lpage>3107</lpage>. <pub-id pub-id-type="doi">10.2337/db10-0689</pub-id>.<pub-id pub-id-type="pmid">20823098</pub-id><pub-id pub-id-type="pmcid">PMC2992771</pub-id></mixed-citation></ref><ref id="ref22"><mixed-citation publication-type="journal" id="cit22"><name name-style="western"><surname>King</surname><given-names>K.</given-names></name>; <name name-style="western"><surname>Lin</surname><given-names>N. P.</given-names></name>; <name name-style="western"><surname>Cheng</surname><given-names>Y. H.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>G. H.</given-names></name>; <name name-style="western"><surname>Chein</surname><given-names>R. J.</given-names></name>
+<article-title>Isolation
+of Positive Modulator of Glucagon-like Peptide-1 Signaling from Trigonella
+foenum-graecum (Fenugreek) Seed</article-title>. <source>J. Biol. Chem.</source>
+<year>2015</year>, <volume>290</volume>, <fpage>26235</fpage>–<lpage>26248</lpage>. <pub-id pub-id-type="doi">10.1074/jbc.M115.672097</pub-id>.<pub-id pub-id-type="pmid">26336108</pub-id><pub-id pub-id-type="pmcid">PMC4646272</pub-id></mixed-citation></ref><ref id="ref23"><mixed-citation publication-type="journal" id="cit23"><name name-style="western"><surname>Morris</surname><given-names>L. C.</given-names></name>; <name name-style="western"><surname>Nance</surname><given-names>K. D.</given-names></name>; <name name-style="western"><surname>Gentry</surname><given-names>P. R.</given-names></name>; <name name-style="western"><surname>Days</surname><given-names>E. L.</given-names></name>; <name name-style="western"><surname>Weaver</surname><given-names>C. D.</given-names></name>; <name name-style="western"><surname>Niswender</surname><given-names>C. M.</given-names></name>; <name name-style="western"><surname>Thompson</surname><given-names>A. D.</given-names></name>; <name name-style="western"><surname>Jones</surname><given-names>C. K.</given-names></name>; <name name-style="western"><surname>Locuson</surname><given-names>C. W.</given-names></name>; <name name-style="western"><surname>Morrison</surname><given-names>R. D.</given-names></name>; <name name-style="western"><surname>Daniels</surname><given-names>J. S.</given-names></name>; <name name-style="western"><surname>Niswender</surname><given-names>K. D.</given-names></name>; <name name-style="western"><surname>Lindsley</surname><given-names>C. W.</given-names></name>
+<article-title>Discovery of (<italic toggle="yes">S</italic>)-2-Cyclopentyl-<italic toggle="yes">N</italic>-(1-isopropylpyrrolidin-2-yl)-9-methyl-1-oxo-2,9-dihydro-1<italic toggle="yes">H</italic>-pyrrido[3,4-<italic toggle="yes">b</italic>]indole-4-carboxamide (VU0453379):
+A Novel, CNS Penetrant Glucagon-like Peptide 1 Receptor (GLP-1R) Positive
+Allosteric Modulator (PAM)</article-title>. <source>J. Med. Chem.</source>
+<year>2014</year>, <volume>57</volume>, <fpage>10192</fpage>–<lpage>10197</lpage>. <pub-id pub-id-type="doi">10.1021/jm501375c</pub-id>.<pub-id pub-id-type="pmid">25423411</pub-id><pub-id pub-id-type="pmcid">PMC4266362</pub-id></mixed-citation></ref><ref id="ref24"><mixed-citation publication-type="journal" id="cit24"><name name-style="western"><surname>Bueno</surname><given-names>A. B.</given-names></name>; <name name-style="western"><surname>Sun</surname><given-names>B. F.</given-names></name>; <name name-style="western"><surname>Willard</surname><given-names>F. S.</given-names></name>; <name name-style="western"><surname>Feng</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Ho</surname><given-names>J. D.</given-names></name>; <name name-style="western"><surname>Wainscott</surname><given-names>D. B.</given-names></name>; <name name-style="western"><surname>Showalter</surname><given-names>A. D.</given-names></name>; <name name-style="western"><surname>Vieth</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>Q.</given-names></name>; <name name-style="western"><surname>Stutsman</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Chau</surname><given-names>B.</given-names></name>; <name name-style="western"><surname>Ficorilli</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Agejas</surname><given-names>F. J.</given-names></name>; <name name-style="western"><surname>Cumming</surname><given-names>G. R.</given-names></name>; <name name-style="western"><surname>Jiménez</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Rojo</surname><given-names>I.</given-names></name>; <name name-style="western"><surname>Kobilka</surname><given-names>T. S.</given-names></name>; <name name-style="western"><surname>Kobilka</surname><given-names>B. K.</given-names></name>; <name name-style="western"><surname>Sloop</surname><given-names>K. W.</given-names></name>
+<article-title>Structural
+Insights into Probe-Dependent Positive Allosterism of the GLP-1 Receptor</article-title>. <source>Nat. Chem. Biol.</source>
+<year>2020</year>, <volume>16</volume>, <fpage>1105</fpage>–<lpage>1110</lpage>. <pub-id pub-id-type="doi">10.1038/s41589-020-0589-7</pub-id>.<pub-id pub-id-type="pmid">32690941</pub-id></mixed-citation></ref><ref id="ref25"><mixed-citation publication-type="journal" id="cit25"><name name-style="western"><surname>Méndez</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Matter</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Defossa</surname><given-names>E.</given-names></name>; <name name-style="western"><surname>Kurz</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Lebreton</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Li</surname><given-names>Z. Y.</given-names></name>; <name name-style="western"><surname>Lohmann</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Löhn</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Mors</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Podeschwa</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Rackelmann</surname><given-names>N.</given-names></name>; <name name-style="western"><surname>Riedel</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Safar</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Thorpe</surname><given-names>D. S.</given-names></name>; <name name-style="western"><surname>Schäfer</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Weitz</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Breitschopf</surname><given-names>K.</given-names></name>
+<article-title>Design, Synthesis, and Pharmacological
+Evaluation of Potent Positive Allosteric Modulators of the Glucagon-like
+Peptide-1 Receptor (GLP-1R)</article-title>. <source>J. Med. Chem.</source>
+<year>2020</year>, <volume>63</volume>, <fpage>2292</fpage>–<lpage>2307</lpage>. <pub-id pub-id-type="doi">10.1021/acs.jmedchem.9b01071</pub-id>.<pub-id pub-id-type="pmid">31596080</pub-id></mixed-citation></ref><ref id="ref26"><mixed-citation publication-type="journal" id="cit26"><name name-style="western"><surname>Willard</surname><given-names>F. S.</given-names></name>; <name name-style="western"><surname>Wainscott</surname><given-names>D. B.</given-names></name>; <name name-style="western"><surname>Showalter</surname><given-names>A. D.</given-names></name>; <name name-style="western"><surname>Stutsman</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Ma</surname><given-names>W. Z.</given-names></name>; <name name-style="western"><surname>Cardona</surname><given-names>G. R.</given-names></name>; <name name-style="western"><surname>Zink</surname><given-names>R. W.</given-names></name>; <name name-style="western"><surname>Corkins</surname><given-names>C. M.</given-names></name>; <name name-style="western"><surname>Chen</surname><given-names>Q.</given-names></name>; <name name-style="western"><surname>Yumibe</surname><given-names>N.</given-names></name>; <name name-style="western"><surname>Agejas</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Cumming</surname><given-names>G. R.</given-names></name>; <name name-style="western"><surname>Minguez</surname><given-names>J. M.</given-names></name>; <name name-style="western"><surname>Jiménez</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Mateo</surname><given-names>A. I.</given-names></name>; <name name-style="western"><surname>Castaño</surname><given-names>A. M.</given-names></name>; <name name-style="western"><surname>Briere</surname><given-names>D. A.</given-names></name>; <name name-style="western"><surname>Sloop</surname><given-names>K. W.</given-names></name>; <name name-style="western"><surname>Bueno</surname><given-names>A. B.</given-names></name>
+<article-title>Discovery of an
+Orally Efficacious Positive Allosteric Modulator of the Glucagon-like
+Peptide-1 Receptor</article-title>. <source>J. Med. Chem.</source>
+<year>2021</year>, <volume>64</volume>, <fpage>3439</fpage>–<lpage>3448</lpage>. <pub-id pub-id-type="doi">10.1021/acs.jmedchem.1c00029</pub-id>.<pub-id pub-id-type="pmid">33721487</pub-id></mixed-citation></ref><ref id="ref27"><mixed-citation publication-type="journal" id="cit27"><name name-style="western"><surname>García-Cárceles</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Decara</surname><given-names>J. M.</given-names></name>; <name name-style="western"><surname>Vázquez-Villa</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Rodríguez</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Codesido</surname><given-names>E.</given-names></name>; <name name-style="western"><surname>Cruces</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Brea</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Loza</surname><given-names>M. I.</given-names></name>; <name name-style="western"><surname>Alén</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>Botta</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>McCormick</surname><given-names>P. J.</given-names></name>; <name name-style="western"><surname>Ballesteros</surname><given-names>J. A.</given-names></name>; <name name-style="western"><surname>Benhamú</surname><given-names>B.</given-names></name>; <name name-style="western"><surname>Rodríguez de Fonseca</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>López-Rodríguez</surname><given-names>M. L.</given-names></name>
+<article-title>A Positive Allosteric Modulator of
+the Serotonin 5-HT<sub>2C</sub> Receptor for Obesity</article-title>. <source>J. Med. Chem.</source>
+<year>2017</year>, <volume>60</volume>, <fpage>9575</fpage>–<lpage>9584</lpage>. <pub-id pub-id-type="doi">10.1021/acs.jmedchem.7b00994</pub-id>.<pub-id pub-id-type="pmid">29116785</pub-id></mixed-citation></ref><ref id="ref28"><mixed-citation publication-type="patent" id="cit28"><person-group person-group-type="allauthors"><name name-style="western"><surname>Chue Yen Woon</surname><given-names>E.</given-names></name>; <name name-style="western"><surname>Kumpan</surname><given-names>E.</given-names></name>; <name name-style="western"><surname>Lloyd</surname><given-names>M. D.</given-names></name>; <name name-style="western"><surname>Nathubhai</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>Paine</surname><given-names>H.
+A.</given-names></name>; <name name-style="western"><surname>Sunderland</surname><given-names>P. T.</given-names></name>; <name name-style="western"><surname>Thompson</surname><given-names>A. S.</given-names></name>; <name name-style="western"><surname>Threadgill</surname><given-names>M. D.</given-names></name>; <name name-style="western"><surname>Wood</surname><given-names>P. J.</given-names></name></person-group><article-title>Tankyrase Inhibitors</article-title>. <patent>WO2014/087165</patent>, <year>2014</year>.</mixed-citation></ref><ref id="ref29"><mixed-citation publication-type="patent" id="cit29"><person-group person-group-type="allauthors"><name name-style="western"><surname>Gerber</surname><given-names>P.</given-names></name>; <name name-style="western"><surname>Gonzalez</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Grippi-Vallotton</surname><given-names>T.</given-names></name>; <name name-style="western"><surname>Jeyaprakashnarayanan</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Jorand-Lebrun</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Shaw</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Swinnen</surname><given-names>D.</given-names></name></person-group><article-title>Fused Bicyclic
+Compounds as Inhibitors for PI3 Kinase</article-title>. <patent>WO2010/100144</patent>, <year>2010</year>.</mixed-citation></ref><ref id="ref30"><mixed-citation publication-type="patent" id="cit30"><person-group person-group-type="allauthors"><name name-style="western"><surname>Brough</surname><given-names>S. J.</given-names></name>; <name name-style="western"><surname>Luker</surname><given-names>T. J.</given-names></name>; <name name-style="western"><surname>Roberts</surname><given-names>B. G.</given-names></name>; <name name-style="western"><surname>St-Gallay</surname><given-names>S. A.</given-names></name></person-group><article-title>Isoquinolinone
+Derivatives</article-title>. <patent>WO2010/039079</patent>, <year>2010</year>.</mixed-citation></ref><ref id="ref31"><mixed-citation publication-type="journal" id="cit31"><name name-style="western"><surname>Magano</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Waldo</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Greene</surname><given-names>D.</given-names></name>; <name name-style="western"><surname>Nord</surname><given-names>E.</given-names></name>
+<article-title>The Synthesis
+of (<italic toggle="yes">S</italic>)-5-Fluoro-1-(2-fluorophenyl)-3-(piperidin-3-ylmethoxy)-1<italic toggle="yes">H</italic>-indazole, A Norepinephrine/Serotonin Reuptake Inhibitor
+for the Treatment of Fibromyalgia</article-title>. <source>Org. Process
+Res. Dev.</source>
+<year>2008</year>, <volume>12</volume>, <fpage>877</fpage>–<lpage>883</lpage>. <pub-id pub-id-type="doi">10.1021/op800113s</pub-id>.</mixed-citation></ref><ref id="ref32"><mixed-citation publication-type="journal" id="cit32"><name name-style="western"><surname>Dürüst</surname><given-names>Y.</given-names></name>; <name name-style="western"><surname>Karakuş</surname><given-names>H.</given-names></name>; <name name-style="western"><surname>Kaiser</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Tasdemir</surname><given-names>D.</given-names></name>
+<article-title>Synthesis and Anti-Protozoal
+Activity of Novel Dihydropyrrolo[3,4-<italic toggle="yes">d</italic>][1,2,3]triazoles</article-title>. <source>Eur. J. Med. Chem.</source>
+<year>2012</year>, <volume>48</volume>, <fpage>296</fpage>–<lpage>304</lpage>. <pub-id pub-id-type="doi">10.1016/j.ejmech.2011.12.028</pub-id>.<pub-id pub-id-type="pmid">22217867</pub-id></mixed-citation></ref><ref id="ref33"><mixed-citation publication-type="journal" id="cit33"><name name-style="western"><surname>Rodríguez
+de Fonseca</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>Navarro</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Gómez</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Escuredo</surname><given-names>L.</given-names></name>; <name name-style="western"><surname>Nava</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>Fu</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Murillo-Rodríguez</surname><given-names>E.</given-names></name>; <name name-style="western"><surname>Giuffrida</surname><given-names>A.</given-names></name>; <name name-style="western"><surname>LoVerme</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Gaetani</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Kathuria</surname><given-names>S.</given-names></name>; <name name-style="western"><surname>Gall</surname><given-names>C.</given-names></name>; <name name-style="western"><surname>Piomelli</surname><given-names>D.</given-names></name>
+<article-title>An Anorexic Lipid Mediator Regulated
+by Feeding</article-title>. <source>Nature</source>
+<year>2001</year>, <volume>414</volume>, <fpage>209</fpage>–<lpage>212</lpage>. <pub-id pub-id-type="doi">10.1038/35102582</pub-id>.<pub-id pub-id-type="pmid">11700558</pub-id></mixed-citation></ref><ref id="ref34"><mixed-citation publication-type="journal" id="cit34"><name name-style="western"><surname>Navarro</surname><given-names>M.</given-names></name>; <name name-style="western"><surname>Rodríguez de Fonseca</surname><given-names>F.</given-names></name>; <name name-style="western"><surname>Álvarez</surname><given-names>E. A.</given-names></name>; <name name-style="western"><surname>Chowen</surname><given-names>J. A.</given-names></name>; <name name-style="western"><surname>Zueco</surname><given-names>J. A.</given-names></name>; <name name-style="western"><surname>Gómez</surname><given-names>R.</given-names></name>; <name name-style="western"><surname>Eng</surname><given-names>J.</given-names></name>; <name name-style="western"><surname>Blázquez</surname><given-names>E.</given-names></name>
+<article-title>Colocalization of Glucagon-like Peptide-1
+(GLP-1) Receptors, Glucose Transporter Glut-2, and Glucokinase Mrnas
+in Rat Hypothalamic Cells: Evidence for a role of GLP-1 Receptor Agonists
+as an Inhibitory Signal for Food and Water Intake</article-title>. <source>J. Neurochem.</source>
+<year>1996</year>, <volume>67</volume>, <fpage>1982</fpage>–<lpage>1991</lpage>. <pub-id pub-id-type="doi">10.1046/j.1471-4159.1996.67051982.x</pub-id>.<pub-id pub-id-type="pmid">8863504</pub-id></mixed-citation></ref></ref-list></back></article>

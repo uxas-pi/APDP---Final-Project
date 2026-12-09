@@ -1,0 +1,31 @@
+PMC8116734  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    Introduction                                       3p   [title] 5 claim sentence(s) redacted
+  CONTEXT    Materials and Methods                             15p   [title]
+  ANSWER     Results                                           18p   [title]
+  ANSWER     Discussion                                         7p   [title]
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       Ethics Statement                                   1p   [title]
+  DROP       Author Contributions                               1p   [title]
+  DROP       Funding                                            1p   [title]
+  DROP       Conflict of Interest                               1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/11 top-level sections; rest matched on title
+  REDACT     [Introduction] Here, our group successfully established a pharmacophore model for virtual screening based on reported GLP-1R agonists to screen the small molecule compounds in the ZINC database.
+  REDACT     [Introduction] Physico-chemical properties evaluation showed that hit compounds possess potential oral activity.
+  REDACT     [Introduction] Finally, we screened a small molecule compound, namely, S6, by cell-based calcium flux assays on fluorescent imaging plate reader (FLIPR) fluorometric imaging detection systems.
+  REDACT     [Introduction] Thus, it is urgent to experimentally determine.
+  REDACT     [Introduction] Delightingly, the early stage studies demonstrated that S6 may be a promising novel small molecule GLP-1R agonist, which will be a basis for further experimental exploration.
+  REDACT     [model-review:methods] (Hangzhou), and the total proteins were divided into two aliquots, with one aliquot being treated with 10 µM S6 and the other aliquot with the same volume of 1% DMSO (vol/vol).   (Methods name S6 as the single compound taken into target-engagement testing, disclosing which compound the virtual screen selected.)
+  REDACT     [model-review:methods] GLP-1R were immobilized on SSA sensors and exposed to different concentrations of S6 (3.13、6.25、12.5、25、50 µM) in PBS buffer containing 0.1% BSA (PBSF) for an association step for 60 seconds, followed by a dissociation step for 60 seconds in PBSF buffer.   (Binding (BLI) experiments are run only on S6 across a concentration series, confirming S6 as the hit carried forward.)
+  REDACT     [model-review:methods] The data was fit to a 1:1 binding model to calculate an association and dissociation rate, and KD (dissociation constant) was expressed by Kd/Ka ratio (Ka = rate of association, Kd = rate of disassociation).
+
+## Insulin Secretion Assay
+
+Each group of five islets was pre-incubated for 30 min at 37°C in 500 µl Krebs-Ringer bicarbonate-HEPES buffer (containing in mM: 128.8 NaCl, 10 HEPES, 5 NaHCO3, 4.8 KCl, 2.5 CaCl2, 1.2 MgSO4, 1.2 KH2PO4, 2% Albumin Bovine V (Solarbio) and 2.8 mM glucose, pH 7.4), followed by test incubation for 30 min in different glucose concentrations alone, or in the presence and absence of S6 (10 µM), Exendin (9–39) (100 nM, Aladdin, Shanghai).   (Functional insulin-secretion assay uses S6 alone against exendin(9-39), again revealing the compound that worked in the screen.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 2598 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

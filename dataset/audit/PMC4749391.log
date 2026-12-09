@@ -1,0 +1,19 @@
+PMC4749391  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [sec-type] 1 fig removed
+  CONTEXT    Materials and Methods                             15p   [sec-type]
+  ANSWER     Results                                           16p   [sec-type]
+  ANSWER     Discussion                                         8p   [sec-type]
+  DROP       Supporting Information                             3p   [title] may contain result tables
+  DROP       Back: References                                   0p
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  -- removed from context: 1 fig
+  REDACT     [model-review:introduction] DMB has the potential to increase the affinity of GLP-1 for its receptor and stimulate cAMP, which potentiates glucose-dependent insulin release in β-cells.   (States prior pharmacology of the compound under study (DMB increases GLP-1 affinity for its receptor and stimulates cAMP, potentiating glucose-dependent insulin release), previewing the direction of this study's cAMP and insulin measurements.)
+  REDACT     [model-review:introduction] In the current study, we evaluated the neuroprotective effects of DMB as a small molecular GLP-1R agonist on transient focal ischemia induced cerebral damage with an oxygen-glucose deprivation (OGD) model in cultured neurons and MCAO and reperfusion model in mice.   (Aim is outcome-laden: the study 'evaluated the neuroprotective effects of DMB as a small molecular GLP-1R agonist', presupposing both that DMB is an agonist and that it has neuroprotective effects in these models.)
+  -- leakage review: claude subagent (Opus), leakage review set 1; 2 sentence(s) removed
+  OVERLAP    "it provided a potential clinical use of glp-1r agonists for the treatment of stroke in t2d patients or individuals at high risk to suffer from a stroke e g pretreatment strategies"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "hyperglycemia is one of the leading risk factors for ischemic cerebrovascular diseases 16"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 1 (context sections only (introduction + methods))
+  -- token_count 3600 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

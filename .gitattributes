@@ -1,0 +1,5 @@
+# Every file here is data whose bytes must survive a clone unchanged.
+# dataset/raw/*.xml are the original articles and their SHA-256 is recorded in
+# corpus_frozen.json; if Git rewrote line endings on checkout, every hash check
+# would fail and the dataset would look corrupted on Windows.
+* -text

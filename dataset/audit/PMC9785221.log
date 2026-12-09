@@ -1,0 +1,23 @@
+PMC9785221  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    1. Introduction                                    4p   [sec-type]
+  ANSWER     2. Results                                         8p   [sec-type]
+  CONTEXT    3. Materials and Methods                           9p   [title]
+  ANSWER     4. Conclusions                                     1p   [sec-type]
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: <app-group>                                  2p   may contain result tables
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Institutional Review Board Statement         1p
+  DROP       Back: Informed Consent Statement                   1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                       7p   figures/tables outside body
+  -- sec-type used for 3/4 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] In our pre-screenings for anti-diabetes, the extract of Glycosmis pentaphylla (Retz.) DC. was able to simultaneously inhibit DPP-4 and stimulate the secretion of GLP-1 (Figure S1) in a dose-dependent manner (Figure S2), so G. pentaphylla has been proven to have the potential for development of an anti-diabetes drug and was accordingly selected for the following studies.   (Reports this study's own pre-screening result with its own supplementary figures: the Glycosmis pentaphylla extract simultaneously inhibited DPP-4 and stimulated GLP-1 secretion dose-dependently, and is 'proven to have the potential' as an anti-diabetes drug - both the outcome direction and an evaluative claim about the material under study.)
+  -- leakage review: claude subagent (Opus), leakage review set 6; 1 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 7 (context sections only (introduction + methods))
+  -- token_count 3261 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

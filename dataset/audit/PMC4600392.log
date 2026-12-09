@@ -1,0 +1,18 @@
+PMC4600392  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    Introduction                                       2p   [title]
+  CONTEXT    Methods                                            9p   [title] 1 fig removed
+  ANSWER     Results                                            7p   [title]
+  ANSWER     Discussion                                        11p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Conflict of Interest                               1p   [title]
+  DROP       References                                         0p   [title]
+  -- sec-type used for 0/7 top-level sections; rest matched on title
+  -- removed from context: 1 fig
+  REDACT     [model-review:methods] There were no negative responders to BBS.   (States an outcome of the study's own experiments: every preparation responded to the bombesin positive control)
+  REDACT     [model-review:methods] The perfused intestine was not exposed to DMSO concentrations above 1% (which did not significantly stimulate hormone secretion in control experiments, Fig.   (Methods report a result of the study's own vehicle control experiments (DMSO up to 1% did not significantly stimulate hormone secretion), citing the paper's own Fig. 3E,F)
+  -- leakage review: claude subagent (Opus), leakage review set 9; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 9 (context sections only (introduction + methods))
+  -- token_count 3162 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

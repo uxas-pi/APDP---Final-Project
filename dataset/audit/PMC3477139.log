@@ -1,0 +1,16 @@
+PMC3477139  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       2p   [title]
+  CONTEXT    Materials and Methods                              8p   [sec-type]
+  ANSWER     Results                                           16p   [title]
+  ANSWER     Discussion                                         7p   [title]
+  DROP       Back: References                                   0p
+  -- sec-type used for 1/4 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] The Novo Nordisk compound, 6,7-dichloro-2-methylsulfonyl-3-N-tert-butylaminoquinoxaline or ‘compound 2’, is an ago-allosteric modulator of the GLP-1R, not only enhancing affinity of the GLP-1R for GLP-1 but providing effective direct agonism [15].   (Prior published pharmacology of the compound under study (compound 2): enhanced GLP-1 affinity and effective direct agonism.)
+  REDACT     [model-review:introduction] Evidence that compound 2 mediates its effects through binding to an allosteric site includes the inability of the orthosteric antagonist, exendin 9–36 to inhibit activity [15].   (Prior result for the same compound: exendin 9-36 fails to inhibit compound 2 activity, establishing the allosteric behaviour this study probes.)
+  REDACT     [model-review:introduction] In one such study using HEK-293 cells with stable expression of the human GLP-1R, we also surprisingly observed that compound 2 efficacy for cAMP generation (as assessed on the basis of Emax) was enhanced by exendin 9–36, or alternatively that compound 2 engendered agonist properties to this orthosteric ligand [7].   (The authors' own prior finding for compound 2 - cAMP Emax enhanced by exendin 9-36 / agonism conferred on an orthosteric ligand - which directly foreshadows the compound 2 plus GLP-1 9-36 amide interaction this paper tests.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 2975 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

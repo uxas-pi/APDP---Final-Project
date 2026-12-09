@@ -1,0 +1,34 @@
+PMC13472849  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  DROP       Abstract (web-summary)                             1p   never in context
+  CONTEXT    Main                                               3p   [title]
+  ANSWER     Results                                           24p   [sec-type]
+  ANSWER     Discussion                                         9p   [sec-type]
+  CONTEXT    Methods                                          116p   [title]
+  DROP       Online content                                     1p   [title]
+  DROP       Supplementary information                          3p   [title] may contain result tables
+  DROP       Source data                                        2p   [title] may contain result tables
+  DROP       Back: <app-group>                                 28p   may contain result tables
+  DROP       Back: <fn-group>                                   6p
+  DROP       Back: <sec>                                        2p
+  DROP       Back: Acknowledgements                             1p
+  DROP       Back: Author contributions                         1p
+  DROP       Back: Peer review                                  1p
+  DROP       Back: Funding                                      1p
+  DROP       Back: Data availability                            3p
+  DROP       Back: Competing interests                          1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 2/7 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] Aleniglipron (GSBR-1290) is a potent, highly selective small-molecule GLP-1 RA in development for obesity treatment.   (Evaluative claim about the compound under study: aleniglipron described as 'potent, highly selective'.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 1 sentence(s) removed
+  OVERLAP    "trial design and participants between 28 october 2024 and 7 february 2025 406 adults were screened and 230 participants underwent randomization across 38 sites in the united states"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "the primary endpoint efficacy estimand was the percentage change in body weight from baseline to week 36 the secondary endpoints"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "cohorts 45 90 or 120 mg at a ratio of 3 4 4 then to aleniglipron or placebo at a ratio of 3 1 in each cohort"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "waist circumference and bmi from baseline to week 36 additional secondary safety endpoints were"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "randomization was stratified by baseline bmi 35 kg m 2 35 kg m 2 and sex for analyses"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "each participant received ascending daily doses of aleniglipron starting at 5 mg"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "percentages of participants who achieved 5 10 and 15 reductions in body weight"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 6546 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

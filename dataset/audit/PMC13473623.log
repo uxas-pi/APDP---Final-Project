@@ -1,0 +1,24 @@
+PMC13473623  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    Introduction                                       4p   [title]
+  ANSWER     Results                                           18p   [title]
+  ANSWER     Discussion                                         6p   [title]
+  CONTEXT    Materials and Methods                             12p   [title]
+  DROP       Supplementary information                          2p   [title] may contain result tables
+  DROP       Acknowledgements                                   1p   [title]
+  DROP       Author contributions                               1p   [title]
+  DROP       Data availability                                  1p   [title]
+  DROP       Competing interests                                1p   [title]
+  DROP       Footnotes                                          2p   [title]
+  DROP       Supplementary information                          1p   [title] may contain result tables
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    3p   [title]
+  -- sec-type used for 0/13 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] Unlike oral semaglutide, which requires absorption enhancers and strict fasting administration, VCT220 does not rely on specialized delivery technologies and can be taken with meals, further supporting sustained patient compliance.7 Phase I trials submitted to the Chinese health authority involving healthy participants (CTR20222374) and individuals with overweight, obesity (CTR20231482), or type 2 diabetes (CTR20230826) have shown favorable safety and tolerability profiles, comparable with those of established injectable GLP-1RAs.   (Prior trial results for the same compound under study: states that phase I trials of VCT220 showed favorable safety and tolerability comparable with established injectable GLP-1RAs, pre-announcing this trial's safety/tolerability conclusion; also carries evaluative claims about VCT220 dosing convenience)
+  REDACT     [model-review:introduction] As a once daily, orally administered agent, VCT220 eliminates the need for injections, thereby increasing the willingness to initiate treatment, enhancing the convenience of use, and improving long-term adherence.   (Evaluative claims about the tested compound, asserting that VCT220 increases willingness to initiate treatment and improves long-term adherence)
+  REDACT     [model-review:introduction] These initial findings laid the groundwork for the current phase II trial, which further evaluates the efficacy and safety of VCT220 in weight management.   (Refers to the earlier VCT220 findings as having laid the groundwork for this trial, reinforcing a positive prior result for the compound under study)
+  -- leakage review: claude subagent (Opus), leakage review set 9; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 9 (context sections only (introduction + methods))
+  -- token_count 3490 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

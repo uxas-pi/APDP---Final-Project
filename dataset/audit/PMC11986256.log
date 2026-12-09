@@ -1,0 +1,27 @@
+PMC11986256  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                4p   never in context
+  CONTEXT    1. Introduction                                    6p   [title]
+  CONTEXT    2. Materials and Methods                           8p   [title]
+  ANSWER     3. Results                                         6p   [title]
+  ANSWER     4. Discussion                                      6p   [title]
+  ANSWER     5. Conclusions                                     1p   [title]
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Ethics Statement                             1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Funding                                      1p
+  DROP       Back: Supporting Information                       9p
+  DROP       Back: <ref-list>                                   0p
+  DROP       Floats group                                      13p   figures/tables outside body
+  -- sec-type used for 0/5 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] We have established a diabetic model using STZ and, by integrating molecular docking techniques with animal experiments, aim to preliminarily validate the protective effects of 1,25-D3 on diabetic brain injury.   (Aim phrased as confirming an asserted result: 'aim to preliminarily validate the protective effects of 1,25-D3 on diabetic brain injury' presupposes this study's own outcome.)
+  REDACT     [model-review:introduction] This protective role may be mediated through activation of the GLP-1R/VEGF-PI3K-AKT signaling pathway.   (Presupposes the protective effect and names its mechanism and direction (activation of GLP-1R/VEGF-PI3K-AKT), which is the study's main finding.)
+  REDACT     [model-review:introduction] Consequently, we are leveraging the capacity of 1,25-D3 to traverse the BBB in vivo to explore its neuroprotective and endothelial repair mechanisms in diabetic brain injury.   (States the study will explore 'its neuroprotective and endothelial repair mechanisms', presupposing that 1,25-D3 is protective in this model.)
+  REDACT     [model-review:introduction] 1α,25-Dihydroxyvitamin D (3) (1,25-D3) [1α,25(OH)2-D3], (1,25(OH) (2)D (3)), (1,25-D3), a promising neuroprotective agent, supports vascular function by inhibiting neuroinflammation, modulating endocrine activity, influencing angiogenesis, and activating various biological pathways [3–5].   (Evaluative claim about the tested compound ('a promising neuroprotective agent') signalling the expected direction of effect.)
+  REDACT     [model-review:introduction] This underscores the substantial therapeutic potential of 1,25-D3.   (Evaluative claim about the tested compound ('substantial therapeutic potential of 1,25-D3').)
+  -- leakage review: claude subagent (Opus), leakage review set 4; 5 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 4 (context sections only (introduction + methods))
+  -- token_count 3284 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

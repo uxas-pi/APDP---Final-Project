@@ -1,0 +1,18 @@
+PMC8160450  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       2p   [sec-type]
+  CONTEXT    Materials and Methods                              9p   [sec-type]
+  ANSWER     Results                                           13p   [sec-type]
+  ANSWER     Discussion                                         6p   [sec-type]
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       Ethics Statement                                   1p   [title]
+  DROP       Author Contributions                               1p   [title]
+  DROP       Conflict of Interest                               1p   [title]
+  DROP       Back: References                                   0p
+  -- sec-type used for 4/8 top-level sections; rest matched on title
+  -- leakage review: claude subagent (Opus), leakage review set 9; 0 sentence(s) removed
+  OVERLAP    "real-time pcr assay of mrna abundance of grk1-6 in mouse pancreatic islets"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 9 (context sections only (introduction + methods))
+  -- token_count 2708 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

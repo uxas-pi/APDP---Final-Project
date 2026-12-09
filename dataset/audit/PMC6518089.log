@@ -1,0 +1,24 @@
+PMC6518089  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                5p   never in context
+  CONTEXT    Introduction                                       4p   [sec-type] 3 claim sentence(s) redacted
+  CONTEXT    Methods                                            8p   [sec-type]
+  ANSWER     Results                                           19p   [sec-type]
+  ANSWER     Discussion                                         7p   [sec-type]
+  DROP       Electronic supplementary material                  2p   [title] may contain result tables
+  DROP       Back: Abbreviations                               10p
+  DROP       Back: <notes>                                      1p
+  DROP       Back: <notes>                                      2p
+  DROP       Back: References                                   0p
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  REDACT     [Introduction] Recently we identified Abn-CBD and AS-1269574 as potent selective agonists for GPR55 and GPR119, respectively; both agonists exhibited acute glucose-lowering and insulinotropic properties in mice [9, 21].
+  REDACT     [Introduction] In the present study we have evaluated the long-term glucose-lowering effects of small-molecule agonists Abn-CBD and AS-1269574 in mice with diabetes induced by multiple-low-dose streptozotocin (STZ).
+  REDACT     [Introduction] To gain further information on the potential mechanism of action of these GPCR agonists, glucose-lowering and insulin-releasing properties were assessed in vivo using Gipr- and Glp1r-knockout mice.
+  REDACT     [model-review:introduction] AS-1269574 is a specific and potent fatty acid GPR119 agonist that enhances glucose-dependent insulin secretion [9, 10].   (Prior published result plus evaluative claim for a compound under study: AS-1269574 described as a specific and potent GPR119 agonist that enhances glucose-dependent insulin secretion)
+  REDACT     [model-review:introduction] AS-1269574 has also been implicated in GLP-1 secretion and increased proglucagon gene promoter activity via GPR119 in a mouse L cell line (GLUTag) [11].   (Prior published result for the same compound under study: AS-1269574 implicated in GLP-1 secretion and increased proglucagon promoter activity via GPR119)
+  REDACT     [model-review:introduction] GPR55 agonists exhibited insulinotropic properties in clonal beta cells, isolated islets and in vivo in mice [17, 21, 22], with Abn-CBD noted as having the maximum potency and selectivity for GPR55 [21].   (Prior published results plus evaluative claim for the other compound under study: GPR55 agonists shown insulinotropic in beta cells, islets and in vivo, with Abn-CBD having maximum potency and selectivity for GPR55)
+  -- leakage review: claude subagent (Opus), leakage review set 9; 3 sentence(s) removed
+  OVERLAP    "received glucose 18 mmol kg body weight alone or in combination with gpr119 agonist as1269754 and"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 9 (context sections only (introduction + methods))
+  -- token_count 1757 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

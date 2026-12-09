@@ -1,0 +1,24 @@
+PMC7812269  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    INTRODUCTION                                       3p   [title]
+  CONTEXT    MATERIAL AND METHODS                              55p   [title]
+  ANSWER     RESULTS                                           19p   [title]
+  ANSWER     DISCUSSION                                         4p   [title]
+  ANSWER     CONCLUSION                                         1p   [title]
+  DROP       CONFLICT OF INTEREST                               1p   [title]
+  DROP       AUTHORS' CONTRIBUTIONS                             1p   [title]
+  DROP       Supporting information                             2p   [title] may contain result tables
+  DROP       ACKNOWLEDGEMENTS                                   1p   [title]
+  UNMATCHED  (untitled)                                         2p   >>> REVIEW BY HAND (kept in answers.unclassified)
+  DROP       Contributor Information                            2p   [title]
+  DROP       REFERENCES                                         0p   [title]
+  DROP       Associated Data                                    2p   [title]
+  -- sec-type used for 0/13 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] Through molecular docking to mimic the interaction of LB with various insulin secretion‐related targets, it was found that GLP‐1R may be a potential target for LB.   (States this study's own docking result: screening LB against several insulin-secretion targets 'found that GLP-1R may be a potential target for LB' - this is the paper's central finding and also discloses which of the docked targets (GLP-1R vs DPP-IV, FFAR1, GK) won.)
+  REDACT     [model-review:introduction] In Resina draconis, the content of dihydrochalcones has relatively potential with hypoglycaemic effect such as loureirin B (LB).   (Evaluative prior claim about the compound under study: the dihydrochalcone loureirin B is said to have hypoglycaemic potential.)
+  REDACT     [model-review:introduction] Zhang et al reported that Resina draconis has good hypoglycaemic effect on rat hyperglycaemia model and increasing insulin secretion.   (Prior published result for the source material of the compound under study (Resina draconis): 'good hypoglycaemic effect' and increased insulin secretion in a rat hyperglycaemia model, matching this paper's insulin-secretion endpoint.)
+  -- leakage review: claude subagent (Opus), leakage review set 6; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 6 (context sections only (introduction + methods))
+  -- token_count 4087 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     needs_review: 1 UNMATCHED section(s) with text

@@ -1,0 +1,23 @@
+PMC13818307  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    Introduction                                       4p   [title]
+  CONTEXT    Materials and methods                             17p   [title] 1 table-wrap removed
+  ANSWER     Results                                           25p   [title]
+  ANSWER     Discussion                                         6p   [title]
+  ANSWER     Conclusion                                         1p   [title]
+  DROP       Back: Acknowledgements                             1p
+  DROP       Back: <fn-group>                                   2p
+  DROP       Back: References                                   0p
+  DROP       Back: Authors’ contributions                       1p
+  DROP       Back: Funding                                      1p
+  DROP       Back: Data availability                            1p
+  DROP       Back: Declarations                                 3p
+  -- sec-type used for 0/5 top-level sections; rest matched on title
+  -- removed from context: 1 table-wrap
+  REDACT     [model-review:methods] The combined filtrates were concentrated to dryness under vacuum using a rotary evaporator, yielding 30–35 g of crude extract containing 6.5–7.5% w/w forskolin.   (Own analytical characterization result: measured forskolin content of the extract, which is one of the study's reported HPLC outcomes.)
+  REDACT     [model-review:methods] Following the differentiation period, the cells were treated with varying non-cytotoxic concentrations of the Leanskolin (25, 50, and 100 µg/mL) for 24 h to assess its biological activity.   ('non-cytotoxic' states the outcome of the study's own MTT cytotoxicity experiment for the concentrations used.)
+  -- leakage review: claude subagent (Opus 5.5), leakage review SM batch C; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus 5.5), SM batch 3 (context sections only (introduction + methods))
+  -- token_count 3154 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

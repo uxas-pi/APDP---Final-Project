@@ -1,0 +1,37 @@
+PMC8213797  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  DROP       Abstract (web-summary)                             1p   never in context
+  CONTEXT    Introduction                                       4p   [sec-type] 2 claim sentence(s) redacted
+  ANSWER     Results                                           14p   [sec-type]
+  ANSWER     Discussion                                         4p   [sec-type]
+  CONTEXT    Methods                                           16p   [title]
+  DROP       Supplementary information                          3p   [title] may contain result tables
+  DROP       Back: <app-group>                                  2p   may contain result tables
+  DROP       Back: <fn-group>                                   3p
+  DROP       Back: Supplementary information                    1p
+  DROP       Back: Acknowledgements                             1p
+  DROP       Back: Author contributions                         1p
+  DROP       Back: Data availability                            1p
+  DROP       Back: Competing interests                          1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 3/5 top-level sections; rest matched on title
+  REDACT     [Introduction] Here we report high-resolution cryo-electron microscopy (cryo-EM) structures of human GLP-1R–Gs in complex with compound 2 alone, with both compound 2 and endogenous peptidic agonist GLP-1, or with compound 2 and a small molecule agonist (LY3502970).
+  REDACT     [Introduction] The structural information obtained from this study provides valuable insights into molecular mechanisms by which compound 2 exerts the ago-allosteric action and its relevance to drug discovery.
+  REDACT     [model-review:introduction] Apart from increasing the binding affinity of GLP-1, compound 2 also acts as an agonist on its own, thereby being classified as an ago-allosteric modulator (ago-PAM) of GLP-1R25,28.   (States the central pharmacological property this study sets out to explain - that compound 2 increases GLP-1 binding affinity and is itself an agonist (ago-PAM) - presupposing the answer.)
+  REDACT     [model-review:introduction] Specifically, in the absence of an orthosteric ligand, compound 2 displayed a strong partial agonism in cAMP response (80% Emax of GLP-1), a weak partial agonism in pERK1/2, and no detectable calcium mobilization response29,30.   (Gives quantitative prior pharmacology of the compound under study: strong partial agonism in cAMP (80% Emax of GLP-1), weak pERK1/2 agonism, no calcium response - the same signalling readouts measured here.)
+  REDACT     [model-review:introduction] It also caused less GLP-1R internalization than GLP-1, due to the weaker β-arrestin recruitment (30–50% Emax of GLP-1)30.   (Quantitative prior result for the study compound (less internalization, beta-arrestin recruitment 30-50% Emax of GLP-1).)
+  REDACT     [model-review:introduction] As a PAM, compound 2 caused a concentration-dependent increase in the affinity of GLP-1 and oxyntomodulin31 and induced biased signaling in a probe-dependent manner31,32.   (States that compound 2 concentration-dependently increases GLP-1 and oxyntomodulin affinity and induces probe-dependent biased signalling, previewing the binding/cooperativity outcome.)
+  REDACT     [model-review:introduction] In addition, compound 2 was also reported to modulate cAMP responses elicited by small molecule agonists including Boc5, BMS21, and TT1529.   (States that compound 2 modulates cAMP responses to small-molecule agonists, previewing the direction of the compound 2 plus non-peptidic agonist experiments performed here.)
+  REDACT     [model-review:introduction] Interestingly, like BETP, compound 2 interacts with cysteine 3476.36 via covalent modification at the cytoplasmic side of GLP-1R, consistent with our previous observation that an intact extracellular domain (ECD) is required for the activity of BETP and compound 234 albeit the basis for such a requirement remains unknown.   (Reports the authors' own previous observation that an intact extracellular domain is required for compound 2 activity - the exact result the ECD-truncation cAMP experiments in this paper test.)
+  REDACT     [model-review:methods] All modifications of the receptor had no effect on ligand binding and receptor activation (Supplementary Fig.   (Reports a result of this study's own control experiments ('All modifications of the receptor had no effect on ligand binding and receptor activation').)
+  REDACT     [model-review:methods] After the last round of refinement, the final map has an indicated global resolution of 2.5 Å at a Fourier shell correlation (FSC) of 0.143.   (Reports an observed outcome of this study: the final cryo-EM map resolution (2.5 A at FSC 0.143) for the compound 2-GLP-1-GLP-1R-Gs complex.)
+  REDACT     [model-review:methods] Among them, 21.23% presented better densities on the ECD than other classifications.   (Reports an observed data outcome (21.23% of particles showed better ECD density), a finding about ECD ordering in the compound 2-only complex.)
+  REDACT     [model-review:methods] The final map has an indicated global resolution of 3.3 Å at an FSC of 0.143.   (Reports an observed outcome: final map global resolution of 3.3 A for the ECD-focused compound 2-GLP-1R-Gs reconstruction.)
+  REDACT     [model-review:methods] Apart from that, there were 63.42% of the 2,366,210 particles holding better TMD and G protein densities.   (Reports an observed data outcome (63.42% of particles with better TMD and G protein density).)
+  REDACT     [model-review:methods] The final map has an indicated global resolution of 2.5 Å at an FSC of 0.143.   (Reports an observed outcome: final map global resolution of 2.5 A for the TMD-focused compound 2-GLP-1R-Gs reconstruction.)
+  REDACT     [model-review:methods] A data set of 345,411 particles was subjected to 3D refinement, yielding a final map with a global nominal resolution at 2.9 Å by the 0.143 criteria of the gold-standard FSC.   (Reports an observed outcome: final map global nominal resolution of 2.9 A for the compound 2-LY3502970-GLP-1R-Gs complex.)
+  -- leakage review: claude subagent (Opus), leakage review set 1; 13 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 1 (context sections only (introduction + methods))
+  -- token_count 4780 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

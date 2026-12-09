@@ -1,0 +1,28 @@
+PMC6716783  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  DROP       Abstract (toc)                                     1p   never in context
+  CONTEXT    Introduction                                       3p   [title] 6 claim sentence(s) redacted
+  ANSWER     Results                                           31p   [title]
+  ANSWER     Discussion                                         9p   [title]
+  CONTEXT    Materials and methods                             25p   [title]
+  DROP       Supporting information                            68p   [title] may contain result tables
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Abbreviations                                     39p   [title]
+  DROP       Data Availability                                  1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                   69p   [title]
+  -- sec-type used for 0/11 top-level sections; rest matched on title
+  REDACT     [Introduction] In the present study, we focus on the influence of the lipid microenvironment on GLP-1R trafficking and functionality in pancreatic beta cells, where it serves to augment glucose-stimulated insulin release to allow tight regulation of blood glucose [25].
+  REDACT     [Introduction] We establish here that binding of GLP-1R to the therapeutic agonist exendin-4 (exenatide) triggers increased GLP-1R clustering and reduced lateral diffusion at the plasma membrane, resulting in the segregation of biologically active GLP-1Rs into cholesterol-rich plasma membrane nanodomains that enable compartmentalization of acute receptor signaling responses prior to GLP-1R endocytosis via clathrin-coated pits (CCPs).
+  REDACT     [Introduction] Interestingly, these processes could be modulated using biased agonists previously derived by us from exendin-4 [22], as well as with the small molecule allosteric modulator 4-(3-benzyloxyphenyl)-2-ethylsulfinyl-6-(trifluoromethyl)pyrimidine (BETP) [26,27].
+  REDACT     [Introduction] Moreover, we found that raft localization of the structurally and functionally related glucose-dependent insulinotropic polypeptide receptor (GIPR), also found in beta cells, was constitutive and not subject to agonist-mediated regulation.
+  REDACT     [Introduction] Disruption of the plasma membrane microarchitecture via cholesterol depletion had a substantial impact on acute GLP-1R clustering, signaling, and endocytosis.
+  REDACT     [Introduction] We also demonstrate that palmitoylation of the GLP-1R, known to occur at cysteine 438 near the C-terminal end of its cytoplasmic tail [28], is an agonist-mediated event that also plays a role in determining the degree of receptor clustering, nanodomain segregation, and internalization.
+  REDACT     [model-review:introduction] This is, to our knowledge, the first report linking receptor palmitoylation and nanodomain partitioning to modified or biased responses of a class B GPCR in pancreatic beta cells, opening the door for future studies based on the direct manipulation of these processes to control GLP-1R action, with the potential to translate into more effective diabetes therapies.   (Final introduction sentence states the study's own conclusion: that it links GLP-1R palmitoylation and nanodomain partitioning to modified/biased signalling in beta cells.)
+  REDACT     [model-review:methods] To determine agonist-related biased signaling between each biosensor, the relative potency ratio approach was taken, as all compounds were full agonists in each pathway measured [98].   (Contains an observed result of this study ('all compounds were full agonists in each pathway measured'), which discloses the efficacy outcome of the biosensor experiments.)
+  -- leakage review: claude subagent (Opus), leakage review set 2; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 2 (context sections only (introduction + methods))
+  -- token_count 8392 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

@@ -1,0 +1,26 @@
+PMC7703558  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (executive-summary)                       1p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  CONTEXT    (lead paragraphs before first section)             1p   [position] treated as introduction: a Results/Discussion section follows
+  ANSWER     Results and Discussion                            14p   [sec-type] combined results+discussion -> results
+  CONTEXT    Methods                                           16p   [sec-type]
+  DROP       Supplementary Material                             0p   [title] may contain result tables
+  DROP       Back: <ack>                                        1p
+  DROP       Back: <fn-group>                                   2p
+  DROP       Back: Data Availability.                           1p
+  DROP       Back: <ref-list>                                   0p
+  -- sec-type used for 2/3 top-level sections; rest matched on title
+  REDACT     [(lead paragraphs)] Here, we challenge this notion by reporting the discovery of a unique ECD-driven binding mechanism for LY3502970, an orally bioavailable nonpeptide agonist of the GLP-1R.
+  REDACT     [(lead paragraphs)] This mechanism provides a potent pharmacological profile in vitro and in vivo, supporting the promise of an orally administered GLP-1R agonist drug.
+  REDACT     [model-review:methods] Bayesian polishing and CTF refinement (46) were applied to further improve the map, resulting in a 3.1 Å overall resolution map.   (Reports an observed value from this study's own experiment: the cryo-EM map reached 3.1 A overall resolution, which is one of the paper's headline structural results.)
+  REDACT     [model-review:methods] Atomic coordinates and the cryo-EM density map have been deposited in the PDB under PDB ID code 6XOX and the Electron Microscopy Data Bank (EMDB) entry ID EMD-22283. ## Animal Welfare.   (Confirms the structure determination succeeded and names the deposited PDB/EMDB accessions (6XOX, EMD-22283), disclosing the structural outcome.)
+  -- leakage review: claude subagent (Opus), leakage review set 4; 2 sentence(s) removed
+  OVERLAP    "were administered ly3502970 exenatide or vehicle once daily for 5 d with a 2 d recovery period using an 8 5 cross-over design food consumption during the 90 min period"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "dosing of ly3502970 or exenatide was performed by manual bolus injection followed by continuous infusion for 80 min"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 4 (context sections only (introduction + methods))
+  -- token_count 4603 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

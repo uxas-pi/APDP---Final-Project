@@ -1,0 +1,703 @@
+{
+  "version": "sm-2.3",
+  "decided": "2026-12-08",
+  "decided_by": "Claude (main session), from full-text keyword scan + title/abstract reading of all 229 downloaded papers; user may override any entry",
+  "goal": "Small-molecule GLP-1 project (user, 2026-12-08). Papers that do not advance the small-molecule topic are excluded, whatever their MeSH tags.",
+  "tiers": {
+    "core": "A small molecule (non-peptide drug-like compound or single natural product) acts on GLP-1R directly or GLP-1R-dependently (agonist, PAM, antagonist, biased ligand), in an original study with reported outcomes.",
+    "adjacent": "A small molecule acts on the GLP-1 system (GLP-1 secretion or degradation, GLP-1R expression or signaling), or a substantial experiment within a peptide-focused paper uses a small-molecule GLP-1R agonist.",
+    "excluded": "Peptide-only drugs (semaglutide, liraglutide, tirzepatide, exendin, survodutide, CT130, NNC0130, oral semaglutide), pharmacoepidemiology of peptide GLP-1RAs, reviews, protocols or baseline-only reports, or a small molecule that does not act on the GLP-1 system (e.g. vutiglabridin, buntanetap, luseogliflozin combinations).",
+    "computational_only": "Small-molecule GLP-1R work with no wet-lab or clinical data (docking/MD/virtual screening only). Screened and recorded, but NOT in the dataset: outcomes are software outputs, not experimental findings."
+  },
+  "categories": "in_vivo | cell_mech | structural (teammate's set) + clinical (added: small-molecule GLP-1R agonist evidence is largely human trials)",
+  "include": {
+    "PMC13799283": {
+      "tier": "core",
+      "category": "cell_mech",
+      "why": "Ligand- and structure-based virtual screening for new small-molecule GLP-1R agonists with experimental validation"
+    },
+    "PMC13704961": {
+      "tier": "core",
+      "category": "cell_mech",
+      "why": "6-Gingerol potentiates beta-cell insulin secretion GLP-1R-dependently (abolished by two GLP-1R antagonists)"
+    },
+    "PMC13337131": {
+      "tier": "core",
+      "category": "clinical",
+      "why": "Orforglipron (oral small-molecule GLP-1RA) drug-drug interaction clinical pharmacology studies"
+    },
+    "PMC13697276": {
+      "tier": "core",
+      "category": "clinical",
+      "why": "Orforglipron efficacy and safety trial (BMI 27-<30 with adiposity-related complications)"
+    },
+    "PMC13768175": {
+      "tier": "core",
+      "category": "clinical",
+      "why": "Safiglipron (oral small-molecule GLP-1RA) vs dapagliflozin, randomized double-blind trial in T2D"
+    },
+    "PMC13768188": {
+      "tier": "core",
+      "category": "clinical",
+      "why": "Safiglipron vs placebo, randomized double-blind trial in early T2D"
+    },
+    "PMC13722397": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "why": "Brainstem Glp1r circuit study; includes an AZD0186 (oral small-molecule hGLP1R agonist) experiment in NTS-hGLP1R mice"
+    },
+    "PMC13771667": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "why": "Sesamin -> microbiota metabolite indole-3-carboxaldehyde -> AhR -> Gcg/GLP-1 production (small molecules acting on GLP-1 secretion)"
+    },
+    "PMC13818307": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "why": "Forskolin-standardised Coleus forskohlii extract: GLP-1/GLP-1R expression and DPP-4 inhibition in Caco-2 (extract, not a single compound)"
+    },
+    "PMC10107991": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "danuglipron (PF-06882961)",
+      "why": "Phase 1 RCT of safety, PK and PD of the oral small-molecule GLP-1R agonist danuglipron in Japanese adults with T2DM.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC10184894": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "cinchonine",
+      "why": "Natural-product small molecule identified as GLP-1R agonist; insulin secretion blocked by Ex(9-39), with OGTT in GLP-1R-/- and hGLP-1R mice and a NASH mouse model.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC10203889": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "danuglipron",
+      "why": "Phase 2b RCT of the oral small-molecule GLP-1R agonist danuglipron in T2D with efficacy and safety results.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC10243133": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "double-click triazole PAMs (unnamed)",
+      "why": "Affinity-selection MS plus functional assays identified novel small-molecule triazole PAMs of GLP-1R that enhance GLP-1(9-36) signaling.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5",
+      "note": "Methods section is brief (~630 chars); most methods are in supplementary material."
+    },
+    "PMC10675071": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "crocetin",
+      "why": "Crocetin, a defined natural product, is identified as a GPR40/GPR120 agonist that enhances GLP-1 secretion from enteroendocrine cells, i.e. a secretagogue rather than a GLP-1R ligand.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC10951152": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron (LY3502970)",
+      "why": "Two phase 1 food-effect pharmacokinetics/safety studies of the oral small-molecule GLP-1R agonist orforglipron.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC11203424": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "allosteric GLP-1R agonist (unnamed in title; no abstract)",
+      "why": "Full text confirms wet-lab work: orthosteric vs allosteric GLP-1R agonists, insulin secretion and cAMP in INS-1E cells, no docking.",
+      "source": "targeted small-molecule search 2026-12-08; main session override"
+    },
+    "PMC11386286": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "baicalein",
+      "why": "Natural product baicalein identified as a GLP-1R small-molecule agonist and shown to improve diabetic cognitive dysfunction in mice in a GLP-1R-dependent manner (Glp1r KO).",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC11505556": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "baicalein",
+      "why": "Baicalein, a natural-product GLP-1R agonist, improves insulin resistance in HFD/STZ mice with effects lost in Glp1r knockout mice.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC11618248": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "lotiglipron",
+      "why": "Phase 2 randomized placebo-controlled dose-ranging trial of the oral small-molecule GLP-1RA lotiglipron in T2D and obesity.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC11701199": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "ECC5004/AZD5004",
+      "why": "Non-clinical pharmacology plus a phase 1 first-in-human trial of the oral small-molecule GLP-1R agonist ECC5004, with the clinical data dominant.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC11897056": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "danuglipron (PF-06882961)",
+      "why": "Danuglipron tested in a pressure-overload cardiac remodelling mouse model (plus cells), with effects abolished in AMPKa2 knockouts.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC11986256": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "1,25-dihydroxyvitamin D3 (1,25-D3)",
+      "why": "Defined small molecule improves diabetic rat brain injury by upregulating GLP-1R/PI3K/Akt signalling rather than acting as a GLP-1R ligand, so adjacent (GLP-1R signalling modulation).",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC12021413": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "simvastatin",
+      "why": "Maps GLP-1R cholesterol binding sites and uses simvastatin to lower cholesterol and improve GLP-1R function in islets; the small molecule modulates GLP-1R signalling indirectly rather than binding GLP-1R (conservative adjacent).",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC12142847": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Exploratory analysis of cardiovascular risk biomarkers from phase 2 orforglipron trials in T2D and in obesity.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC12326921": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "danuglipron (PF-06882961)",
+      "why": "Phase 2b randomized placebo-controlled trial of oral small-molecule GLP-1RA danuglipron in adults with obesity.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC12646670": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "small-molecule FATP2 inhibitor (unnamed in abstract)",
+      "why": "Small-molecule FATP2 inhibitor enhanced alpha-cell GLP-1 secretion in alphaTC1-6 cells and human islets (exendin(9-39)-sensitive insulin release); acts on GLP-1 secretion, not GLP-1R; KO mouse data dominate overall but the small-molecule evidence is cellular.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC12692253": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "LB-A (Loureirin B analog)",
+      "why": "Synthetic Loureirin B analog LB-A binds GLP-1R (SPR) and activates GLP-1R/cAMP/PKA signalling with glucose lowering in diabetic mice and knockout validation.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC12852994": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "LP-856866 (ACSL5 inhibitor)",
+      "why": "Orally available ACSL5 inhibitor LP-856866 phenocopied knockout in mice with marked GLP-1 release via ileal brake activation; indirect GLP-1 secretagogue, not a GLP-1R ligand.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC12855590": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "orforglipron",
+      "why": "Humanised GLP-1R mouse characterised with orforglipron, which reduced body weight/food intake in hGLP1R but not WT mice (substantial small-molecule GLP-1R agonist experiment).",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC12863000": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Phase 1 SAD/MAD study of orforglipron PK/PD and safety in Japanese T2D participants.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC13075017": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "1H-benzo[d]imidazole-5-carboxylic acid analogues (danuglipron regioisomers), lead 12r",
+      "why": "Design and synthesis of 35 novel small-molecule GLP-1R agonists with cAMP agonism and selectivity testing.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC13127352": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "lotiglipron (PF-07081532)",
+      "why": "Two phase 1 drug-drug interaction studies of the small-molecule GLP-1R agonist lotiglipron in humans.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC13234685": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "HRS-7535",
+      "why": "Phase 2 randomized trial of the oral non-peptide GLP-1R agonist HRS-7535 added to metformin in type 2 diabetes.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC13243956": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Phase 1 pharmacokinetic bioequivalence trial of orforglipron tablets versus capsules in 429 participants.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC13272436": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "hesperetin; naringenin",
+      "why": "Citrus flavanones screened as GLP-1 secretagogues acting via TGR5 in L cells with in vivo confirmation; action is on GLP-1 secretion, not GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC13293854": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "small-molecule GLP-1R agonists (unnamed in abstract)",
+      "why": "Humanized GLP1R mice used to show small-molecule GLP-1RAs suppress hedonic feeding via central amygdala Glp1r neurons, with receptor deletion reducing efficacy.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC13299201": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "ginsenosides",
+      "why": "Full text confirms luciferase reporter assays of ginsenosides Rg1/Rg2/Rg3 at GLP-1R alongside computation; defined natural products acting at GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; main session override"
+    },
+    "PMC13375559": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Phase 3b ATTAIN-MAINTAIN RCT of orforglipron for weight-loss maintenance after injectable incretins.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC13380094": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "HRS-7535",
+      "why": "Phase 2 SOLID-DKD randomized trial of the oral small-molecule GLP-1R agonist HRS-7535 in diabetic kidney disease.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC13406627": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "orforglipron",
+      "why": "Orforglipron tested in human neuronal and microglial cell lines showing cAMP activation plus neuroprotective and anti-inflammatory effects.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC13443196": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "HRS-7535",
+      "why": "Phase 2 randomized trial of oral small-molecule GLP-1R agonist HRS-7535 for weight loss in Chinese adults with obesity.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC13448879": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Pooled hepatic safety analysis of seven phase 3 trials of the oral small-molecule GLP-1RA orforglipron.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC13453602": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Post hoc subgroup analysis of ATTAIN-1/2 reporting orforglipron efficacy and safety in adults aged 65 or older.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC13472849": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "aleniglipron (GSBR-1290)",
+      "why": "ACCESS phase 2b randomized placebo-controlled trial of the oral small-molecule GLP-1R agonist aleniglipron in obesity.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC13473623": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "VCT220",
+      "why": "Phase II RCT of the oral nonpeptide GLP-1RA VCT220 for obesity with weight-loss and safety results.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC13481929": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "[11C]Methyl-V-0219 (V-0219, GLP-1R PAM)",
+      "why": "Radiosynthesis and in vitro/in vivo PET evaluation in rats and pigs of a carbon-11 analogue of the small-molecule GLP-1R positive allosteric modulator V-0219.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC13511289": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "TERN-601",
+      "why": "Phase 1 and 2 MAD studies of oral small-molecule GLP-1RA TERN-601 reporting PK, weight loss and liver safety.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC13730976": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Post hoc ATTAIN-1 analysis showing orforglipron reduces predicted 10-year T2D and CVD risk vs placebo.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC13743930": {
+      "tier": "core",
+      "category": "clinical",
+      "molecule": "orforglipron",
+      "why": "Prespecified secondary patient-reported-outcome analyses of the ATTAIN phase 3 randomized trials of small-molecule GLP-1RA orforglipron.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC2483413": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "Boc5",
+      "why": "Chronic dosing of the non-peptidic GLP-1R agonist Boc5 restores glycemic control and reduces weight in db/db and normal mice.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC2992771": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "novel pyrimidine-based small-molecule GLP-1R agonists",
+      "why": "Discovery and characterization of nonpeptide GLP-1R agonists in receptor-expressing cells and rodent/human islets with supporting rodent IVGTT and clamp.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4",
+      "note": "Introduction has no aim sentence and the methods never name compounds or doses; unusually hard."
+    },
+    "PMC2997064": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "Boc5",
+      "why": "Subchronic treatment of diet-induced obese mice with the non-peptidic GLP-1R agonist Boc5 reversed obesity and insulin resistance.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC3477139": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "compound 2 (GLP-1R positive allosteric modulator)",
+      "why": "Small-molecule PAM compound 2 shown to enhance efficacy and potency of GLP-1 9-36 amide in GLP-1R-expressing and INS-1E cells.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC3648684": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "GPR40/120 agonist, GPBAR1 agonist, GPR119 agonist, forskolin/IBMX, phorbol myristate acetate, linoleic acid",
+      "why": "Primary human colonic L-cell cultures used to test small-molecule GLP-1/PYY secretagogues acting upstream of GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC3660563": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "MW1219",
+      "why": "HTS-identified GPR119 agonist MW1219 enhances GLP-1 release in GLUTag cells and raises GLP-1 and lowers HbA1c in db/db mice (secretagogue, not GLP-1R).",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC3872231": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "HD0471953 (GPR119 agonist)",
+      "why": "Small-molecule GPR119 agonist raises GLP-1 and insulin in diabetic rodent models, acting on the GLP-1 system upstream of GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC4016675": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "fused-heterocyclic imidazo[1,2-a]pyridines, lead 8e",
+      "why": "Synthesis and in vitro GLP-1R agonist evaluation of a library of small molecules (lead 8e, EC50 7.89 uM).",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC4128063": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "unnamed small-molecule GLP-1R allosteric compounds",
+      "why": "Yeast-based GLP-1R G protein bias assay focused on peptide ligands, with an additional experiment extending the system to small-molecule allosteric compounds.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC4152014": {
+      "tier": "core",
+      "category": "structural",
+      "molecule": "putative small-molecule GLP-1R ligands (unnamed)",
+      "why": "HDX-MS of GLP-1R extracellular domain used to validate direct binding of putative small-molecule GLP-1R ligands alongside peptide ligands.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC4266362": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "VU0453379",
+      "why": "HTS and parallel synthesis discovery of a CNS-penetrant small-molecule GLP-1R positive allosteric modulator that potentiates exenatide-driven insulin secretion in islets and reverses haloperidol-induced catalepsy.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3",
+      "note": "Methods in the context are compound synthesis only; all pharmacology is in Supporting Information. Hard prediction task - keep or drop by preference."
+    },
+    "PMC4514850": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "WB403",
+      "why": "Small-molecule TGR5 activator WB403 promotes GLP-1 secretion and improves glycaemia and beta-cell mass in diabetic mice; acts upstream of GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC4551797": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "compound 18 (non-bile-acid TGR5 agonist)",
+      "why": "Small-molecule TGR5 agonist studied for GLP-1/PYY secretion and glucose lowering in mice, i.e. GLP-1 secretion rather than GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC4600392": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "TAK-875, AMG 837, AM-1638, AM-5262 (FFAR1/GPR40 agonists)",
+      "why": "Synthetic small-molecule FFAR1 agonists stimulated GLP-1 secretion from isolated perfused rat small intestine; acts on GLP-1 secretion, not GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC4749391": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "DMB (6,7-dichloro-2-methylsulfonyl-3-N-tert-butylaminoquinoxaline)",
+      "why": "Orally active small-molecule GLP-1R allosteric agonist tested in cortical neurons and a mouse MCAO stroke model with GLP-1R-dependent effects.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC4777249": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "DGAT1 inhibitor compound A",
+      "why": "Pharmacological DGAT1 inhibition in mice enhanced postprandial GLP-1 release; small-molecule secretagogue mechanism, not GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC4839733": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "compound 2; compound B",
+      "why": "Small-molecule GLP-1R agonists compounds 2 and B characterised for cAMP, Ca2+, ERK and receptor internalisation in hGLP-1R cells.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC4865917": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "BETP",
+      "why": "Mechanistic characterization of the small-molecule GLP-1R positive allosteric modulator BETP in GTP-gamma-S, cAMP, islet insulin secretion and covalent labelling assays.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC4926213": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "JWU-A021 (cyclohepta/cyclopenta[b]indole)",
+      "why": "Synthetic small-molecule GLP-1 secretagogue acting via TRPA1 channels, so GLP-1 secretion rather than GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC5434659": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "myricetin",
+      "why": "Myricetin characterized as a natural small-molecule GLP-1R agonist in isolated islets and with chronic oral dosing in Wistar rats.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC5916221": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "four unnamed GLP-1R positive allosteric modulators (plus a 5-HT receptor antagonist)",
+      "why": "Affinity mass-spectrometry screen that experimentally identifies four previously unreported small-molecule positive allosteric modulators of GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC6158035": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "KDT501",
+      "why": "Pure hops-derived isohumulone KDT501 signals through bitter taste receptor Tas2r108 and stimulates GLP-1 secretion with metabolic benefits in DIO mice (secretion, not GLP-1R).",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC6518089": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "abnormal cannabidiol (Abn-CBD), AS-1269574",
+      "why": "Oral small-molecule GPR55 and GPR119 agonists tested in diabetic and incretin-receptor-knockout mice; they act on the GLP-1 system upstream of GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC6648429": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "in silico-identified allosteric GLP-1R agonist hits",
+      "why": "Virtual screening against a modelled GLP-1R allosteric site with cAMP reporter and insulin secretion confirmation of active compounds.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC6716783": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "unnamed small-molecule GLP-1R allosteric modulator",
+      "why": "Study of GLP-1R nanodomain clustering driven mainly by peptide agonists, with a substantial experiment showing small-molecule allosteric modulation alters palmitoylation, clustering and signalling.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC6830218": {
+      "tier": "core",
+      "category": "structural",
+      "molecule": "GLP-1R negative allosteric modulators (thermostabilized crystallography)",
+      "why": "Mutagenesis, thermal-shift and crystallization work enabling GLP-1R structures solved with small-molecule negative allosteric modulators.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC7703558": {
+      "tier": "core",
+      "category": "structural",
+      "molecule": "LY3502970 (OWL833, orforglipron)",
+      "why": "Discovery, structure of active-state GLP-1R bound to the nonpeptide agonist LY3502970, plus pharmacology in humanized mice and non-human primates.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC7755393": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "MS-275 (entinostat)",
+      "why": "Small-molecule HDAC inhibitor MS-275 enhances GLP-1R agonism and reduces obesity in DIO mice but is explicitly not a GLP-1R agonist or allosteric activator, modulating receptor signalling instead.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC7812269": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "Loureirin B",
+      "why": "Natural product Loureirin B shown by SPR/spectroscopy to bind GLP-1R and to promote insulin secretion in Ins-1 cells in a GLP-1R-siRNA-sensitive manner.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC8042403": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "Cpd1324 (GPR39 agonist)",
+      "why": "Orally active small-molecule GPR39 agonist studied for GLP-1/PYY and other gut hormone release in mice and organoids; not a GLP-1R ligand.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC8116734": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "S6",
+      "why": "Novel small-molecule GLP-1R agonist characterized by binding assays, calcium imaging, patch clamp and insulin secretion from rat islets.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC8160450": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "small-molecule GRK2/GRK3 inhibitors",
+      "why": "Small-molecule GRK inhibitors modulated GLP-1R beta-arrestin recruitment and potentiated GLP-1-induced insulin secretion in islets and mice; signalling modulation rather than direct GLP-1R ligand.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC8213797": {
+      "tier": "core",
+      "category": "structural",
+      "molecule": "compound 2 (ago-allosteric modulator); LY3502970",
+      "why": "Three cryo-EM structures of GLP-1R-Gs bound to the small-molecule ago-allosteric modulator compound 2, alone and with GLP-1 or the small-molecule agonist LY3502970.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC8228075": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "phlorofucofuroeckol-A, dieckol",
+      "why": "Defined phlorotannins profiled in vitro across many GPCRs, showing antagonist activity at GLP-1R among several receptors; GLP-1R is one target of many, so adjacent is chosen conservatively.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC8245856": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "notoginsenoside Ft1",
+      "why": "Defined natural product Ft1 acts as a TGR5 agonist and FXR antagonist, inducing ileal GLP-1 secretion and metabolic benefits in mice; acts on the GLP-1 system upstream of GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC8301998": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "novel GLP-1R extra-helical PAMs and NAMs from virtual screening",
+      "why": "Structure- and ligand-based virtual screening yielding two NAMs and seven PAMs verified by radioligand binding and cAMP accumulation assays.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC8640454": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "morroniside",
+      "why": "Morroniside called a non-peptide GLP-1R agonist but GLP-1R dependence is not shown experimentally.",
+      "source": "targeted small-molecule search 2026-12-08; main session override"
+    },
+    "PMC8979340": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "compound 18k (3-phenoxypyrazine-2-carboxamide); INT-777",
+      "why": "Novel small-molecule TGR5 agonists stimulate GLP-1 secretion in NCI-H716 cells and lower glucose in mice; acts on GLP-1 secretion, not GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC9014410": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "V-0219 (compound 9)",
+      "why": "Discovery of a small-molecule GLP-1R positive allosteric modulator with insulin-secretion potency and oral efficacy on food intake and glucose in rodents.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    },
+    "PMC9068808": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "nobiletin",
+      "why": "The flavonoid nobiletin restored rhythmic GLP-1 secretion in GLUTag cells and HFD-fed mice; acts on GLP-1 secretion, not GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC9095748": {
+      "tier": "core",
+      "category": "in_vivo",
+      "molecule": "PK2 (indolo[2,3-b]quinoxaline triazole)",
+      "why": "Designed small-molecule GLP1R agonist PK2 increases cAMP and insulin secretion in INS-1 cells and lowers glucose and protects beta cells in STZ mice after oral dosing.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC9171782": {
+      "tier": "core",
+      "category": "structural",
+      "molecule": "Boc5, WB4-24",
+      "why": "Cryo-EM structures of human GLP-1R-Gs bound to the nonpeptidic agonists Boc5 and WB4-24.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC9234956": {
+      "tier": "core",
+      "category": "cell_mech",
+      "molecule": "danuglipron (PF-06882961)",
+      "why": "Discovery paper for the oral small-molecule GLP-1R agonist danuglipron, with HTS, SAR, mutagenesis, cryo-EM and first-in-human exposure data.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 5"
+    },
+    "PMC9597441": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "ginsenoside compound K",
+      "why": "Compound K enhances GLP-1 secretion via TGR5, gut microbiota and bile acid remodelling in db/db mice; acts on GLP-1 secretion rather than GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC9664001": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "elenolic acid",
+      "why": "Olive-derived elenolic acid stimulates GLP-1 and PYY secretion from L-cells via PLC/Ca2+ signalling and improves glucose control in DIO mice; secretagogue rather than GLP-1R ligand.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 3"
+    },
+    "PMC9723222": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "FFAR1 site-3 full agonist compound A; fasiglifam",
+      "why": "Small-molecule FFAR1 agonist that stimulates insulin and GLP-1 secretion in islets and diabetic monkeys; target is FFAR1, not GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 1"
+    },
+    "PMC9785221": {
+      "tier": "adjacent",
+      "category": "cell_mech",
+      "molecule": "(+)-isoaltholacton, glycoborinine, 2',4'-dihydroxy-4,6'-dimethoxychalcone, flavokawain A",
+      "why": "Isolated plant compounds shown to inhibit DPP-4 and stimulate GLP-1 secretion in STC-1 cells; GLP-1 system but not GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 2"
+    },
+    "PMC9917294": {
+      "tier": "adjacent",
+      "category": "in_vivo",
+      "molecule": "genipin",
+      "why": "Defined natural product stimulates GLP-1 secretion from L-cells and improves glycemia in HFD mice, acting on GLP-1 secretion rather than GLP-1R.",
+      "source": "targeted small-molecule search 2026-12-08; claude subagent (Opus), abstract screen batch 4"
+    }
+  },
+  "notable_exclusions": {
+    "PMC13633904": "Orforglipron ATTAIN-HYPERTENSION: design, rationale and baseline only; no outcomes to predict",
+    "PMC13784968": "NNC0130 is a fatty-acylated peptide despite oral delivery",
+    "PMC13722581": "Vutiglabridin is a small molecule but does not act on the GLP-1 system; paper is about combining it with peptide GLP-1RAs",
+    "PMC13717071": "Buntanetap (small molecule) + dulaglutide; buntanetap does not act on the GLP-1 system",
+    "PMC13646358": "Luseogliflozin (SGLT2i) added to semaglutide; SGLT2i not a GLP-1 system drug",
+    "PMC13645479": "Review/framework on motility-mediated drug interactions, not original research",
+    "PMC13682070": "Systematic review / meta-analysis",
+    "PMC13571586": "Perspective on maintenance after incretin weight loss",
+    "PMC13630073": "Oral semaglutide (peptide) carbon footprint",
+    "PMC13830494": "GLP1R missense-variant predictor; no small molecules",
+    "PMC13463442 PMC13558073 PMC13566286 PMC13641211 PMC13726453 PMC13728182 PMC13731041 PMC13731067 PMC13777489 PMC13781080 PMC13802311 PMC13813389 PMC13813666": "Selected by the teammate's MeSH rule in v1 but peptide-only (semaglutide, liraglutide, exendin, survodutide, CT130, peptide dual agonists) or no drug (MIR192): removed under the small-molecule goal",
+    "PMC13591315": "Initially judged core, reversed 2026-12-08 after reading methods: the only wet-lab assay is alpha-glucosidase inhibition; GLP-1R is one of ~6 proteins in a docking panel. Not a GLP-1R study.",
+    "PMC5031193": "Flat Communication layout with no sections at all: setup and findings cannot be separated, so no safe agent context exists.",
+    "PMC5542757": "Flat Communication layout with no sections at all: setup and findings cannot be separated, so no safe agent context exists.",
+    "PMC9605164": "Screened as adjacent, removed 2026-12-08 after full-text check: no GLP-1 assay anywhere; GLP-1 appears only as cited background in a GPR119 neuroprotection study."
+  },
+  "selection_process": [
+    "5 targeted Europe PMC queries (named SM GLP-1R ligands; SM/non-peptide/allosteric terms; medicinal-chemistry and discovery terms; GLP-1R structures with ligands; SM GLP-1 secretagogues) plus the original general GLP-1R pull.",
+    "Metadata filter removes reviews, meta-analyses, case reports, letters, editorials, errata, guidelines, protocols.",
+    "Title/abstract screening of every remaining paper by Claude subagents into core / adjacent / computational_only / exclude.",
+    "Main-session overrides (config/screening_overrides.json), including two reversals of the assistant's own earlier calls.",
+    "Only downloaded papers with verified full text enter the dataset."
+  ]
+}

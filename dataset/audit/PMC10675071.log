@@ -1,0 +1,29 @@
+PMC10675071  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    1. Introduction                                    6p   [sec-type] 5 claim sentence(s) redacted
+  CONTEXT    2. Materials and Methods                          11p   [title]
+  ANSWER     3. Results                                        14p   [sec-type]
+  ANSWER     4. Discussion                                      6p   [sec-type]
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: <app-group>                                  2p   may contain result tables
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Institutional Review Board Statement         1p
+  DROP       Back: Informed Consent Statement                   1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                       5p   figures/tables outside body
+  -- sec-type used for 3/4 top-level sections; rest matched on title
+  REDACT     [1. Introduction] We identified crocetin as a dual agonist of GPR40 and GPR120.
+  REDACT     [1. Introduction] Crocetin, a 20-carbon dicarboxylic acid, is a natural carotenoid and commercially available constituent of Crocus sativus Linne (saffron) [22].
+  REDACT     [1. Introduction] In this study, we have successfully identified saffron’s antidiabetic component at the molecular level, highlighting crocetin as a GPR40/120 agonist.
+  REDACT     [1. Introduction] This pioneering discovery positions crocetin as a promising therapeutic candidate for type 2 diabetes, marking the first unveiling of such potential.
+  REDACT     [1. Introduction] Furthermore, we characterized crocetin’s mechanism of action and assessed its antidiabetic properties in various cell types, including mouse pancreatic beta cells (MIN6), mouse intestinal neuroendocrine cells (STC-1), and embryonic mouse fibroblast (3T3-L1) adipocytes, shedding light on its potential role in diabetes management.
+  REDACT     [model-review:introduction] In vitro studies suggest that 10 μM of crocetin attenuates palmitate-induced insulin resistance in 3T3-L1 adipocytes via phosphorylation of insulin receptor substrate-1 (IRS-1) serine 307 [25,26].   (Prior pharmacology of crocetin, the very compound this study tests, in the same 3T3-L1 adipocyte insulin-resistance model - signals the expected direction of this study's glucose-uptake/Akt result.)
+  REDACT     [model-review:methods] Subsequently, they were either treated for an additional 2 h with crocetin or 30 min with 100 nM insulin in glucose-depleted DMEM (11966025Gibco BRL, Thermo Fisher Scientific Korea Ltd.).   (Methods name crocetin as the compound carried forward into the functional assays, disclosing which library compound was the screening hit.)
+  -- leakage review: claude subagent (Opus), leakage review set 5; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 5 (context sections only (introduction + methods))
+  -- token_count 4699 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

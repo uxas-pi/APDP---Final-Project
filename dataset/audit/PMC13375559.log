@@ -1,0 +1,32 @@
+PMC13375559  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  DROP       Abstract (web-summary)                             1p   never in context
+  CONTEXT    Main                                               4p   [title]
+  ANSWER     Results                                           46p   [title]
+  ANSWER     Discussion                                         7p   [title]
+  CONTEXT    Methods                                           14p   [title] 1 fig removed
+  DROP       Online content                                     1p   [title]
+  DROP       Supplementary information                          2p   [title] may contain result tables
+  DROP       Source data                                        7p   [title] may contain result tables
+  DROP       Acknowledgements                                   1p   [title]
+  UNMATCHED  (untitled)                                         0p   >>> REVIEW BY HAND (kept in answers.unclassified)
+  DROP       Author contributions                               1p   [title]
+  DROP       Peer review                                        1p   [title]
+  DROP       Data availability                                  1p   [title]
+  DROP       Competing interests                                1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  UNMATCHED  (untitled)                                         2p   >>> REVIEW BY HAND (kept in answers.unclassified)
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                   10p   [title]
+  -- sec-type used for 0/17 top-level sections; rest matched on title
+  -- removed from context: 1 fig
+  REDACT     [model-review:introduction] The ATTAIN global phase 3 registration program demonstrated clinically significant and meaningful body weight reduction along with improvements in markers of cardiometabolic disease, such as waist circumference, blood pressure, lipids and high‑sensitivity C‑reactive protein, in people with obesity, with and without type 2 diabetes, with an efficacy and safety profile generally similar to injectable incretin-based OMMs3,9.   (Reports the efficacy and safety results of the same drug's own phase 3 registration programme (clinically meaningful weight reduction, cardiometabolic improvements, profile similar to injectables), which tells a predictor the direction and rough size of this trial's orforglipron effect.)
+  REDACT     [model-review:introduction] Thus, by addressing barriers that can be alleviated by orforglipron, generating evidence of its ability to maintain body weight reduction, along with safety data when switching to oral therapy, can help advance the field of obesity medicine.   (Phrased as 'generating evidence of its ability to maintain body weight reduction', presupposing that orforglipron does maintain weight reduction, which is the question the trial tests.)
+  -- leakage review: claude subagent (Opus), leakage review set 2; 2 sentence(s) removed
+  OVERLAP    "starting at week 24 participants on placebo who regained 50 or more of the weight loss achieved during the surmount-5 trial were initiated on orforglipron as rescue therapy"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "this work reports data on the investigational orforglipron capsule formulation of 1"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "and 36 mg the doses have been shown as the equivalent to"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 2 (context sections only (introduction + methods))
+  -- token_count 3874 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     needs_review: 1 UNMATCHED section(s) with text

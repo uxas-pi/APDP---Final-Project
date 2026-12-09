@@ -1,0 +1,27 @@
+PMC11897056  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    Introduction                                       5p   [title]
+  CONTEXT    Materials and Methods                             15p   [title] 2 fig removed; 1 claim sentence(s) redacted
+  ANSWER     Results                                           25p   [title]
+  ANSWER     Discussion                                         6p   [title]
+  ANSWER     Conclusions                                        1p   [title]
+  DROP       Author Contributions                               1p   [title]
+  DROP       Conflicts of Interest                              1p   [title]
+  DROP       Supporting information                             2p   [title] may contain result tables
+  DROP       Acknowledgements                                   1p   [title]
+  UNMATCHED  (untitled)                                         2p   >>> REVIEW BY HAND (kept in answers.unclassified)
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    3p   [title]
+  -- sec-type used for 0/13 top-level sections; rest matched on title
+  -- removed from context: 2 fig
+  REDACT     [Materials and Methods] Then, we established a PO‐induced cardiac hypertrophy model in C57BL/6 mice using aortic banding (AB) surgery.
+  REDACT     [model-review:introduction] Our previous work with Semaglutide, a GLP‐1 receptor agonist, revealed its capacity to reverse pathological hypertrophy, fibrosis, and cardiac dysfunction in a PO‐model by modulating energy metabolism and inhibiting pro‐fibrotic signalling pathways [5].   (Same lab's prior result in the same pressure-overload model with another GLP-1R agonist (semaglutide reversing hypertrophy, fibrosis and cardiac dysfunction) telegraphs the expected direction of this study's own endpoints.)
+  REDACT     [model-review:introduction] In this context, Danuglipron (PF‐06882961, PF), a novel second‐generation oral GLP‐1 receptor agonist, has emerged as a promising candidate.   (Evaluative claim about the tested compound: danuglipron 'has emerged as a promising candidate'.)
+  -- leakage review: claude subagent (Opus), leakage review set 3; 2 sentence(s) removed
+  OVERLAP    "concentrations of pf 0 0 05 0 1 0 3 0 9"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "concentrations of pf 0 0 05 0 1 0 3 0 9"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus), extraction set 3 (context sections only (introduction + methods))
+  -- token_count 3863 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     needs_review: 1 UNMATCHED section(s) with text

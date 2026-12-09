@@ -1,0 +1,32 @@
+PMC13704961  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    1. Introduction                                    4p   [sec-type] 3 claim sentence(s) redacted
+  ANSWER     2. Results                                        12p   [sec-type]
+  ANSWER     3. Discussion                                     11p   [sec-type]
+  CONTEXT    4. Materials and Methods                           9p   [title]
+  ANSWER     5. Conclusions                                     1p   [sec-type]
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: <app-group>                                  1p   may contain result tables
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Institutional Review Board Statement         1p
+  DROP       Back: Informed Consent Statement                   1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: Abbreviations                                1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                       6p   figures/tables outside body
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  REDACT     [1. Introduction] Using intestinal L-cell (NCI-H716 and STC-1) and pancreatic β-cell (MIN6) models, we found that, contrary to the secretagogue paradigm, 6-Gingerol did not stimulate GLP-1 secretion from L-cells, yet it potentiated β-cell insulin secretion in a manner dependent on the GLP-1 receptor and PKA.
+  REDACT     [1. Introduction] These findings suggest that 6-Gingerol acts at the β-cell through a signaling cascade involving the GLP-1 receptor, cAMP, and PKA and not as a classical gut secretagogue.
+  REDACT     [1. Introduction] They raise the molecular question of whether the GLP-1 receptor signal arises from direct receptor engagement or from β-cell-intrinsic GLP-1.
+  REDACT     [model-review:introduction] We hypothesized that 6-Gingerol acts at the β-cell GLP-1 receptor rather than as an intestinal L-cell secretagogue.   (Directional hypothesis (acts at beta-cell GLP-1R rather than as L-cell secretagogue) strongly anticipates the headline finding.)
+  REDACT     [model-review:methods] For the MIN6 GLP-1 experiment, MIN6 cells were treated with 6-Gingerol (50 µM) or forskolin and IBMX, and the supernatant was collected at 30 min, 1 h, 2 h, and 4 h.   (A dedicated MIN6 (beta-cell) GLP-1 secretion time-course with 6-gingerol 50 uM suggests a post hoc finding about beta-cell GLP-1 and that 50 uM was the selected effective dose.)
+  REDACT     [model-review:methods] For qRT-PCR, expression in cDNA (+RT) samples was compared with the corresponding −RT control using the Mann–Whitney U test (two-tailed, without correction), as −RT values were near the assay’s detection limit with minimal variance.   (States -RT values were near detection limit with minimal variance, an observed data property hinting +RT expression was detected above -RT.)
+  -- leakage review: claude subagent (Opus 5.5), leakage review SM batch A; 3 sentence(s) removed
+  OVERLAP    "requires glp-1 and proceeds through the cell camp and pka pathway and"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "cells were treated with 6-gingerol 10 to 200 m for 24 h"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus 5.5), SM batch 2 (context sections only (introduction + methods))
+  -- token_count 3202 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

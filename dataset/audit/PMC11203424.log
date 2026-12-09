@@ -1,0 +1,25 @@
+PMC11203424  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    1. Introduction                                    4p   [sec-type]
+  ANSWER     2. Results                                         9p   [sec-type]
+  ANSWER     3. Discussion                                      6p   [sec-type]
+  CONTEXT    4. Materials and Methods                           8p   [title]
+  ANSWER     5. Conclusions                                     1p   [sec-type]
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: <app-group>                                  1p   may contain result tables
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Institutional Review Board Statement         1p
+  DROP       Back: Informed Consent Statement                   1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                      10p   figures/tables outside body
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] Compound B has been shown to raise insulin secretion to near-normal levels in human islets isolated from a donor with T2D [18] and raise intracellular cAMP levels similar to that of GLP-1 in GLP-1R-expressing HEK293 cells [13].   (Prior published results for compound B (BETP), a compound under study: states it raised insulin secretion to near-normal levels in T2D human islets and raised cAMP to GLP-1-like levels - directly anticipates this study's GSIS/cAMP outcomes.)
+  REDACT     [model-review:introduction] Interestingly, the allosteric agonists have also been shown to act as ago-allosteric modulators of GLP-1R by enhancing GLP-1 binding to the GLP-1R and acting in an additive manner to increase GSIS [17,18].   (Prior results for the allosteric agonists under study stating they enhance GLP-1 binding and act additively to increase GSIS - pre-states the outcome of this study's orthosteric+allosteric combination experiments.)
+  -- leakage review: claude subagent (Opus), leakage review set 7; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 7 (context sections only (introduction + methods))
+  -- token_count 4424 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

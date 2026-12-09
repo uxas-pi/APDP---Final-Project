@@ -1,0 +1,34 @@
+PMC12692253  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                2p   never in context
+  CONTEXT    1. Introduction                                    3p   [title] 4 claim sentence(s) redacted
+  ANSWER     2. Results                                        18p   [title]
+  ANSWER     3. Discussion                                      9p   [title]
+  CONTEXT    4. Materials and Methods                          24p   [title] 1 table-wrap removed
+  ANSWER     5. Conclusions                                     1p   [title]
+  DROP       Acknowledgments                                    1p   [title]
+  DROP       Supplementary Materials                            1p   [title] may contain result tables
+  DROP       Author Contributions                               1p   [title]
+  DROP       Institutional Review Board Statement               1p   [title]
+  DROP       Informed Consent Statement                         1p   [title]
+  DROP       Data Availability Statement                        1p   [title]
+  DROP       Conflicts of Interest                              1p   [title]
+  DROP       Funding Statement                                  1p   [title]
+  DROP       Footnotes                                          1p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/16 top-level sections; rest matched on title
+  -- removed from context: 1 table-wrap
+  REDACT     [1. Introduction] In this study, we selected agglutinin B as the lead compound and rationally modified its structure by introducing hydroxyl and carboxyl groups to enhance hydrogen-bonding capacity and aqueous solubility, while preserving its chalcone backbone to maintain receptor compatibility and increase affinity with the receptor, aiming to achieve superior efficacy and pharmacokinetic parameters.
+  REDACT     [1. Introduction] We evaluated the bioactivity of the modified compound as a small-molecule GLP-1R activator through a series of in vitro and in vivo assays.
+  REDACT     [1. Introduction] Additionally, we performed preliminary mechanistic investigations to elucidate its primary molecular targets and regulatory pathways.
+  REDACT     [1. Introduction] Our findings offer novel insights into the design of small-molecule GLP-1R agonists and provide a promising lead for the development of improved therapeutic agents for diabetes management.
+  REDACT     [model-review:introduction] Loureirin B (LB), a chalcone-derived natural product, has been identified by our group as a potential GLP-1R activator that promotes insulin secretion in Ins-1 pancreatic β-cells [7].   (Prior published result from the same group for the parent compound of the analog under study: states Loureirin B was already identified as a GLP-1R activator promoting insulin secretion in Ins-1 cells, pre-announcing the mechanism this paper reports)
+  REDACT     [model-review:introduction] However, the presence of multiple methoxy groups in LB’s structure leads to strong hydrophobic interactions, which constrain its adaptability within the GLP-1R binding pocket.   (Prior structural/binding finding about the parent compound LB (methoxy groups constrain fit in the GLP-1R pocket), which discloses the design rationale and expected direction of the analog's improved binding)
+  REDACT     [model-review:methods] Synthesis of Loureirin B Analog (LB-A)
+
+3 g 1-(2,4-bis(benzyloxy)phenyl)ethan-1-one and 1.6 g of 2,4-Dimethoxybenzaldehyde, 50 mL of methanol was added to dissolve in a single-necked vial, and 1.5 g of potassium hydroxide was added while stirring, and it was placed in an oil bath to raise the temperature to 60 °C, the reaction was carried out overnight, detected by TLC, and the reaction was completed, cooled down to room temperature, filtered, and a yellow solid intermediate product (SM) was obtained.   (Methods name and give the full synthesis of the single derivative (LB-A) carried forward from the derivative docking screen described in 4.2.1, disclosing which designed compound won the screen)
+  -- leakage review: claude subagent (Opus), leakage review set 9; 3 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 9 (context sections only (introduction + methods))
+  -- token_count 3964 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

@@ -1,0 +1,33 @@
+PMC13768188  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  DROP       Abstract (web-summary)                             1p   never in context
+  CONTEXT    Main                                               3p   [title]
+  ANSWER     Results                                           40p   [sec-type]
+  ANSWER     Discussion                                        10p   [sec-type]
+  CONTEXT    Methods                                           70p   [title]
+  DROP       Online content                                     1p   [title]
+  DROP       Supplementary information                          4p   [title] may contain result tables
+  DROP       Source data                                        8p   [title] may contain result tables
+  DROP       Back: <app-group>                                 23p   may contain result tables
+  DROP       Back: <fn-group>                                   3p
+  DROP       Back: <sec>                                        2p
+  DROP       Back: Acknowledgements                             1p
+  DROP       Back: Author contributions                         1p
+  DROP       Back: Peer review                                  1p
+  DROP       Back: Funding                                      1p
+  DROP       Back: Data availability                            1p
+  DROP       Back: Code availability                            1p
+  DROP       Back: Competing interests                          1p
+  DROP       Back: References                                   0p
+  -- sec-type used for 2/7 top-level sections; rest matched on title
+  REDACT     [model-review:methods] Complete-case analyses included 124, 119 and 120 participants for the 30 mg, 60 mg and 90 mg comparisons, respectively.   (Observed complete-case counts per dose-vs-placebo comparison at week 32; reveals retention/data completeness and approximate enrolled numbers per arm (vs planned 68/group))
+  REDACT     [model-review:methods] Non-significant results rendered subsequent tests descriptive (Supplementary Table 2).   (Past-tense phrasing (with pointer to Supplementary Table 2) implies that at least one test in the fixed sequence was non-significant, hinting the hierarchy broke before completion (weak))
+  -- leakage review: claude subagent (Opus 5.5), leakage review SM batch B; 2 sentence(s) removed
+  OVERLAP    "clinically significant hepatic enzyme abnormalities clinically significant calcitonin abnormalities acute pancreatitis and severe hypoglycemia"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "in chinese adults with type 2 diabetes managed with diet and exercise alone"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "in chinese adults with type 2 diabetes managed with diet and exercise alone"   >>> CHECK FOR LEAKAGE
+  OVERLAP    "all randomly assigned participants who received at least one dose of study"   >>> CHECK FOR LEAKAGE
+  -- extraction: claude subagent (Opus 5.5), SM batch 2 (context sections only (introduction + methods))
+  -- token_count 6050 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok

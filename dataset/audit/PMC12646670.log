@@ -1,0 +1,28 @@
+PMC12646670  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                3p   never in context
+  DROP       Abstract (graphical)                               0p   never in context
+  DROP       Abstract (toc)                                     1p   never in context
+  CONTEXT    Introduction                                       7p   [title] 1 claim sentence(s) redacted
+  ANSWER     Results                                           17p   [title]
+  ANSWER     Discussion                                         9p   [title]
+  CONTEXT    Methods                                           12p   [title]
+  DROP       Author contributions                               1p   [title]
+  DROP       Funding support                                    3p   [title]
+  DROP       Supplementary Material                             0p   [title] may contain result tables
+  DROP       Acknowledgments                                    1p   [title]
+  UNMATCHED  (untitled)                                         2p   >>> REVIEW BY HAND (kept in answers.unclassified)
+  DROP       Footnotes                                          4p   [title]
+  DROP       Contributor Information                           10p   [title]
+  DROP       References                                         0p   [title]
+  DROP       Associated Data                                    1p   [title]
+  -- sec-type used for 0/13 top-level sections; rest matched on title
+  REDACT     [Introduction] In this report, we describe the mechanisms of insulinotropic activity by FATP2 inhibition through augmentation of α cell–mediated GLP-1 secretion.
+  REDACT     [model-review:introduction] In contrast to the modest glucose reduction with liver FATP2 inhibition (7), global FATP2 deletion is associated with profoundly lower plasma glucose in genetic and inducible mouse models of type 2 diabetes (11).   (Prior published result for the same intervention under study (global FATP2 deletion in diabetic mice) with the direction of the glucose endpoint this paper measures.)
+  REDACT     [model-review:introduction] Furthermore, diabetic mice with intact FATP2 develop reduced plasma insulin levels, whereas diabetic mice with FATP2 deletion demonstrate islet hypertrophy and sustained hyperinsulinemia (11).   (Prior result (same ref 11) giving islet hypertrophy and sustained hyperinsulinemia with FATP2 deletion - closely matches this study's beta cell mass and insulin endpoints.)
+  REDACT     [model-review:introduction] These observations suggest that FATP2 inhibition enhances pancreatic β cell mass and function.   (Interpretive claim pre-stating the expected outcome: FATP2 inhibition enhances beta cell mass and function.)
+  REDACT     [model-review:methods] With the exception of high-fat diet experiments, in which only male mice develop obesity, no differences were noted between male and female mice for any parameters.   (Methods report an own-study finding (no male/female differences in any parameter), a null result from this paper's own data.)
+  -- leakage review: claude subagent (Opus), leakage review set 8; 4 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 8 (context sections only (introduction + methods))
+  -- token_count 3494 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     needs_review: 1 UNMATCHED section(s) with text

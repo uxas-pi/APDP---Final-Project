@@ -1,0 +1,25 @@
+PMC11505556  splitter v1.0-b  2026-12-09T00:59:34+00:00
+  DROP       Title                                              0p   never in context
+  DROP       Abstract (abstract)                                1p   never in context
+  CONTEXT    1. Introduction                                    3p   [sec-type]
+  CONTEXT    2. Materials and Methods                          21p   [title]
+  ANSWER     3. Results                                        17p   [sec-type]
+  ANSWER     4. Discussion                                      3p   [sec-type]
+  ANSWER     5. Conclusions                                     1p   [sec-type]
+  DROP       Back: Acknowledgments                              1p
+  DROP       Back: <fn-group>                                   1p
+  DROP       Back: <app-group>                                  1p   may contain result tables
+  DROP       Back: Author Contributions                         1p
+  DROP       Back: Institutional Review Board Statement         1p
+  DROP       Back: Informed Consent Statement                   1p
+  DROP       Back: Data Availability Statement                  1p
+  DROP       Back: Conflicts of Interest                        1p
+  DROP       Back: References                                   0p
+  DROP       Floats group                                      12p   figures/tables outside body
+  -- sec-type used for 4/5 top-level sections; rest matched on title
+  REDACT     [model-review:introduction] In our previous study, baicalein was preliminarily confirmed as a potential GLP-1R agonist in both in vitro and in vivo experiments [31].   (Prior published result for the same compound under study: states baicalein was already confirmed as a GLP-1R agonist in vitro and in vivo, which is the central finding this paper tests)
+  REDACT     [model-review:introduction] Emerging evidence suggests that multiple factors may contribute to the therapeutic effect of baicalein on diabetes, including α-glucosidase inhibition [27], endoplasmic reticulum stress relief [28], glycation suppression [29], and inflammation remission [30].   (Prior published results for the compound under study asserting a therapeutic effect of baicalein on diabetes)
+  -- leakage review: claude subagent (Opus), leakage review set 9; 2 sentence(s) removed
+  -- extraction: claude subagent (Opus), extraction set 9 (context sections only (introduction + methods))
+  -- token_count 5480 via ESTIMATE chars/4 (no tokenizer installed)
+  STATUS     ok
