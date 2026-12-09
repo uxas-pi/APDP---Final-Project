@@ -45,6 +45,26 @@ for KEYDIR in "$HOME_ROOT/dataset/keys" "$HOME_ROOT/dataset/answers"; do
     fi
 done
 
+# Inputs, checked BEFORE vLLM spends minutes starting up.
+CONTEXT_DIR="$HOME_ROOT/dataset/context"
+CELLS="$SCRATCH_ROOT/runs/${EXPERIMENT_ID}/cells.jsonl"
+LLM_CACHE="$SCRATCH_ROOT/llm_cache"
+# (|| true: under set -euo pipefail a failed ls would end the job silently.)
+N_CONTEXT=$( (ls "$CONTEXT_DIR"/*.json 2>/dev/null || true) | wc -l | tr -d ' ')
+if [ "$N_CONTEXT" -ne 97 ]; then
+    echo "FATAL: $CONTEXT_DIR has $N_CONTEXT context files, expected 97. rsync them up first."
+    exit 1
+fi
+if [ ! -s "$CELLS" ]; then
+    echo "FATAL: $CELLS is missing or empty. Build it on a login node with scripts/build_cell_list.py."
+    exit 1
+fi
+if [ ! -f config/owner.yaml ]; then
+    echo "FATAL: config/owner.yaml missing in $HOME_ROOT. Copy owner.example.yaml and fill it in."
+    exit 1
+fi
+mkdir -p "$LLM_CACHE"
+
 echo "=== $TOPOLOGY task ${SLURM_ARRAY_TASK_ID}/${SLURM_ARRAY_TASK_COUNT} on $(hostname) ==="
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
 python scripts/core_hash.py | tail -1    # recorded in the log for the merge
@@ -66,11 +86,14 @@ done
 python scripts/run_sweep.py \
     --config config/experiment.yaml \
     --owner-config config/owner.yaml \
-    --cells "$SCRATCH_ROOT/runs/${EXPERIMENT_ID}/cells.jsonl" \
+    --context-dir "$CONTEXT_DIR" \
+    --cache-dir "$LLM_CACHE" \
+    --cells "$CELLS" \
     --runs-root "$SCRATCH_ROOT/runs/${EXPERIMENT_ID}" \
     --shard-index "$SLURM_ARRAY_TASK_ID" \
     --shard-count "$SLURM_ARRAY_TASK_COUNT" \
     --base-url "http://localhost:${PORT}/v1" \
+    --cell-concurrency 64 \
     --skip-complete
 
 echo "=== task ${SLURM_ARRAY_TASK_ID} finished ==="

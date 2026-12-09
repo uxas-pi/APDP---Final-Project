@@ -59,6 +59,26 @@ class ContextLoadError(ValueError):
     """The paper id is unsafe, the file is missing, or the file is malformed."""
 
 
+def set_context_dir(path: str | pathlib.Path) -> pathlib.Path:
+    """Point the loader at a different context directory, for a run script's
+    --context-dir (on the cluster the files live under ~/glp1r-scaling).
+
+    The allowlist moves with it and stays an allowlist: ids still cannot
+    resolve outside the directory, and every file must still be exactly a
+    context file. A directory of answer keys therefore fails on the first
+    load even if someone points the loader at it; directories NAMED like the
+    answer side are refused here, before anything is read.
+    """
+    global CONTEXT_DIR
+    p = pathlib.Path(path).expanduser().resolve()
+    if p.name in {"answers", "keys"}:
+        raise ContextLoadError(f"refusing to load agent context from {p}")
+    if not p.is_dir():
+        raise ContextLoadError(f"context directory {p} does not exist")
+    CONTEXT_DIR = p
+    return p
+
+
 def context_path(paper_id: str) -> pathlib.Path:
     """Resolve a paper id to a file inside CONTEXT_DIR, or raise."""
     if not isinstance(paper_id, str) or not _PAPER_ID.match(paper_id):

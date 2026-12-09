@@ -243,6 +243,11 @@ COST_FIELDS = ("llm_calls", "prompt_tokens", "completion_tokens",
 
 LATENCY_FIELDS = ("wall_clock_s", "critical_path_s", "mean_node_s", "p95_node_s")
 
-RELIABILITY_FIELDS = ("node_failures", "parse_retries", "timeouts", "tool_failures")
+# failed_calls: agent calls anywhere in the cell (baselines and every critic /
+# actor call on an edge) that still failed after all retries. A node can end
+# ok while some of its exchange calls failed; node_failures cannot see those.
+# timeouts counts timed-out attempts, including ones a retry then recovered.
+RELIABILITY_FIELDS = ("node_failures", "parse_retries", "timeouts", "tool_failures",
+                      "failed_calls")
 
 GRAPH_FIELDS = ("nodes", "edges", "density", "longest_path", "mean_in_degree")

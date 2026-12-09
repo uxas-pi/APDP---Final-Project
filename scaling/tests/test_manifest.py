@@ -171,9 +171,15 @@ def test_reliability(configs, context_dir):
                             parse_retries=3, latency_ms=500, error="unparseable",
                             tool_calls=[ToolCall("x", 1.0, ok=False, cached=False)])
     results[2].parse_retries = 1
-    m = build(g, results, configs, context_dir, timeouts=2)
+    m = build(g, results, configs, context_dir, timeouts=2, failed_calls=5)
     assert m["reliability"] == {"node_failures": 1, "parse_retries": 4,
-                                "timeouts": 2, "tool_failures": 1}
+                                "timeouts": 2, "tool_failures": 1, "failed_calls": 5}
+
+
+def test_unmeasured_failed_calls_is_null(configs, context_dir):
+    g = tree4()
+    m = build(g, results_for(g, [1, 1, 1, 1]), configs, context_dir)
+    assert m["reliability"]["failed_calls"] is None
 
 
 def test_n1(configs, context_dir):

@@ -37,8 +37,13 @@ from core.types import Cell  # noqa: E402
 from orchestration.aggregate import Aggregator  # noqa: E402
 from orchestration.cache import CachedClient, LLMCache  # noqa: E402
 from orchestration.runner import Runner, RunnerConfig  # noqa: E402
+from agents.loader import CONTEXT_DIR as DEFAULT_CONTEXT  # noqa: E402,F401
 
-DEFAULT_CONTEXT = ROOT.parent / "dataset" / "context"
+# DEFAULT_CONTEXT is the loader's own directory, scaling/dataset/context, so a
+# run that passes no --context-dir loads and hashes the same files. It is a
+# symlink or junction to the repo's dataset/context on a laptop, and a real
+# directory on the cluster (HPC_WORKFLOW.md section 2).
+DEFAULT_OWNER = ROOT / "config" / "owner.yaml"
 
 
 def load_config(path: pathlib.Path) -> dict:
@@ -99,17 +104,20 @@ def build_agent(args, config: dict, cache: LLMCache):
 
 
 def load_context(paper_id: str, context_dir: pathlib.Path, mock: bool):
-    """Context only. Never the answer key."""
+    """Context only. Never the answer key.
+
+    The loader is pointed at `context_dir` first, so the files the agents
+    read are exactly the files dataset_sha256 is computed over. (Before, the
+    directory was silently ignored and the loader read its own default.)
+    """
     if mock:
         from tests.mocks import mock_context
 
         return mock_context(paper_id)
-    from agents.loader import load_context as real_loader
+    from agents import loader
 
-    try:
-        return real_loader(paper_id, context_dir)
-    except TypeError:          # loader may take only the id
-        return real_loader(paper_id)
+    loader.set_context_dir(context_dir)
+    return loader.load_context(paper_id)
 
 
 def main() -> int:
@@ -119,6 +127,7 @@ def main() -> int:
     parser.add_argument("--paper-id", default="PMC_MOCK")
     parser.add_argument("--repeat", type=int, default=0)
     parser.add_argument("--config", default="config/experiment.yaml")
+    parser.add_argument("--owner-config", default=str(DEFAULT_OWNER))
     parser.add_argument("--context-dir", default=str(DEFAULT_CONTEXT))
     parser.add_argument("--runs-root", default=None)
     parser.add_argument("--cache-dir", default=None)
@@ -183,6 +192,9 @@ def main() -> int:
         context_dir=args.context_dir,
         llm_cache_hits=result.llm_cache_hits,
         timeouts=result.timeouts,
+        failed_calls=result.failed_calls,
+        config_path=ROOT / args.config,
+        owner_path=pathlib.Path(args.owner_config),
     )
     write_manifest(cell_dir, manifest)          # last: this marks it complete
     print(f"\nwrote           {cell_dir}")

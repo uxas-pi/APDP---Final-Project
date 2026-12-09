@@ -22,11 +22,18 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The shared set. Narrow on purpose: these are the files that can reach the
 # numbers. Everything else -- logging, helpers, file layout, your own plots --
 # you write however you like.
+#
+# orchestration/runner.py joined on 2026-12-09. It decides what each agent is
+# shown on an edge (both artifacts), what the cell's answer is (the aggregate
+# of every node), what is checkpointed and retried, and what is counted. Two
+# copies that differ there produce different numbers under the same prompt,
+# and before this nothing would have caught it at merge.
 SHARED_FILES = (
     "core/types.py",
     "agents/prompt.py",
     "agents/schema.py",
     "orchestration/aggregate.py",
+    "orchestration/runner.py",
     "config/experiment.yaml",
 )
 

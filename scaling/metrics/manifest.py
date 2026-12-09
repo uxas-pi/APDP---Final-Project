@@ -162,7 +162,7 @@ def critical_path_s(graph: nx.DiGraph, node_seconds: dict[int, float]) -> float:
 
 
 def cost_stats(results: list[NodeResult], llm_cache_hits: int | None,
-               gpu_seconds: float) -> dict:
+               gpu_seconds: float | None) -> dict:
     tool_calls = [t for r in results for t in r.tool_calls]
     if llm_cache_hits is not None and (
             isinstance(llm_cache_hits, bool) or not isinstance(llm_cache_hits, int)
@@ -195,13 +195,17 @@ def latency_stats(graph: nx.DiGraph, results: list[NodeResult], wall_clock: floa
     }
 
 
-def reliability_stats(results: list[NodeResult], timeouts: int) -> dict:
+def reliability_stats(results: list[NodeResult], timeouts: int,
+                      failed_calls: int | None = None) -> dict:
     return {
         "node_failures": sum(not r.ok for r in results),
         "parse_retries": sum(r.parse_retries for r in results),
         # NodeResult carries no timeout flag, so the orchestrator counts these.
         "timeouts": timeouts,
         "tool_failures": sum(not t.ok for r in results for t in r.tool_calls),
+        # Per CALL, so it sees failures inside nodes that still ended ok.
+        # Only the orchestrator knows it; None (null) means not measured.
+        "failed_calls": failed_calls,
     }
 
 
@@ -218,7 +222,9 @@ def build_manifest(
     context_dir: str | os.PathLike,
     llm_cache_hits: int | None = None,
     timeouts: int = 0,
+    failed_calls: int | None = None,
     gpus: int = 1,
+    gpu_share: float | None = 1.0,
     run_id: str | None = None,
     config_path: pathlib.Path = EXPERIMENT_CONFIG,
     owner_path: pathlib.Path = OWNER_CONFIG,
@@ -227,9 +233,18 @@ def build_manifest(
 
     started_at / ended_at must be timezone-aware; wall_clock_s is their
     difference. llm_cache_hits is None until the orchestrator's LLM cache
-    reports a count; cost.cache_hits is then null (unknown). gpu_seconds is wall_clock_s * gpus: one vLLM server per array
-    task, and a task runs its cells one after another.
+    reports a count; cost.cache_hits is then null (unknown). gpu_seconds is
+    wall_clock_s * gpus * gpu_share. gpu_share is 1.0 when the cell had the
+    GPU to itself (one cell at a time). When several cells share one GPU
+    (scripts/run_sweep.py --cell-concurrency > 1) a cell's wall clock is not
+    its GPU cost: pass gpu_share=None and gpu_seconds is recorded as null
+    (unknown, never a misleading number); the task's real GPU time is in
+    runs/<id>/shard_summaries/.
     """
+    if gpu_share is not None and (isinstance(gpu_share, bool)
+                                  or not isinstance(gpu_share, (int, float))
+                                  or not 0 < gpu_share <= 1):
+        raise ManifestError(f"gpu_share must be in (0, 1] or None, got {gpu_share!r}")
     if started_at.tzinfo is None or ended_at.tzinfo is None:
         raise ManifestError("started_at and ended_at must be timezone-aware")
     wall_clock = (ended_at - started_at).total_seconds()
@@ -262,9 +277,10 @@ def build_manifest(
         "seed": cfg["experiment"]["seed"],
         "model": cfg["model"]["name"],
         "graph": graph_stats(graph),
-        "cost": cost_stats(results, llm_cache_hits, wall_clock * gpus),
+        "cost": cost_stats(results, llm_cache_hits,
+                           None if gpu_share is None else wall_clock * gpus * gpu_share),
         "latency": latency_stats(graph, results, wall_clock),
-        "reliability": reliability_stats(results, timeouts),
+        "reliability": reliability_stats(results, timeouts, failed_calls),
         "aggregation_stats": aggregation_stats,
         "started_at": started_at.isoformat(),
         "ended_at": ended_at.isoformat(),

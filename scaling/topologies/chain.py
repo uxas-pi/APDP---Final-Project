@@ -3,8 +3,11 @@ Chain topology (Uzayr): 0 -> 1 -> 2 -> ... -> n-1.
 
 Information flows along one path. Node 0 is the only source: it reads the
 paper with no peer input. Every later node receives exactly one artifact, its
-predecessor's, and refines it. Node n-1 is the single sink, and its prediction
-is the cell's answer.
+predecessor's, and refines it. Node n-1 is the single sink.
+
+The cell's answer is NOT the sink's prediction: it is the rule-based aggregate
+of every successful node's prediction, the same rule for every topology (team
+decision, 2026-12-09; done in orchestration/runner.py run_cell).
 
 This is the deepest regular topology: longest path n-1 edges, so its
 critical-path latency grows linearly with n while star's and tree's grow
@@ -51,7 +54,8 @@ def source(n: int) -> int:
 
 
 def sink(n: int) -> int:
-    """The node whose prediction is the cell's answer."""
+    """The only node with no outgoing edge. (Its prediction is one input to
+    the cell's aggregate, not the answer on its own.)"""
     return n - 1
 
 

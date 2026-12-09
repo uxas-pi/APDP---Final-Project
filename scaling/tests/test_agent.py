@@ -11,7 +11,7 @@ import pathlib
 import pytest
 
 from agents import prompt as P
-from agents.agent import AnchorAgent, Completion, UNSET_NODE_ID
+from agents.agent import AnchorAgent, Completion, TransientLLMError, UNSET_NODE_ID, is_transient
 from agents.schema import MAX_PARSE_RETRIES
 from core.types import Agent, NodeResult, SlotPrediction
 from tests.mocks import mock_context, mock_predictions
@@ -123,11 +123,112 @@ def test_a_valid_looking_reply_that_hit_the_limit_is_still_rejected():
     assert not r.ok and "cut off" in r.error
 
 
-def test_transport_failure_is_recorded_and_never_raised():
+class HTTPError(Exception):
+    """Shaped like openai.APIStatusError: carries an int status_code."""
+
+    def __init__(self, status_code):
+        super().__init__(f"HTTP {status_code}")
+        self.status_code = status_code
+
+
+def test_transport_failure_is_raised_for_the_orchestrator_to_retry():
     c = FakeClient(GOOD, raises=ConnectionError("server down"))
-    r = run(make(c))
+    with pytest.raises(TransientLLMError, match="llm_call_failed: ConnectionError"):
+        run(make(c))
+
+
+@pytest.mark.parametrize("exc", [ConnectionError("refused"), TimeoutError("slow"),
+                                 OSError("reset"), HTTPError(500), HTTPError(503),
+                                 HTTPError(429), HTTPError(408)])
+def test_transient_failures_are_classified_as_transient(exc):
+    assert is_transient(exc)
+    with pytest.raises(TransientLLMError):
+        run(make(FakeClient(GOOD, raises=exc)))
+
+
+@pytest.mark.parametrize("status", [400, 401, 404, 413, 422])
+def test_permanent_rejection_is_recorded_not_raised(status):
+    """e.g. a prompt longer than max-model-len: retrying would fail identically."""
+    assert not is_transient(HTTPError(status))
+    r = run(make(FakeClient(GOOD, raises=HTTPError(status))))
     assert not r.ok and r.prediction is None and r.llm_calls == 0
-    assert r.error.startswith("llm_call_failed: ConnectionError")
+    assert r.error.startswith("llm_request_rejected: HTTPError")
+
+
+# ----------------------------------------------- retry through the real runner
+
+def _runner_for(client, **cfg):
+    from orchestration.aggregate import Aggregator
+    from orchestration.runner import Runner, RunnerConfig
+    settings = dict(seed=10, max_retries=3, retry_backoff_s=0.0)
+    settings.update(cfg)
+    return Runner(make(client), Aggregator(), RunnerConfig(**settings))
+
+
+def _single_node(runner):
+    from core.types import Cell
+    from topologies.independent import BUILDER
+    return asyncio.run(runner.run_cell(BUILDER.build(1), mock_context(), Cell("independent", 1, "PMC1")))
+
+
+class BlipClient:
+    """Raises `exc` for the first `fails` calls, then answers."""
+
+    def __init__(self, fails, exc=None):
+        self.fails, self.calls = fails, 0
+        self.exc = exc or ConnectionError("server restarting")
+
+    async def complete(self, messages, **kw):
+        self.calls += 1
+        if self.calls <= self.fails:
+            raise self.exc
+        return Completion(GOOD, 100, 50, "stop")
+
+
+def test_one_blip_is_retried_by_the_runner_and_the_node_succeeds():
+    client = BlipClient(fails=1)
+    res = _single_node(_runner_for(client))
+    assert res.prediction is not None and res.node_results[0].ok
+    assert client.calls == 2
+
+
+def test_two_blips_within_three_attempts_still_succeed():
+    client = BlipClient(fails=2)
+    res = _single_node(_runner_for(client, max_retries=3))
+    assert res.node_results[0].ok and client.calls == 3
+
+
+def test_a_dead_server_fails_the_node_after_the_retry_budget_with_its_real_id():
+    client = BlipClient(fails=99)
+    res = _single_node(_runner_for(client, max_retries=3))
+    node = res.node_results[0]
+    assert not node.ok and res.prediction is None and client.calls == 3
+    assert node.node_id == 0 and "llm_call_failed" in node.error and "attempt 3" in node.error
+
+
+def test_a_permanent_rejection_is_not_retried():
+    client = BlipClient(fails=99, exc=HTTPError(400))
+    res = _single_node(_runner_for(client, max_retries=3))
+    assert not res.node_results[0].ok and client.calls == 1
+    assert res.node_results[0].error.startswith("llm_request_rejected")
+
+
+def test_retries_back_off_between_attempts():
+    import time
+    client = BlipClient(fails=2)
+    started = time.perf_counter()
+    res = _single_node(_runner_for(client, max_retries=3, retry_backoff_s=0.05))
+    elapsed = time.perf_counter() - started
+    assert res.node_results[0].ok
+    assert elapsed >= 0.05 + 0.10 - 0.01          # 0.05 s, then 0.10 s
+
+
+def test_no_backoff_after_the_last_attempt():
+    import time
+    client = BlipClient(fails=99)
+    started = time.perf_counter()
+    _single_node(_runner_for(client, max_retries=2, retry_backoff_s=0.2))
+    assert time.perf_counter() - started < 0.2 + 0.15   # one pause only, not two
 
 
 # ------------------------------------------------------------- peers / prompt

@@ -28,7 +28,8 @@ BASE = {
     "cost": {"llm_calls": 8, "prompt_tokens": 400, "completion_tokens": 200,
              "tool_calls": 0, "cache_hits": 0, "gpu_seconds": 10.0},
     "latency": {"wall_clock_s": 10.0, "critical_path_s": 7.0, "mean_node_s": 2.5, "p95_node_s": 4.0},
-    "reliability": {"node_failures": 0, "parse_retries": 0, "timeouts": 0, "tool_failures": 0},
+    "reliability": {"node_failures": 0, "parse_retries": 0, "timeouts": 0, "tool_failures": 0,
+                    "failed_calls": 0},
     "aggregation_stats": {"votes": {"increase": 4}},
     "started_at": "2026-12-08T12:00:00+00:00", "ended_at": "2026-12-08T12:00:10+00:00",
 }

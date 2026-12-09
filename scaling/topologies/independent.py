@@ -2,7 +2,7 @@
 Independent topology (Uzayr): n nodes, no edges. The control row.
 
 Every agent reads the paper alone, with no peer input, and the cell's answer
-is the aggregate of all n predictions. Comparing this against chain, star and
+is the aggregate of all n predictions, the same rule as every other topology. Comparing this against chain, star and
 tree separates "more samples" (independent) from "more collaboration" (the
 others), which is what the topology axis is for.
 

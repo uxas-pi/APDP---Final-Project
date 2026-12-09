@@ -30,7 +30,7 @@ def build(n: int) -> nx.DiGraph:
 
 def runner(agent, **overrides) -> Runner:
     settings = dict(seed=100, concurrency=32, max_rounds_per_edge=3,
-                    request_timeout_s=5.0, max_retries=2)
+                    request_timeout_s=5.0, max_retries=2, retry_backoff_s=0.0)
     settings.update(overrides)
     return Runner(agent, Aggregator(), RunnerConfig(**settings))
 
@@ -261,8 +261,9 @@ def test_n_128_completes_and_stays_linear():
 
     assert result.prediction is not None
     assert agent.call_count == n + (n - 1) * 2 * 3
-    # Linear, not quadratic: every call sees at most one peer artifact.
-    assert max(c.n_peer_artifacts for c in agent.calls) <= 1
+    # Linear, not quadratic: every call sees at most two peer artifacts (both
+    # sides of one edge), however large n gets.
+    assert max(c.n_peer_artifacts for c in agent.calls) <= 2
 
 
 # ------------------------------------------- the agent does not know its id
@@ -287,8 +288,11 @@ def test_failed_nodes_are_stamped_with_their_real_node_id(tmp_path):
 
     written = sorted(p.stem for p in (tmp_path / "nodes").glob("*.json"))
     assert "-1" not in written, "a failed node checkpointed under the unset id"
-    assert written == sorted(str(i) for i in range(n))
+    # Failed nodes are not checkpointed at all (tests/test_resume.py), so the
+    # id contract is checked on the in-memory results instead.
+    assert written == []
     assert sorted(result.by_node) == list(range(n))
+    assert all(r.node_id == i for i, r in result.by_node.items())
     assert sum(1 for r in result.node_results if not r.ok) == n
 
 

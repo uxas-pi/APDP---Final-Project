@@ -30,12 +30,16 @@ core/types.py                the integration contract
 agents/prompt.py             the agent's system + user prompt text
 agents/schema.py             response parsing and validation
 orchestration/aggregate.py   how n predictions become one
+orchestration/runner.py      what each agent sees on an edge, the cell's
+                             answer, checkpoints, retries and counts
 config/experiment.yaml       model, seed, temperature, caps
 ```
 
-That is five files. Everything else — logging, helpers, file organisation,
-your own plots, your own scratch layout — you write however you like. Those
-cannot reach the numbers.
+That is six files. `orchestration/runner.py` was added on 2026-12-09: it
+decides what crosses each edge and what the cell's answer is, so two different
+copies would give different numbers under the same prompt. Everything else —
+logging, helpers, file organisation, your own plots, your own scratch layout —
+you write however you like. Those cannot reach the numbers.
 
 ### Owned individually
 

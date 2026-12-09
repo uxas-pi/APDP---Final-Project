@@ -29,8 +29,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from core.types import Cell  # noqa: E402
+from agents.loader import CONTEXT_DIR as DEFAULT_CONTEXT  # noqa: E402
 
-DEFAULT_CONTEXT = ROOT.parent / "dataset" / "context"
+#: The corpus size. A cell list over fewer papers than this, without
+#: --papers, means the 36 restricted-licence papers were never rebuilt, and
+#: every manifest's dataset_sha256 will disagree with your teammates'.
+CORPUS_SIZE = 97
 
 
 def load_config(path: pathlib.Path) -> dict:
@@ -58,6 +62,7 @@ def main() -> int:
     parser.add_argument("--runs-root", required=True)
     parser.add_argument("--config", default="config/experiment.yaml")
     parser.add_argument("--context-dir", default=str(DEFAULT_CONTEXT))
+    parser.add_argument("--owner-config", default=str(ROOT / "config" / "owner.yaml"))
     parser.add_argument("--topologies", default=None,
                         help="comma separated; default is your own from owner.yaml")
     parser.add_argument("--papers", type=int, default=None,
@@ -73,11 +78,16 @@ def main() -> int:
     if args.topologies:
         topologies = [t.strip() for t in args.topologies.split(",") if t.strip()]
     else:
-        owner = load_config(ROOT / "config" / "owner.yaml")
+        owner = load_config(pathlib.Path(args.owner_config))
         topologies = [owner["topology"], *(owner.get("extra_rows") or [])]
 
     counts = sorted(int(n) for n in sweep.get("agent_counts", [1, 4, 16, 64, 128]))
     papers = paper_ids(pathlib.Path(args.context_dir), args.papers)
+    available = len(paper_ids(pathlib.Path(args.context_dir), None))
+    if args.papers is None and available != CORPUS_SIZE:
+        print(f"WARNING: {available} context files in {args.context_dir}, expected "
+              f"{CORPUS_SIZE}. Rebuild the 36 restricted-licence papers first, or "
+              f"dataset_sha256 will not match your teammates'.", file=sys.stderr)
 
     cells: list[Cell] = []
     for n in counts:

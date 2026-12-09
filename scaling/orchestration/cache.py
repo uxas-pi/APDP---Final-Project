@@ -19,12 +19,34 @@ one and hands it over; see agents/agent.py (Uzayr).
 
 from __future__ import annotations
 
+import contextlib
+import contextvars
 import hashlib
 import json
 import os
 import pathlib
 import tempfile
 import threading
+
+# Per-cell hit counter. The cache object is shared by every cell a process
+# runs - one after another, and since fix 5 many at once - so its own .hits is
+# a running total, not a cell's count. Runner.run_cell opens a counter with
+# count_cell_hits(); asyncio copies the context into every task the cell
+# starts, so each hit lands on the counter of the cell that made the call.
+_CELL_HITS: contextvars.ContextVar[list[int] | None] = contextvars.ContextVar(
+    "cell_llm_cache_hits", default=None)
+
+
+@contextlib.contextmanager
+def count_cell_hits():
+    """Count the LLM cache hits made inside this block: `with count_cell_hits()
+    as hits: ...; hits[0]`. Nested or concurrent blocks count separately."""
+    counter = [0]
+    token = _CELL_HITS.set(counter)
+    try:
+        yield counter
+    finally:
+        _CELL_HITS.reset(token)
 
 
 def prompt_hash(prompt: str) -> str:
@@ -124,9 +146,15 @@ class CachedClient:
 
     @property
     def hits(self) -> int:
-        """LLM calls served from cache. metrics.manifest wants this as
-        llm_cache_hits, counted separately from tool-cache hits."""
+        """LLM calls served from cache, in TOTAL for this process. Not a
+        per-cell number: for that, see count_cell_hits()."""
         return self._cache.hits
+
+    @property
+    def enabled(self) -> bool:
+        """False when the cache is switched off (no --cache-dir), so a cell
+        reports its hits as unmeasured (null) rather than as a measured 0."""
+        return self._cache.enabled
 
     async def complete(self, messages: list[dict], *, model: str, temperature: float,
                        top_p: float, max_tokens: int, seed: int):
@@ -139,6 +167,9 @@ class CachedClient:
 
         hit = self._cache.get(key)
         if hit is not None:
+            counter = _CELL_HITS.get()
+            if counter is not None:
+                counter[0] += 1
             return _as_completion(hit)
 
         result = await self._client.complete(

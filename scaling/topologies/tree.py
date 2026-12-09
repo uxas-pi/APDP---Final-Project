@@ -3,9 +3,15 @@ Tree topology (Banu): a balanced binary in-tree.
 
 Information flows UP. Leaves are source agents that read the paper with no
 peer input; every internal agent receives its two children's artifacts; the
-root is the single sink, whose prediction is the cell's answer. Each internal
-node has in-degree 2 (one may have 1), so this topology exercises convergent
-aggregation at every level, with log2(n) levels.
+root is the single sink. Each internal node has in-degree 2 (one may have 1),
+so this topology exercises convergent aggregation at every level, with log2(n)
+levels.
+
+The cell's answer is NOT the root's prediction: it is the rule-based aggregate
+of every successful node's prediction, the same rule for every topology (team
+decision, 2026-12-09; done in orchestration/runner.py run_cell). Accepted with
+it: at each convergent node the aggregator keeps one branch's free text, so
+the root's own free text descends from only part of the leaves.
 
 Shape: the complete binary tree on n nodes, i.e. heap order. In heap order the
 root is position 0 and the children of position h are 2h+1 and 2h+2, which
@@ -59,7 +65,8 @@ def _node(heap_pos: int, n: int) -> int:
 
 
 def root(n: int) -> int:
-    """The sink: the node whose prediction is the cell's answer."""
+    """The sink: the only node with no outgoing edge. (Its prediction is one
+    input to the cell's aggregate, not the answer on its own.)"""
     return n - 1
 
 
