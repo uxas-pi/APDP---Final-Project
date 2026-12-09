@@ -37,6 +37,7 @@ import os
 import pathlib
 import tempfile
 import time
+from datetime import datetime, timezone
 
 import networkx as nx
 
@@ -75,20 +76,54 @@ class RunnerConfig:
 
 @dataclasses.dataclass
 class CellResult:
-    """Everything one cell produced. Banu's manifest writer consumes this."""
+    """Everything one cell produced: raw material only.
+
+    Deliberately carries no cost / latency / reliability / graph dictionaries.
+    metrics.manifest computes all of those from node_results and the graph,
+    and it is the authority for what lands in manifest.json. A second copy
+    here would mean two implementations of one published number - which is
+    exactly what happened with critical_path_s, where this module summed
+    per-layer wall times while the manifest summed the slowest dependent
+    chain. One source, no divergence.
+
+    Everything build_manifest needs, and nothing it derives itself:
+
+        build_manifest(cell=r.cell, graph=r.graph,
+                       node_results=r.node_results,
+                       aggregation_stats=r.aggregation_stats,
+                       started_at=r.started_at, ended_at=r.ended_at,
+                       context_dir=..., llm_cache_hits=r.llm_cache_hits,
+                       timeouts=r.timeouts)
+    """
 
     cell: Cell
     prediction: SlotPrediction | None
     aggregation_stats: dict
-    node_results: dict[int, NodeResult]
-    graph: dict
-    cost: dict
-    latency: dict
-    reliability: dict
+    #: Sorted by node id. A list, because build_manifest takes a list, and
+    #: because the order must be deterministic for the aggregator tie-break.
+    node_results: list[NodeResult]
+    #: The graph object itself, not a metrics dict: build_manifest walks it.
+    graph: nx.DiGraph
+    #: Timezone-aware, taken around the run. build_manifest rejects naive
+    #: datetimes, and taking them here stops a caller passing local time.
+    started_at: datetime
+    ended_at: datetime
+    #: Counts only the orchestrator can know.
+    timeouts: int = 0
+    #: None means NOT MEASURED - no cache was wired - which metrics.manifest
+    #: records as null. Reporting 0 instead would read as a measured
+    #: zero-hit rate, which is a different and wrong claim.
+    llm_cache_hits: int | None = None
+    resumed_from_checkpoint: int = 0
 
     @property
     def ok(self) -> bool:
         return self.prediction is not None
+
+    @property
+    def by_node(self) -> dict[int, NodeResult]:
+        """Lookup view, for callers that want a node by id."""
+        return {r.node_id: r for r in self.node_results}
 
 
 # ---------------------------------------------------------------- graph stats
@@ -205,11 +240,21 @@ class Runner:
         config: RunnerConfig,
         *,
         stop_on_convergence: bool = False,
+        cache=None,
     ) -> None:
         self.agent = agent
         self.aggregator = aggregator
         self.config = config
         self.stop_on_convergence = stop_on_convergence
+        #: An orchestration.cache.CachedClient (or anything with .hits), so
+        #: the cell can report llm_cache_hits. The wrapping happens where the
+        #: agent is constructed; the runner only reads the counter.
+        self.cache = cache
+        #: Bounds concurrent MODEL CALLS, not nodes. A convergent node runs
+        #: its incoming exchanges in parallel, so a per-node permit would let
+        #: one hub fire hundreds of simultaneous requests while holding a
+        #: single slot - an out-of-memory on a 24 GB card, not a slowdown.
+        self._slots: asyncio.Semaphore | None = None
 
     # -- seeds ---------------------------------------------------------------
 
@@ -244,10 +289,14 @@ class Runner:
         for attempt in range(1, max(self.config.max_retries, 1) + 1):
             started = time.perf_counter()
             try:
-                result = await asyncio.wait_for(
-                    self.agent.run(context, seed, peer_artifacts),
-                    timeout=self.config.request_timeout_s,
-                )
+                # One permit per call. This is the only place requests are
+                # made, so holding the semaphore here is what actually caps
+                # load on the model server.
+                async with self._slots:
+                    result = await asyncio.wait_for(
+                        self.agent.run(context, seed, peer_artifacts),
+                        timeout=self.config.request_timeout_s,
+                    )
                 return dataclasses.replace(result, node_id=node_id)
             except asyncio.TimeoutError:
                 last_error = f"timeout after {self.config.request_timeout_s}s (attempt {attempt})"
@@ -332,21 +381,38 @@ class Runner:
         context: PaperContext,
         done: dict[int, NodeResult],
     ) -> NodeResult:
-        """Baseline call, then one exchange per incoming edge."""
+        """Baseline call, then one exchange per incoming edge, in parallel.
+
+        The exchanges are independent: each starts from this node's own
+        baseline prediction and they are only combined at the end. Running
+        them serially made a convergent node the bottleneck of the whole
+        cell - an inward star at n=64 took 14.7s against 0.62s for an
+        outward one, for the identical 442 calls, because the hub made ~378
+        calls back to back while 63 spokes idled. Concurrency is bounded by
+        the per-call semaphore, not by this gather.
+        """
+        node_started = time.perf_counter()
         baseline = await self._call(node, context, ())
         if baseline.prediction is None:
-            return baseline
+            return dataclasses.replace(
+                baseline, latency_ms=(time.perf_counter() - node_started) * 1000
+            )
 
         calls: list[NodeResult] = [baseline]
         current = baseline.prediction
         per_edge: list[SlotPrediction] = []
 
-        for upstream, artifact in self._peer_inputs(node, graph, done):
-            refined, exchange_calls = await self._exchange(
-                upstream, node, artifact, current, context
-            )
-            calls.extend(exchange_calls)
-            per_edge.append(refined)
+        peers = self._peer_inputs(node, graph, done)
+        if peers:
+            # gather preserves input order, so per_edge keeps the in-degree
+            # then node-id ordering the aggregator's tie-break assumes.
+            exchanges = await asyncio.gather(*(
+                self._exchange(upstream, node, artifact, current, context)
+                for upstream, artifact in peers
+            ))
+            for refined, exchange_calls in exchanges:
+                calls.extend(exchange_calls)
+                per_edge.append(refined)
 
         if len(per_edge) == 1:
             final = per_edge[0]
@@ -363,7 +429,16 @@ class Runner:
             llm_calls=sum(c.llm_calls for c in calls),
             prompt_tokens=sum(c.prompt_tokens for c in calls),
             completion_tokens=sum(c.completion_tokens for c in calls),
-            latency_ms=sum(c.latency_ms for c in calls),
+            # The node's own elapsed time, NOT the sum of its calls. Once the
+            # exchanges run concurrently the sum overstates how long the node
+            # really took, and metrics.manifest.critical_path_s adds these up
+            # along the slowest chain - so a sum here would inflate the
+            # published orchestration-overhead ratio.
+            #
+            # Note the two readings of this field: for a single agent call it
+            # is that call's duration; for a composite node it is wall time
+            # across all of them.
+            latency_ms=(time.perf_counter() - node_started) * 1000,
             parse_retries=sum(c.parse_retries for c in calls),
             tool_calls=[t for c in calls for t in c.tool_calls],
             error=None,
@@ -378,26 +453,25 @@ class Runner:
         context: PaperContext,
         done: dict[int, NodeResult],
         nodes_dir: pathlib.Path | None,
-        semaphore: asyncio.Semaphore,
     ) -> None:
         """Run one topological generation concurrently.
 
         Nodes at the same depth have no dependency on each other, so they all
-        start together, bounded only by the concurrency semaphore. This is
-        what keeps n=128 from taking 128 times as long as n=1.
+        start together. Load is capped in _call, one permit per model call,
+        not here: a node may itself issue many concurrent calls, so a
+        per-node permit would not bound anything.
         """
 
-        async def guarded(node: int) -> NodeResult:
-            async with semaphore:
-                result = await self._run_node(node, graph, context, done)
-                if nodes_dir is not None and self.config.checkpoint_every_node:
-                    self._save_node(nodes_dir, result)
-                return result
+        async def one(node: int) -> NodeResult:
+            result = await self._run_node(node, graph, context, done)
+            if nodes_dir is not None and self.config.checkpoint_every_node:
+                self._save_node(nodes_dir, result)
+            return result
 
         pending = [node for node in layer if node not in done]
         if pending:
             for node, result in zip(
-                pending, await asyncio.gather(*(guarded(n) for n in pending))
+                pending, await asyncio.gather(*(one(n) for n in pending))
             ):
                 done[node] = result
 
@@ -438,15 +512,14 @@ class Runner:
         done = self.load_checkpoints(nodes_dir) if nodes_dir is not None else {}
         resumed = len(done)
 
-        semaphore = asyncio.Semaphore(self.config.concurrency)
-        started = time.perf_counter()
+        # One permit per model call, created here so it is bound to this
+        # event loop rather than shared across asyncio.run() calls.
+        self._slots = asyncio.Semaphore(self.config.concurrency)
 
+        started_at = datetime.now(timezone.utc)
         for layer in nx.topological_generations(graph):
-            await self._run_layer(
-                sorted(layer), graph, context, done, nodes_dir, semaphore
-            )
-
-        wall_clock_s = time.perf_counter() - started
+            await self._run_layer(sorted(layer), graph, context, done, nodes_dir)
+        ended_at = datetime.now(timezone.utc)
 
         ordered = [done[node] for node in sorted(done)]
         succeeded = [r for r in ordered if r.ok]
@@ -460,36 +533,15 @@ class Runner:
         else:
             prediction, aggregation_stats = None, {"n_agents": 0, "reason": "all nodes failed"}
 
-        node_seconds = [r.latency_ms / 1000 for r in ordered] or [0.0]
-        node_seconds.sort()
-
         return CellResult(
             cell=cell,
             prediction=prediction,
             aggregation_stats=aggregation_stats,
-            node_results=done,
-            graph=graph_metrics(graph),
-            cost={
-                "llm_calls": sum(r.llm_calls for r in ordered),
-                "prompt_tokens": sum(r.prompt_tokens for r in ordered),
-                "completion_tokens": sum(r.completion_tokens for r in ordered),
-                "tool_calls": sum(len(r.tool_calls) for r in ordered),
-                "cache_hits": sum(1 for r in ordered for t in r.tool_calls if t.cached),
-                "gpu_seconds": None,  # filled by the sbatch wrapper, not here
-            },
-            latency={
-                "wall_clock_s": wall_clock_s,
-                "critical_path_s": critical_path_s(
-                    graph, {r.node_id: r.latency_ms / 1000 for r in ordered}
-                ),
-                "mean_node_s": sum(node_seconds) / len(node_seconds),
-                "p95_node_s": node_seconds[min(int(0.95 * len(node_seconds)), len(node_seconds) - 1)],
-            },
-            reliability={
-                "node_failures": sum(1 for r in ordered if not r.ok),
-                "parse_retries": sum(r.parse_retries for r in ordered),
-                "timeouts": sum(1 for r in ordered if r.error and "timeout" in r.error),
-                "tool_failures": sum(1 for r in ordered for t in r.tool_calls if not t.ok),
-                "resumed_from_checkpoint": resumed,
-            },
+            node_results=ordered,
+            graph=graph,
+            started_at=started_at,
+            ended_at=ended_at,
+            timeouts=sum(1 for r in ordered if r.error and "timeout" in r.error),
+            llm_cache_hits=getattr(self.cache, "hits", None) if self.cache else None,
+            resumed_from_checkpoint=resumed,
         )

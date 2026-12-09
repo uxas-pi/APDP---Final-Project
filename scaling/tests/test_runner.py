@@ -129,7 +129,7 @@ def test_resume_skips_completed_nodes_and_costs_nothing(tmp_path):
     result = run(runner(second).run_cell(build(n), mock_context(), cell(n), tmp_path))
 
     assert second.call_count == 0, "a fully checkpointed cell must make no calls"
-    assert result.reliability["resumed_from_checkpoint"] == n
+    assert result.resumed_from_checkpoint == n
     assert result.prediction is not None
 
 
@@ -169,7 +169,7 @@ def test_one_dead_node_does_not_kill_the_cell():
     agent = MockAgent(fail_on_nodes={100 + 3})
     result = run(runner(agent).run_cell(build(n), mock_context(), cell(n)))
     assert result.prediction is not None
-    assert result.reliability["node_failures"] == 1
+    assert sum(1 for r in result.node_results if not r.ok) == 1
 
 
 def test_a_cell_where_every_node_fails_reports_failure():
@@ -185,23 +185,53 @@ def test_a_hanging_agent_times_out_rather_than_stalling_the_job():
     agent = MockAgent(delay_s=5.0)
     result = run(runner(agent, request_timeout_s=0.05, max_retries=1)
                  .run_cell(build(n), mock_context(), cell(n)))
-    assert result.reliability["timeouts"] > 0
+    assert result.timeouts > 0
 
 
 # ---------------------------------------------------------------- metrics
 
-def test_manifest_metrics_are_populated():
+def test_cell_result_hands_over_cleanly_to_the_manifest(tmp_path):
+    """The seam between the runner and metrics/manifest.py.
+
+    CellResult carries raw material only; the manifest derives every number
+    that reaches manifest.json. This asserts the handover works, rather than
+    re-checking figures the manifest owns - duplicating them here is what
+    produced two different critical_path_s definitions in the first place.
+    """
     n = 8
     result = run(runner(MockAgent()).run_cell(build(n), mock_context(), cell(n)))
 
-    assert result.graph == graph_metrics(build(n))
-    assert result.graph["nodes"] == n
-    assert result.graph["edges"] == n - 1
-    assert result.cost["llm_calls"] > 0
-    assert result.latency["wall_clock_s"] > 0
-    assert result.latency["critical_path_s"] >= 0
-    assert set(result.reliability) >= {"node_failures", "parse_retries", "timeouts",
-                                       "tool_failures"}
+    from metrics.manifest import build_manifest, validate_manifest
+
+    context_dir = tmp_path / "context"
+    context_dir.mkdir()
+    (context_dir / "PMC_MOCK.json").write_text("{}", encoding="utf-8")
+
+    # owner.yaml is gitignored, so a fresh clone has none. Supplying one keeps
+    # this test independent of whoever is running it.
+    owner_path = tmp_path / "owner.yaml"
+    owner_path.write_text("owner: vrishab\ntopology: star\nextra_rows: []\n",
+                          encoding="utf-8")
+
+    manifest = build_manifest(
+        owner_path=owner_path,
+        cell=result.cell,
+        graph=result.graph,
+        node_results=result.node_results,
+        aggregation_stats=result.aggregation_stats,
+        started_at=result.started_at,
+        ended_at=result.ended_at,
+        context_dir=context_dir,
+        llm_cache_hits=result.llm_cache_hits,
+        timeouts=result.timeouts,
+    )
+    validate_manifest(manifest)
+
+    assert manifest["graph"]["nodes"] == n
+    assert manifest["graph"]["edges"] == n - 1
+    assert manifest["cost"]["llm_calls"] > 0
+    assert manifest["latency"]["wall_clock_s"] >= 0
+    assert manifest["latency"]["critical_path_s"] >= 0
 
 
 def test_aggregation_stats_reach_the_result():
@@ -216,7 +246,7 @@ def test_n_equals_one_is_a_single_call_and_no_aggregation_effect():
     result = run(runner(agent).run_cell(build(1), mock_context(), cell(1)))
     assert agent.call_count == 1
     assert result.prediction is not None
-    assert result.graph["edges"] == 0
+    assert result.graph.number_of_edges() == 0
 
 
 # ------------------------------------------------------------------- scale
@@ -258,8 +288,8 @@ def test_failed_nodes_are_stamped_with_their_real_node_id(tmp_path):
     written = sorted(p.stem for p in (tmp_path / "nodes").glob("*.json"))
     assert "-1" not in written, "a failed node checkpointed under the unset id"
     assert written == sorted(str(i) for i in range(n))
-    assert sorted(result.node_results) == list(range(n))
-    assert result.reliability["node_failures"] == n
+    assert sorted(result.by_node) == list(range(n))
+    assert sum(1 for r in result.node_results if not r.ok) == n
 
 
 def test_critical_path_matches_the_manifest_definition():

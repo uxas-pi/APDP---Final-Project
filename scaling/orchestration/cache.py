@@ -101,3 +101,69 @@ class LLMCache:
             "misses": self.misses,
             "hit_rate": (self.hits / total) if total else 0.0,
         }
+
+
+class CachedClient:
+    """Wraps an agents.agent.LLMClient so its completions are cached.
+
+    agents/agent.py states that node-level retry and the
+    (model, prompt_hash, temperature, seed) cache "belong to the orchestrator,
+    which wraps the client it hands this agent". This is that wrapper: the
+    agent is unchanged and unaware it is being cached.
+
+    Duck-typed against the LLMClient protocol rather than importing it, so
+    orchestration does not take a dependency on agents. The shape must match:
+
+        async def complete(messages, *, model, temperature, top_p,
+                           max_tokens, seed) -> Completion
+    """
+
+    def __init__(self, client, cache: LLMCache) -> None:
+        self._client = client
+        self._cache = cache
+
+    @property
+    def hits(self) -> int:
+        """LLM calls served from cache. metrics.manifest wants this as
+        llm_cache_hits, counted separately from tool-cache hits."""
+        return self._cache.hits
+
+    async def complete(self, messages: list[dict], *, model: str, temperature: float,
+                       top_p: float, max_tokens: int, seed: int):
+        # Key on the whole message list. Keying on the user turn alone would
+        # collide across prompt revisions and silently serve answers produced
+        # by a previous version of agents/prompt.py.
+        prompt = json.dumps(messages, sort_keys=True, ensure_ascii=False)
+        key = self._cache.key(model=model, prompt=prompt,
+                              temperature=temperature, seed=seed)
+
+        hit = self._cache.get(key)
+        if hit is not None:
+            return _as_completion(hit)
+
+        result = await self._client.complete(
+            messages, model=model, temperature=temperature, top_p=top_p,
+            max_tokens=max_tokens, seed=seed)
+        self._cache.put(key, {
+            "text": result.text,
+            "prompt_tokens": result.prompt_tokens,
+            "completion_tokens": result.completion_tokens,
+            "finish_reason": result.finish_reason,
+        })
+        return result
+
+
+def _as_completion(payload: dict):
+    """Rebuild the agent's Completion from a cached payload.
+
+    Imported locally so that importing orchestration.cache does not pull in
+    agents, and so a cached reply is the same type as a fresh one.
+    """
+    from agents.agent import Completion
+
+    return Completion(
+        text=payload["text"],
+        prompt_tokens=payload.get("prompt_tokens", 0),
+        completion_tokens=payload.get("completion_tokens", 0),
+        finish_reason=payload.get("finish_reason"),
+    )
