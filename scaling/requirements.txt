@@ -1,33 +1,36 @@
-# Pinned. The venv is built from this once on a login node; jobs never
-# pip install. Version drift mid-sweep breaks reproducibility.
+# Pinned. The venv is built from this once; jobs never pip install. Version
+# drift mid-sweep breaks reproducibility.
 #
-# Pinned 2026-12-09 for the cluster's python/3.13.5 module, from PyPI metadata.
+# Pinned 2026-12-09 for the Explorer cluster: python/3.13.5, and GPU driver
+# 570.86.15, which supports CUDA up to 12.8 (nvidia-smi on an H200 node).
 # After the first provisioning, freeze the full environment
 #     pip freeze > requirements.lock
-# commit it, and have everyone install from the lock, so transitive packages
-# (mistral_common, flashinfer, nvidia-*) are identical for all three of us too.
+# commit it, and have everyone install from the lock, so the transitive
+# packages are identical for all three of us too.
 
 # Model server: the agent (Mistral-Small-3.2-24B) and the judge (Gemma-3-27B).
-# 0.34.0 rather than 0.35.0: 0.35.0 was released on 2026-12-08, the day before
-# these pins. Both accept Python >=3.11,<3.15 and ship cp38-abi3 wheels.
-vllm==0.34.0
+#
+# WHY NOT A NEWER vLLM: every vLLM from 0.20 on pins a torch whose PyPI build
+# is CUDA 13, which needs driver >= 580. This cluster's driver is 570 (CUDA
+# 12.8), so those cannot run here. 0.19.1 (2026-04-18) is the newest release
+# whose PyPI build is CUDA 12.8, an exact match. It accepts Python 3.10-3.13,
+# supports both models (Mistral-Small-3.2 since 0.9.1, Gemma-3 since 0.8), and
+# has every server flag our job scripts pass (checked in its source).
+vllm==0.19.1
 
-# Exactly what vllm 0.34.0 requires. Its default build is CUDA 13
-# (nvidia-*-cu13), so the GPU driver must support CUDA 13: nvidia-smi on a
-# compute node must report "CUDA Version: 13.x" or higher.
-torch==2.14.0
+# Exactly what vllm 0.19.1 requires. Its PyPI build ships CUDA runtime 12.8.90.
+torch==2.10.0
 
-# vllm 0.34.0 allows >=5.16.1,<5.23.0; this is the newest in that range.
-transformers==5.22.2
-
-# Provides the `hf` download command used by scripts/provision_cluster.sh.
-# vllm 0.34.0 requires >=2.0.0.
-huggingface-hub==2.6.0
+# vllm 0.19.1 accepts transformers >=4.56.0 except 5.0-5.5.0. These three are
+# the versions that were current when 0.19.1 was released, rather than eight
+# months newer than anything 0.19.1 was tested with.
+transformers==5.5.4
+mistral-common==1.11.0
+huggingface-hub==1.11.0       # also provides the `hf` command used by provisioning
 
 # Client for vLLM's OpenAI-compatible server (agents/agent.py, scoring/judge.py).
-# The last 2.x. vllm needs >=2.25.0. openai 3.x (from 2026-08) is a new major
-# version whose API has not been checked against our calls, so it is not used.
-openai==2.54.0
+# vllm 0.19.1 needs >=2.0.0; this is the 2.x current at its release.
+openai==2.32.0
 
 # Graphs (topologies, runner, manifest). 3.7 requires Python >=3.12.
 networkx==3.7

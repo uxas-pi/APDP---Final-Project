@@ -13,9 +13,10 @@ Run it ON THE CLUSTER (a login node), from ~/glp1r-scaling. It reads
 
 and writes
 
+    scripts/filled/provision.sbatch     sbatch scripts/filled/provision.sbatch
+    scripts/filled/provision_cluster.sh (run by provision.sbatch, on a compute node)
     scripts/filled/sweep.sbatch         sbatch scripts/filled/sweep.sbatch
     scripts/filled/judge.sbatch         sbatch scripts/filled/judge.sbatch
-    scripts/filled/provision_cluster.sh bash   scripts/filled/provision_cluster.sh
 
 scripts/filled/ is gitignored. The templates in scripts/slurm/ and scripts/
 keep their <PLACEHOLDERS> and are the only versions in the repo, so the three
@@ -42,6 +43,7 @@ OUT_DIR = ROOT / "scripts" / "filled"
 TEMPLATES = {
     "sweep.sbatch": ROOT / "scripts" / "slurm" / "sweep.sbatch",
     "judge.sbatch": ROOT / "scripts" / "slurm" / "judge.sbatch",
+    "provision.sbatch": ROOT / "scripts" / "slurm" / "provision.sbatch",
     "provision_cluster.sh": ROOT / "scripts" / "provision_cluster.sh",
 }
 PLACEHOLDER = re.compile(r"<([A-Z_]+)>")
@@ -56,7 +58,9 @@ class FillError(ValueError):
 
 def _load(path: pathlib.Path) -> dict:
     if not path.is_file():
-        raise FillError(f"{path} not found")
+        hint = (" -- copy config/owner.example.yaml to config/owner.yaml and fill in "
+                "your own values" if path.name == "owner.yaml" else "")
+        raise FillError(f"{path} not found{hint}")
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
@@ -83,6 +87,8 @@ def values(owner: dict, experiment: dict) -> tuple[dict[str, str], dict[str, str
     v["HOME_ROOT"] = "$HOME/" + _safe("cluster.home_root", home[2:]) if home.startswith("~/") \
         else _safe("cluster.home_root", home)
     v["PARTITION"] = _safe("cluster.partition", c.get("partition", ""))
+    # Provisioning needs no GPU and must not run on a login node.
+    v["CPU_PARTITION"] = _safe("cluster.cpu_partition", c.get("cpu_partition", ""))
     v["PYTHON_MODULE"] = _safe("cluster.python_module", c.get("python_module", ""))
     v["CUDA_MODULE"] = _safe("cluster.cuda_module", c.get("cuda_module", ""))
 

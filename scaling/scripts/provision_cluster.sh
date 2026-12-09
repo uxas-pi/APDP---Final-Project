@@ -1,12 +1,14 @@
 #!/bin/bash
 # Build the cluster's scratch environment from nothing.
 #
-# RUN THIS ON A LOGIN NODE. Jobs never download anything; this is where the
-# venv and the model weights come from.
+# RUN THIS ON A COMPUTE NODE, through scripts/filled/provision.sbatch. NOT on
+# a login node: the Explorer login nodes forbid heavy work, and this installs
+# ~170 packages and downloads ~100 GB. Sweep jobs never download anything;
+# this is where the venv and the model weights come from.
 #
 # THIS IS A TEMPLATE. Do not run it directly. From ~/glp1r-scaling:
 #     python3 scripts/fill_cluster_scripts.py
-#     bash scripts/filled/provision_cluster.sh
+#     sbatch scripts/filled/provision.sbatch
 # The filler writes your scratch path and modules in from config/owner.yaml.
 #
 # Run once at the start, and again after any scratch purge. Idempotent: the
@@ -14,8 +16,8 @@
 # About 30-60 minutes the first time, mostly the ~100 GB of weights.
 #
 # The judge (Gemma) is a GATED repo: accept its licence on huggingface.co and
-# log in first (`hf auth login`, after the venv exists). The agent (Mistral)
-# is not gated, so its download goes first.
+# log in (`hf auth login`, a light command, fine on a login node once the venv
+# exists). The agent (Mistral) is not gated, so its download goes first.
 #
 # Nothing it builds is precious. If scratch is purged, run it again.
 
@@ -55,13 +57,33 @@ module purge
 module load "$PYTHON_MODULE" "$CUDA_MODULE"
 
 # ---------------------------------------------------------------- 1. venv
-if [ -d "$SCRATCH_ROOT/venv" ]; then
-    echo "[1/4] venv exists, kept"
+# A venv counts as built only when its marker file exists, written as the very
+# last step of a successful install. A job killed mid-install (time limit,
+# node failure) leaves a venv WITHOUT the marker, and the next run rebuilds it
+# instead of keeping a half-installed environment.
+VENV="$SCRATCH_ROOT/venv"
+DONE="$VENV/.provisioned"
+venv_works() {
+    "$VENV/bin/python" -c "import vllm, torch, openai, yaml, networkx, mistral_common" > /dev/null 2>&1 \
+        && "$VENV/bin/python" -m pip check > /dev/null 2>&1
+}
+
+if [ -f "$DONE" ]; then
+    echo "[1/4] venv complete (built $(cat "$DONE")), kept"
+elif [ -d "$VENV" ] && venv_works; then
+    # Built by an earlier version of this script, which wrote no marker, and
+    # every key import works with no missing dependencies: keep it.
+    echo "[1/4] venv exists, imports work and pip check passes; marking it complete"
+    date -u +%Y-%m-%dT%H:%M:%SZ > "$DONE"
 else
+    if [ -d "$VENV" ]; then
+        echo "[1/4] found an INCOMPLETE venv (an earlier install was interrupted); rebuilding it"
+        rm -rf "$VENV"
+    fi
     echo "[1/4] creating venv with $(python --version)"
-    python -m venv "$SCRATCH_ROOT/venv"
+    python -m venv "$VENV"
     # shellcheck disable=SC1091
-    source "$SCRATCH_ROOT/venv/bin/activate"
+    source "$VENV/bin/activate"
     pip install --upgrade pip wheel
     if [ -f "$HOME_ROOT/requirements.lock" ]; then
         # A teammate already provisioned: install their exact environment.
@@ -71,13 +93,14 @@ else
         echo "[1/4] installing pinned requirements.txt (the slow part)"
         pip install -r "$HOME_ROOT/requirements.txt"
         pip freeze --exclude-editable > "$HOME_ROOT/requirements.lock"
-        echo "[1/4] wrote $HOME_ROOT/requirements.lock -- commit it, so the others install exactly this"
+        echo "[1/4] wrote $HOME_ROOT/requirements.lock -- copy it to your laptop and commit it, so the others install exactly this"
     fi
     deactivate
+    date -u +%Y-%m-%dT%H:%M:%SZ > "$DONE"      # LAST: marks the install complete
 fi
 
 # shellcheck disable=SC1091
-source "$SCRATCH_ROOT/venv/bin/activate"
+source "$VENV/bin/activate"
 
 # ---------------------------------------------------------------- 2. imports
 echo "[2/4] checking the environment"
@@ -120,8 +143,11 @@ if ! logged_in; then
 STOP: not logged in to Hugging Face, and the judge repo is gated.
   1. Accept the licence at https://huggingface.co/$JUDGE_REPO (signed in).
   2. Create a READ token at https://huggingface.co/settings/tokens
-  3. Run, with this venv active:  hf auth login     (paste the token when asked)
-  4. Run this script again. The agent download above is kept.
+  3. On a LOGIN node (logging in is light work), run these three lines:
+       source $SCRATCH_ROOT/venv/bin/activate
+       export HF_HOME=$SCRATCH_ROOT/hf_cache
+       hf auth login            (paste the token when asked; answer n to git credentials)
+  4. Resubmit the provisioning job. The venv and agent download are kept.
 MSG
     exit 1
 fi

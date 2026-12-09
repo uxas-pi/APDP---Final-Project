@@ -197,11 +197,18 @@ if warnings:
         print(f"  - {w}")
 # --delete makes the cluster an exact mirror of this folder, so anything that
 # exists ONLY on the cluster must be kept out of it or it is wiped on every
-# sync: job logs (excluded), dataset/ (excluded: context is synced separately
-# and the answer key must never be uploaded here), and requirements.lock,
-# which provisioning writes on the cluster. The lock is PROTECTED rather than
-# excluded: never deleted there, but still uploaded once it is committed and
-# present here, so a teammate's provisioning installs from the team's lock.
+# sync:
+#   dataset/           excluded: context is synced separately, and the answer
+#                      key must never be uploaded here
+#   logs/              the FOLDER is sent and protected, its contents excluded:
+#                      SLURM does not create the folder a job's log goes to,
+#                      and a job without it dies with no log at all, so it must
+#                      exist on the cluster; the job logs in it are never
+#                      overwritten or deleted by a sync
+#   requirements.lock  protected, not excluded: provisioning writes it on the
+#                      cluster, and once committed it still uploads from here,
+#                      so a teammate's provisioning installs the team's lock
+# Tested with macOS's rsync in tests/test_fill_cluster_scripts.py.
 _user, _host, _home = "<USER>", "<LOGIN_HOST>", "~/glp1r-scaling"
 try:
     import yaml as _yaml
@@ -213,6 +220,8 @@ except Exception:  # noqa: BLE001
 print("\n  Run on your LAPTOP, from this folder (scaling/):")
 print("  rsync -avz --delete --exclude 'runs/' --exclude 'dataset/' \\")
 print("    --exclude '.git/' --exclude '__pycache__/' --exclude '.venv/' \\")
-print("    --exclude 'analysis/' --exclude 'logs/' --filter 'P requirements.lock' \\")
+print("    --exclude 'analysis/' --exclude 'CLAUDE.md' --exclude '.DS_Store' \\")
+print("    --exclude '.pytest_cache/' --exclude 'logs/*' --filter 'P logs/' \\")
+print("    --filter 'P requirements.lock' \\")
 print(f"    ./ {_user}@{_host}:{_home}/")
 sys.exit(0)

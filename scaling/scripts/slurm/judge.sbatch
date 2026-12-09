@@ -16,7 +16,8 @@
 # THIS IS A TEMPLATE. Do not submit it. On a login node, from ~/glp1r-scaling:
 #     python3 scripts/fill_cluster_scripts.py
 #     sbatch scripts/filled/judge.sbatch
-# (see sweep.sbatch for why the filled copies are separate and gitignored)
+# (see sweep.sbatch for why the filled copies are separate and gitignored, and
+# why ~/glp1r-scaling/logs/ must exist before you submit)
 
 set -euo pipefail
 
@@ -55,8 +56,9 @@ fi
 echo "=== judge on $(hostname) ==="
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 
-# Request logging is off by default in vLLM 0.34; the old
-# --disable-log-requests flag no longer exists and would stop the server.
+# Request logging is off by default in our pinned vLLM (0.19.1, checked in
+# its source); the old --disable-log-requests flag no longer exists there and
+# would stop the server.
 vllm serve "$JUDGE_MODEL_DIR" \
     --served-model-name "$JUDGE_SERVED_NAME" \
     --port "$PORT" --max-model-len 16384 \

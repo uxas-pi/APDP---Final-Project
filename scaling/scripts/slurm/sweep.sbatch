@@ -18,7 +18,10 @@
 # The filler writes scripts/filled/ from config/owner.yaml (your paths, account,
 # GPU type) and config/experiment.yaml (experiment id, served model name).
 # scripts/filled/ is gitignored, so nobody's paths reach the repo.
-# Submit from ~/glp1r-scaling: the log paths below are relative to it.
+# Submit from ~/glp1r-scaling: the log paths below are relative to it, and
+# ~/glp1r-scaling/logs/ must ALREADY EXIST when the job starts. SLURM does not
+# create it, and a job without it dies with no log at all. The preflight rsync
+# and the filler both create it; if in doubt, `mkdir -p logs` first.
 #
 # Code and context live in HOME; venv, weights and output live in SCRATCH.
 
@@ -89,8 +92,9 @@ python scripts/core_hash.py | tail -1    # recorded in the log for the merge
 
 # Mistral-Small-3.2 ships its weights and tokenizer in Mistral's own format
 # (consolidated.safetensors, params.json, tekken.json), so all three formats
-# are "mistral". Request logging is off by default in vLLM 0.34; the old
-# --disable-log-requests flag no longer exists and would stop the server.
+# are "mistral". Request logging is off by default in our pinned vLLM
+# (0.19.1, checked in its source); the old --disable-log-requests flag no
+# longer exists there and would stop the server.
 vllm serve "$AGENT_MODEL_DIR" \
     --served-model-name "$AGENT_SERVED_NAME" \
     --tokenizer-mode mistral --config-format mistral --load-format mistral \

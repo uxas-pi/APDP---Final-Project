@@ -14,8 +14,10 @@ cluster:
   home_root: ~/glp1r-scaling
   partition: <PARTITION>
   account: <ACCOUNT>              # delete if your site has none
-  python_module: <PYTHON_MODULE>  # module avail python  (vllm 0.34 needs 3.11-3.14)
-  cuda_module: <CUDA_MODULE>      # module avail cuda    (torch 2.14 is a CUDA 13 build)
+  python_module: <PYTHON_MODULE>  # module avail python  (vllm 0.19.1 needs 3.10-3.13)
+  cuda_module: <CUDA_MODULE>      # module avail cuda    (torch 2.10 is a CUDA 12.8 build;
+                                  # nvidia-smi must show CUDA Version 12.8 or higher)
+  cpu_partition: short            # CPU-only partition for provisioning (no GPU needed)
   gpu_type: <GPU_TYPE>            # e.g. h200; requested as --gres=gpu:<type>:1.
                                   # Delete to accept any GPU (risky: may be too small)
   gpu_memory_gb: 40               # 24 -> drop orchestration.concurrency to 8-12

@@ -32,7 +32,8 @@ OWNER = {
     "cluster": {"user": "someone", "login_host": "login.example.edu",
                 "scratch": "/scratch/someone/glp1r", "home_root": "~/glp1r-scaling",
                 "partition": "gpu", "account": "cs0000.000000",
-                "python_module": "python/3.13.5", "cuda_module": "cuda/13.2.0",
+                "python_module": "python/3.13.5", "cuda_module": "cuda/12.8.0",
+                "cpu_partition": "short",
                 "gpu_type": "h200", "gpu_memory_gb": 141,
                 "max_array_tasks": 8, "max_running_tasks": 4},
 }
@@ -57,18 +58,18 @@ def run(tmp_path, **kw):
 
 # ------------------------------------------------------------- templates
 
-ALLOWED = {"ARRAY", "GRES", "PARTITION", "ACCOUNT", "SCRATCH", "HOME_ROOT", "EXPERIMENT_ID",
+ALLOWED = {"ARRAY", "GRES", "PARTITION", "CPU_PARTITION", "ACCOUNT", "SCRATCH", "HOME_ROOT", "EXPERIMENT_ID",
            "TOPOLOGY", "PYTHON_MODULE", "CUDA_MODULE", "AGENT_SERVED_NAME", "JUDGE_SERVED_NAME"}
 
 
-@pytest.mark.parametrize("name", ["sweep.sbatch", "judge.sbatch", "provision_cluster.sh"])
+@pytest.mark.parametrize("name", ["sweep.sbatch", "judge.sbatch", "provision.sbatch", "provision_cluster.sh"])
 def test_templates_use_only_placeholders_the_filler_knows(name):
     text = filler().TEMPLATES[name].read_text(encoding="utf-8")
     assert set(re.findall(r"<([A-Z_]+)>", text)) <= ALLOWED
 
 
 @pytest.mark.parametrize("name", ["sweep.sbatch", "judge.sbatch"])
-def test_vllm_is_not_given_the_flag_that_vllm_0_34_removed(name):
+def test_vllm_is_not_given_the_flag_our_pinned_vllm_does_not_have(name):
     text = filler().TEMPLATES[name].read_text(encoding="utf-8")
     serve = text[text.index("vllm serve"):text.index("VLLM_PID=")]
     assert "--disable-log-requests" not in serve
@@ -98,10 +99,10 @@ def test_provisioning_writes_and_reuses_a_lock_file():
 
 # ------------------------------------------------------------- filling
 
-def test_all_three_are_filled_with_no_placeholders_left(tmp_path):
+def test_all_four_are_filled_with_no_placeholders_left(tmp_path):
     code, out = run(tmp_path)
     assert code == 0
-    for name in ("sweep.sbatch", "judge.sbatch", "provision_cluster.sh"):
+    for name in ("sweep.sbatch", "judge.sbatch", "provision.sbatch", "provision_cluster.sh"):
         text = (out / name).read_text(encoding="utf-8")
         assert not re.search(r"<[A-Z_]+>", text), name
 
@@ -115,7 +116,7 @@ def test_owner_values_land_where_slurm_and_bash_read_them(tmp_path):
     assert "#SBATCH --account=cs0000.000000\n" in sweep
     assert 'SCRATCH_ROOT="/scratch/someone/glp1r"' in sweep
     assert 'HOME_ROOT="$HOME/glp1r-scaling"' in sweep           # expanded on the cluster
-    assert 'module load "python/3.13.5" "cuda/13.2.0"' in sweep
+    assert 'module load "python/3.13.5" "cuda/12.8.0"' in sweep
     assert 'AGENT_SERVED_NAME="mistral-small-3.2-24b-instruct"' in sweep
     assert 'TOPOLOGY="chain+independent"' in sweep
     assert 'JUDGE_SERVED_NAME="gemma-3-27b-it"' in (out / "judge.sbatch").read_text(encoding="utf-8")
@@ -134,7 +135,7 @@ def test_only_the_placeholders_change(tmp_path):
 def test_without_model_names_the_jobs_are_not_written_but_provisioning_is(tmp_path):
     code, out = run(tmp_path, agent=None, judge=None)
     assert code == 1
-    assert (out / "provision_cluster.sh").exists()
+    assert (out / "provision_cluster.sh").exists() and (out / "provision.sbatch").exists()
     assert not (out / "sweep.sbatch").exists() and not (out / "judge.sbatch").exists()
 
 
@@ -201,3 +202,171 @@ def test_every_filled_script_is_valid_bash(tmp_path):
 
 def test_filled_copies_are_gitignored():
     assert "scripts/filled/" in (ROOT / ".gitignore").read_text(encoding="utf-8").split()
+
+
+# ------------------------------------------------- provisioning, compute node
+
+def test_provisioning_is_a_batch_job_on_the_cpu_partition_without_a_gpu(tmp_path):
+    """Explorer's login nodes forbid heavy work; provisioning installs ~170
+    packages and downloads ~100 GB, so it runs as a job on a CPU node."""
+    _, out = run(tmp_path)
+    job = (out / "provision.sbatch").read_text(encoding="utf-8")
+    assert "#SBATCH --partition=short\n" in job
+    assert "--gres" not in job
+    assert "bash scripts/filled/provision_cluster.sh" in job
+    assert 'HOME_ROOT="$HOME/glp1r-scaling"' in job
+
+
+def test_a_missing_cpu_partition_is_refused(tmp_path):
+    owner = yaml.safe_load(yaml.safe_dump(OWNER))
+    del owner["cluster"]["cpu_partition"]
+    code, out = run(tmp_path, owner=owner)
+    assert code == 1 and not out.exists()
+
+
+def test_requirements_pin_a_cuda_12_8_stack():
+    """The H200 nodes' driver (570.86) supports CUDA 12.8, not 13. vllm 0.19.1
+    is the newest release whose PyPI build (torch 2.10.0) is CUDA 12.8."""
+    req = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+    assert re.search(r"^vllm==0\.19\.1$", req, re.M)
+    assert re.search(r"^torch==2\.10\.0$", req, re.M)
+
+
+# ------------------------------------------- provisioning: interrupted installs
+
+def _venv_block() -> str:
+    text = filler().TEMPLATES["provision_cluster.sh"].read_text(encoding="utf-8")
+    a = text.index("# ---------------------------------------------------------------- 1. venv")
+    b = text.index('source "$VENV/bin/activate"\n\n# ---------------------------------------------------------------- 2. imports')
+    return text[a:b]
+
+
+FAKE_PYTHON = r'''#!/bin/bash
+# stands in for the module's python: only `python -m venv DIR` and --version
+if [ "$1" = "--version" ]; then echo "Python 3.13.5"; exit 0; fi
+if [ "$1" = "-m" ] && [ "$2" = "venv" ]; then
+    mkdir -p "$3/bin"
+    printf 'deactivate() { :; }\n' > "$3/bin/activate"
+    printf '#!/bin/bash\nexit 0\n' > "$3/bin/python"; chmod +x "$3/bin/python"
+    exit 0
+fi
+exit 1
+'''
+FAKE_PIP = r'''#!/bin/bash
+echo "pip $*" >> "$CALLS"
+if [ "$1" = "install" ] && [ "$2" = "-r" ] && [ -n "${FAIL_INSTALL:-}" ]; then exit 1; fi
+if [ "$1" = "freeze" ]; then echo "vllm==0.19.1"; fi
+exit 0
+'''
+
+
+def _run_venv_block(tmp_path, *, venv=None, marker=False, venv_python_ok=True, fail_install=False):
+    from tests.test_sweep_startup import _BASH_OK
+    if not _BASH_OK:
+        pytest.skip("bash cannot run here")
+    scratch, home, bin_ = tmp_path / "scratch", tmp_path / "home", tmp_path / "bin"
+    for d in (scratch, home, bin_):
+        d.mkdir(parents=True, exist_ok=True)
+    (home / "requirements.txt").write_text("vllm==0.19.1\n")
+    for name, body in (("python", FAKE_PYTHON), ("pip", FAKE_PIP)):
+        (bin_ / name).write_text(body)
+        (bin_ / name).chmod(0o755)
+    v = scratch / "venv"
+    if venv:
+        (v / "bin").mkdir(parents=True)
+        (v / "bin" / "activate").write_text("deactivate() { :; }\n")
+        (v / "bin" / "python").write_text(f"#!/bin/bash\nexit {0 if venv_python_ok else 1}\n")
+        (v / "bin" / "python").chmod(0o755)
+        (v / "half_installed_package").write_text("x")
+        if marker:
+            (v / ".provisioned").write_text("2026-12-09T00:00:00Z\n")
+    calls = tmp_path / "calls.txt"
+    calls.write_text("")
+    script = (f'set -euo pipefail\nSCRATCH_ROOT="{scratch}"\nHOME_ROOT="{home}"\n'
+              + _venv_block() + "\necho BLOCK_DONE\n")
+    env = dict(os.environ, PATH=f"{bin_}:{os.environ['PATH']}", CALLS=str(calls))
+    if fail_install:
+        env["FAIL_INSTALL"] = "1"
+    r = subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+    return r, v, calls.read_text()
+
+
+import os  # noqa: E402
+
+
+def test_a_fresh_install_writes_the_marker_last(tmp_path):
+    r, v, calls = _run_venv_block(tmp_path)
+    assert r.returncode == 0 and "BLOCK_DONE" in r.stdout, r.stderr
+    assert (v / ".provisioned").is_file()
+    assert "install -r" in calls
+    assert (tmp_path / "home" / "requirements.lock").read_text().strip() == "vllm==0.19.1"
+
+
+def test_an_interrupted_install_leaves_no_marker(tmp_path):
+    r, v, _ = _run_venv_block(tmp_path, fail_install=True)
+    assert r.returncode != 0
+    assert v.is_dir() and not (v / ".provisioned").exists()
+
+
+def test_an_unmarked_broken_venv_is_rebuilt_not_kept(tmp_path):
+    r, v, calls = _run_venv_block(tmp_path, venv=True, venv_python_ok=False)
+    assert r.returncode == 0, r.stderr
+    assert "INCOMPLETE venv" in r.stdout
+    assert not (v / "half_installed_package").exists()       # the old one was removed
+    assert (v / ".provisioned").is_file() and "install -r" in calls
+
+
+def test_an_unmarked_working_venv_from_the_old_script_is_kept(tmp_path):
+    """A venv built by the earlier script (no marker) that imports cleanly and
+    passes pip check is kept, not thrown away and rebuilt."""
+    r, v, calls = _run_venv_block(tmp_path, venv=True, venv_python_ok=True)
+    assert r.returncode == 0, r.stderr
+    assert (v / "half_installed_package").exists()           # untouched
+    assert (v / ".provisioned").is_file() and "install" not in calls
+
+
+def test_a_marked_venv_is_kept_without_reinstalling(tmp_path):
+    r, v, calls = _run_venv_block(tmp_path, venv=True, marker=True, venv_python_ok=False)
+    assert r.returncode == 0 and "venv complete" in r.stdout
+    assert "install" not in calls
+
+
+# ------------------------------------------------------- the sync to the cluster
+
+SYNC_RULES = ["--exclude", "logs/*", "--filter", "P logs/", "--filter", "P requirements.lock"]
+
+
+def test_preflight_prints_the_sync_rules_that_keep_cluster_only_files():
+    src = (ROOT / "scripts" / "preflight.py").read_text(encoding="utf-8")
+    for rule in ("--exclude 'logs/*'", "--filter 'P logs/'", "--filter 'P requirements.lock'",
+                 "--exclude 'CLAUDE.md'", "--exclude 'dataset/'", "--exclude 'runs/'"):
+        assert rule in src, rule
+    assert "--exclude 'logs/'" not in src     # the old rule never created the folder
+
+
+@pytest.mark.skipif(shutil.which("rsync") is None, reason="no rsync")
+def test_the_sync_rules_create_logs_and_never_delete_cluster_only_files(tmp_path):
+    laptop, cluster = tmp_path / "laptop", tmp_path / "cluster"
+    (laptop / "logs").mkdir(parents=True)
+    cluster.mkdir()
+    (laptop / "a.py").write_text("code")
+    (laptop / "logs" / "local.out").write_text("laptop log")
+
+    def sync(src):
+        subprocess.run(["rsync", "-a", "--delete", *SYNC_RULES, f"{src}/", f"{cluster}/"], check=True)
+
+    sync(laptop)
+    assert (cluster / "logs").is_dir()                       # SLURM needs it to exist
+    assert not (cluster / "logs" / "local.out").exists()     # logs are not uploaded
+    (cluster / "logs" / "provision_1.out").write_text("job log")
+    (cluster / "requirements.lock").write_text("cluster lock")
+    shutil.rmtree(laptop / "logs")                           # e.g. a fresh clone
+    sync(laptop)
+    assert (cluster / "logs" / "provision_1.out").exists()
+    assert (cluster / "requirements.lock").read_text() == "cluster lock"
+    (cluster / "logs" / "provision_1.out").unlink()
+    sync(laptop)
+    assert (cluster / "logs").is_dir()                       # even when empty
+    (laptop / "requirements.lock").write_text("team lock")
+    sync(laptop)
+    assert (cluster / "requirements.lock").read_text() == "team lock"   # committed lock uploads
