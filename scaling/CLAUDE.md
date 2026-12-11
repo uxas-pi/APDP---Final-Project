@@ -1,7 +1,44 @@
 # Project context
 
-Read this first, then `TEAM.md`, then `PIPELINE_SPEC.md`, then
-`HPC_WORKFLOW.md`.
+Read this first, then `HPC_WORKFLOW.md` (the runbook: how runs are actually
+done), then `TEAM.md`, then `PIPELINE_SPEC.md`.
+
+## CURRENT STATE — read before anything else (2026-12-11)
+
+The code is built and tested; the first person (Uzayr) has provisioned Explorer
+and found what the scaffold's original instructions got wrong. **`HPC_WORKFLOW.md`
+is the runbook. Follow it exactly; where it and anything else in this repo
+disagree (including `kickoff/`, which is the original day-one brief), the
+runbook wins.** If a step does not work on this user's account, stop and say so
+rather than improvising another route: comparability across the three of us
+depends on everyone running the same way.
+
+Decided, not open:
+- Stack: vLLM 0.19.1 / torch 2.10.0 (CUDA 12.8, Explorer's H200 driver), from
+  the committed `requirements.lock`. Every job verifies it.
+- Models: agent Mistral-Small-3.2-24B, judge Gemma-3-27B, at pinned revisions,
+  served under the logical names in `config/experiment.yaml`.
+- Dev papers: `config/dev_papers.txt` (shared set). Cell lists only from
+  `scripts/build_cell_list.py`.
+- Cell answer = aggregate of every node. Edges carry both artifacts. Tree
+  free-text behaviour accepted.
+- **Uzayr judges everyone's predictions.** Vrishab and Banu set
+  `runs_judge: false`, skip the judge model, and hand their `runs/` to Uzayr.
+- **Judge calibration runs on Uzayr's account, and is `probe` +
+  `consistency` only** (`scripts/calibrate_judge.py`). Uzayr posts the numbers
+  to the group before Phase B. Banu wrote the script; nobody else runs it.
+- **No human labels in this study.** The `export-labels` and `agreement` modes
+  (judge vs hand labels) are deliberately skipped by all three of us: part of
+  the question is whether the Gemma judge can score on its own, without human
+  verification. This is a scope decision, not an oversight. Do not run those
+  modes, do not ask anyone to label, and do not list human agreement as a gate
+  or a missing step. The code stays for a possible later re-run with human
+  labels. Report judge scores as unverified by humans.
+- Vrishab and Banu work in the Open OnDemand terminal (git on the cluster, the
+  context files built by `scripts/slurm/build_context.sbatch`); Uzayr works
+  from a laptop over SSH. Both routes are in the runbook.
+- Explorer: no heavy work on login nodes; `module purge` drops the web proxy;
+  SLURM does not create `logs/`.
 
 ## What this project is
 
@@ -35,8 +72,8 @@ edit.
 
 Each agent reads a research paper with its findings removed (introduction and
 methods only) and predicts what the authors concluded, emitting a fixed slot
-object. 97 papers. Ground truth is a hand-verified answer key with the same
-slots.
+object. 97 papers. Ground truth is an answer key with the same slots
+(currently a model draft, marked as such; see the dataset README).
 
 Agents never see `dataset/answers/` or `dataset/keys/`.
 
@@ -136,8 +173,10 @@ a local library (RDKit, SymPy) when one exists.
 ## Storage
 
 - **Home** (75 GB, persistent): code and `dataset/context/` only, a few MB.
-- **Scratch** (purged after 30 days inactive): venv, weights, tool cache,
-  `runs/`. All rebuildable by `provision_cluster.sh`.
+- **Scratch** (purged after 30 days inactive): venv, weights, LLM cache,
+  `runs/`. All rebuildable by the provisioning job
+  (`scripts/filled/provision.sbatch`, on a CPU compute node — never on a
+  login node). Copy finished `runs/` somewhere safe.
 - **Laptop**: everything, including keys and analysis.
 
 Never write anything large to home. Never assume scratch still exists.

@@ -1,3 +1,14 @@
+> **Historical (2026-12-08): the day-one brief.** The current process, decisions
+> and commands are in `CLAUDE.md` (CURRENT STATE) and `HPC_WORKFLOW.md`; where
+> this file disagrees with them, they win.
+>
+> **Changed since (2026-12-11):** step 6, judge calibration, now runs on
+> Uzayr's account (Uzayr judges everyone and holds the only judge model), and
+> is `probe` + `consistency` only. The hand-label check below ("score the judge
+> against hand labels") is out of scope: the study tests the judge without
+> human verification. You have no calibration task. Do not download the judge
+> model; keep `runs_judge: false`.
+
 # Kickoff — Banu
 
 Before you start: copy `config/owner.example.yaml` to `config/owner.yaml` and

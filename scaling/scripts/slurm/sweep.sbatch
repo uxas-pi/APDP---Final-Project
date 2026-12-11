@@ -46,6 +46,14 @@ module purge
 module load "<PYTHON_MODULE>" "<CUDA_MODULE>"
 source "$SCRATCH_ROOT/venv/bin/activate"
 
+# NO PROXY IN THIS JOB. Sweeps never download (HF_HUB_OFFLINE below), and the
+# agents talk to vLLM at http://localhost. With a web proxy set, that local
+# traffic could be sent to the proxy machine, which cannot see this node's
+# localhost. `module purge` happens to remove the proxy on Explorer; this
+# makes it deliberate, so a site change cannot break it.
+unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY
+export no_proxy=localhost,127.0.0.1 NO_PROXY=localhost,127.0.0.1
+
 # Network exists, but jobs never download. Weights come from provisioning;
 # HF_HUB_OFFLINE turns a missing or changed file into a loud failure.
 export HF_HOME="$SCRATCH_ROOT/hf_cache"
@@ -85,6 +93,14 @@ if [ ! -f "$AGENT_MODEL_DIR/consolidated.safetensors" ]; then
     exit 1
 fi
 mkdir -p "$LLM_CACHE"
+
+# Same environment as the team's, or no run: packages = requirements.lock,
+# weights at the pinned revision, an H200 whose driver supports CUDA 12.8,
+# and the team's 97 context files. A record is kept with the results.
+python scripts/check_environment.py --role agent --models-root "$SCRATCH_ROOT/models" \
+    --context-dir "$CONTEXT_DIR" \
+    --out "$SCRATCH_ROOT/runs/${EXPERIMENT_ID}/environment/sweep_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}.json" \
+    || { echo "FATAL: environment check failed (see above). Nothing was run."; exit 1; }
 
 echo "=== $TOPOLOGY task ${SLURM_ARRAY_TASK_ID}/${SLURM_ARRAY_TASK_COUNT} on $(hostname) ==="
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader

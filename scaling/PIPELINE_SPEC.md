@@ -142,9 +142,11 @@ resumable. It must never import anything from `agents/`.
   temperature 0, with the key's `evidence` field in the prompt
 
 **Judge calibration gates Phase B.** Before any headline number: score 10 dev
-papers 3× each and report self-consistency; check the judge against hand
-labels; and run it with no agent output at all to confirm it cannot recover the
-answer from context alone. If judge variance exceeds the gap expected between
+papers 3× each and report self-consistency; and run it with no agent output at
+all to confirm it cannot recover the answer from context alone. (Checking the
+judge against hand labels is out of scope for this study, decided 2026-12-11:
+part of the question is whether the judge can score without human
+verification. The `export-labels`/`agreement` code is kept for a later re-run.) If judge variance exceeds the gap expected between
 n=16 and n=64, the experiment cannot resolve the effect — find that out now.
 
 ## BANU — Stage 7: merge

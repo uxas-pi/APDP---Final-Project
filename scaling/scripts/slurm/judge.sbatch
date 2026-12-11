@@ -38,6 +38,11 @@ module purge
 module load "<PYTHON_MODULE>" "<CUDA_MODULE>"
 source "$SCRATCH_ROOT/venv/bin/activate"
 
+# NO PROXY IN THIS JOB: judging never downloads, and the judge is reached at
+# http://localhost, which a web proxy cannot see. (See sweep.sbatch.)
+unset http_proxy https_proxy ftp_proxy all_proxy HTTP_PROXY HTTPS_PROXY FTP_PROXY ALL_PROXY
+export no_proxy=localhost,127.0.0.1 NO_PROXY=localhost,127.0.0.1
+
 export HF_HOME="$SCRATCH_ROOT/hf_cache"
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
@@ -52,6 +57,11 @@ if [ ! -f "$JUDGE_MODEL_DIR/config.json" ]; then
     echo "FATAL: judge weights not found in $JUDGE_MODEL_DIR. Run the provisioning script first."
     exit 1
 fi
+
+# Same environment as the team's, or no judging (see check_environment.py).
+python scripts/check_environment.py --role judge --models-root "$SCRATCH_ROOT/models" \
+    --out "$SCRATCH_ROOT/runs/${EXPERIMENT_ID}/environment/judge_${SLURM_JOB_ID}.json" \
+    || { echo "FATAL: environment check failed (see above). Nothing was judged."; exit 1; }
 
 echo "=== judge on $(hostname) ==="
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader

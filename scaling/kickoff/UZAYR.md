@@ -1,3 +1,7 @@
+> **Historical (2026-12-08): the day-one brief.** The current process, decisions
+> and commands are in `CLAUDE.md` (CURRENT STATE) and `HPC_WORKFLOW.md`; where
+> this file disagrees with them, they win.
+
 # Kickoff — Uzayr
 
 Before you start: copy `config/owner.example.yaml` to `config/owner.yaml` and

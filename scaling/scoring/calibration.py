@@ -23,6 +23,8 @@ number is trusted until these pass. Three questions:
    humans to fill; agreement() compares the filled sheets with the judge,
    and humans with each other. The judge should agree with a human about as
    well as two humans agree.
+   NOT USED IN THIS STUDY (decided 2026-12-11): the study tests the judge
+   without human verification. Kept for a possible later re-run.
 
 Only judge-decided items are examined: exact-match slots, absent values and
 identical list items are deterministic and need no calibration.

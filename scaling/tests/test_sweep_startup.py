@@ -259,12 +259,15 @@ def test_run_sweep_refuses_a_missing_owner_file_before_any_work(tmp_path):
     assert r.returncode != 0 and "owner-config" in r.stderr
 
 
-def test_build_cell_list_warns_when_the_corpus_is_incomplete(tmp_path):
+def test_build_cell_list_refuses_a_final_sweep_on_an_incomplete_corpus(tmp_path):
+    """A final sweep over 61 papers would not match the others' cell lists or
+    dataset_sha256, so it is refused outright (it used to be a warning)."""
     ctx = tmp_path / "context"
     ctx.mkdir()
     for i in range(61):
         (ctx / f"PMC{i}.json").write_text("{}")
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_cell_list.py"),
                         "--runs-root", str(tmp_path / "runs"), "--context-dir", str(ctx),
-                        "--topologies", "chain"], capture_output=True, text=True, cwd=ROOT, timeout=60)
-    assert r.returncode == 0 and "61 context files" in r.stderr and "expected 97" in r.stderr
+                        "--topologies", "chain", "--split", "final"],
+                       capture_output=True, text=True, cwd=ROOT, timeout=60)
+    assert r.returncode != 0 and "61 context files" in (r.stdout + r.stderr)

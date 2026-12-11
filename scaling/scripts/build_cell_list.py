@@ -43,18 +43,49 @@ def load_config(path: pathlib.Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8")) or {}
 
 
-def paper_ids(context_dir: pathlib.Path, limit: int | None) -> list[str]:
-    """Paper ids from the context directory, sorted for determinism.
+DEV_PAPERS = ROOT / "config" / "dev_papers.txt"
 
-    NOTE: the dev/sealed split is still "unassigned" for every paper in the
-    dataset, so --papers takes a deterministic prefix rather than a real dev
-    set. Once the split is assigned this should read it instead, or the ten
-    dev papers will not be the ten everyone else used.
-    """
+
+def paper_ids(context_dir: pathlib.Path, limit: int | None = None) -> list[str]:
+    """Every paper id in the context directory, sorted for determinism."""
     ids = sorted(p.stem for p in context_dir.glob("*.json"))
     if not ids:
         raise SystemExit(f"no context files in {context_dir}")
     return ids[:limit] if limit else ids
+
+
+def read_dev_papers(path: pathlib.Path = DEV_PAPERS) -> list[str]:
+    """The 10 dev papers: one id per line, `#` comments (the format
+    scripts/calibrate_judge.py --papers also reads)."""
+    ids = [line.split("#")[0].strip() for line in path.read_text(encoding="utf-8").splitlines()]
+    ids = [i for i in ids if i]
+    if len(ids) != len(set(ids)):
+        raise SystemExit(f"{path} lists a paper twice")
+    return ids
+
+
+def split_papers(split: str, context_dir: pathlib.Path) -> list[str]:
+    """The papers a sweep of this split runs, in sorted order.
+
+    dev    exactly config/dev_papers.txt (shared set), so all three of us run
+           the same 10. Refuses if any of them has no context file.
+    final  all 97. Refuses an incomplete corpus: a final sweep over fewer
+           papers would not match the others' dataset_sha256 or cell lists.
+    """
+    available = set(paper_ids(context_dir))
+    if split == "dev":
+        dev = read_dev_papers()
+        missing = [p for p in dev if p not in available]
+        if missing:
+            raise SystemExit(f"dev papers with no context file in {context_dir}: {missing}. "
+                             f"Rebuild all 97 papers first (4 dev papers are restricted-licence).")
+        return sorted(dev)
+    if split == "final":
+        if len(available) != CORPUS_SIZE:
+            raise SystemExit(f"{len(available)} context files in {context_dir}, expected "
+                             f"{CORPUS_SIZE}. Rebuild the 36 restricted-licence papers first.")
+        return sorted(available)
+    raise SystemExit(f"unknown split {split!r}: dev or final")
 
 
 def main() -> int:
@@ -65,15 +96,21 @@ def main() -> int:
     parser.add_argument("--owner-config", default=str(ROOT / "config" / "owner.yaml"))
     parser.add_argument("--topologies", default=None,
                         help="comma separated; default is your own from owner.yaml")
-    parser.add_argument("--papers", type=int, default=None,
-                        help="use only the first N papers (dev sweep)")
+    parser.add_argument("--split", choices=("dev", "final"), default=None,
+                        help="dev = the 10 in config/dev_papers.txt; final = all 97. "
+                             "Default: experiment.split in the config")
+    parser.add_argument("--limit", type=int, default=None,
+                        help="SMOKE TESTS ONLY: keep the first N papers of the split. "
+                             "Not a sweep; never merge its results")
     parser.add_argument("--with-n1", action="store_true",
                         help="include the shared n=1 row (Uzayr only)")
     args = parser.parse_args()
 
     config = load_config(ROOT / args.config)
     sweep = config.get("sweep") or {}
-    repeats = int((config.get("experiment") or {}).get("repeats", 1))
+    experiment = config.get("experiment") or {}
+    repeats = int(experiment.get("repeats", 1))
+    split = args.split or experiment.get("split", "dev")
 
     if args.topologies:
         topologies = [t.strip() for t in args.topologies.split(",") if t.strip()]
@@ -82,9 +119,13 @@ def main() -> int:
         topologies = [owner["topology"], *(owner.get("extra_rows") or [])]
 
     counts = sorted(int(n) for n in sweep.get("agent_counts", [1, 4, 16, 64, 128]))
-    papers = paper_ids(pathlib.Path(args.context_dir), args.papers)
-    available = len(paper_ids(pathlib.Path(args.context_dir), None))
-    if args.papers is None and available != CORPUS_SIZE:
+    papers = split_papers(split, pathlib.Path(args.context_dir))
+    if args.limit:
+        papers = papers[:args.limit]
+        print(f"WARNING: --limit {args.limit}: a smoke test, not a {split} sweep. "
+              f"Do not merge these results.", file=sys.stderr)
+    available = len(paper_ids(pathlib.Path(args.context_dir)))
+    if available != CORPUS_SIZE:
         print(f"WARNING: {available} context files in {args.context_dir}, expected "
               f"{CORPUS_SIZE}. Rebuild the 36 restricted-licence papers first, or "
               f"dataset_sha256 will not match your teammates'.", file=sys.stderr)
@@ -107,7 +148,7 @@ def main() -> int:
             handle.write(json.dumps(c.to_dict()) + "\n")
 
     print(f"wrote {out}")
-    print(f"  {len(cells)} cells   topologies={topologies}   "
+    print(f"  {len(cells)} cells   split={split}   topologies={topologies}   "
           f"n={counts}   papers={len(papers)}   repeats={repeats}")
     return 0
 

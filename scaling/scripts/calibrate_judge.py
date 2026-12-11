@@ -10,6 +10,11 @@ anyone trusts a score. See scoring/calibration.py for what each measures.
   export-labels  a blind sheet for humans to label -- LAPTOP.
   agreement      judge vs humans, humans vs each other -- LAPTOP.
 
+  NOT USED IN THIS STUDY (decided 2026-12-11): export-labels and agreement.
+  Part of the question is whether the judge can score without human
+  verification, so calibration here is probe + consistency only. The two modes
+  are kept, tested, for a possible later re-run with human labels.
+
     python scripts/calibrate_judge.py probe --keys dataset/keys \
         --papers dev_papers.txt --base-url http://localhost:8100/v1
     python scripts/calibrate_judge.py consistency --runs-root runs/scaling_v1

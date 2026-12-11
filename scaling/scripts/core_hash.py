@@ -28,6 +28,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # of every node), what is checkpointed and retried, and what is counted. Two
 # copies that differ there produce different numbers under the same prompt,
 # and before this nothing would have caught it at merge.
+#
+# config/dev_papers.txt joined the same day: the 10 dev papers. A different
+# list would make three people's dev numbers incomparable.
 SHARED_FILES = (
     "core/types.py",
     "agents/prompt.py",
@@ -35,6 +38,7 @@ SHARED_FILES = (
     "orchestration/aggregate.py",
     "orchestration/runner.py",
     "config/experiment.yaml",
+    "config/dev_papers.txt",
 )
 
 

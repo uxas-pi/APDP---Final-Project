@@ -28,6 +28,9 @@ SCRATCH_ROOT="<SCRATCH>"
 HOME_ROOT="<HOME_ROOT>"
 PYTHON_MODULE="<PYTHON_MODULE>"
 CUDA_MODULE="<CUDA_MODULE>"
+# yes only for whoever judges (owner.yaml: runs_judge). Everyone else needs
+# only the agent model: no 55 GB judge download and no Hugging Face login.
+DOWNLOAD_JUDGE="<DOWNLOAD_JUDGE>"
 
 # ------------------------------------- the same for all three of us
 # Pinned revisions, so "the same model" means the same files for everyone
@@ -47,14 +50,28 @@ JUDGE_DIR="$SCRATCH_ROOT/models/gemma-3-27b-it"
 # -----------------------------------------------------------------------------
 
 echo "=== provisioning $SCRATCH_ROOT ==="
-echo "must run on a login node. current host: $(hostname)"
+echo "running on $(hostname) (must be a compute node, via provision.sbatch, never a login node)"
 echo
 
 mkdir -p "$SCRATCH_ROOT"/{models,runs,hf_cache,tool_cache,llm_cache}
 export HF_HOME="$SCRATCH_ROOT/hf_cache"
 
+# KEEP THE WEB PROXY ACROSS `module purge`. On Explorer the proxy
+# (http_proxy / https_proxy) is set by a module loaded at login, so `module
+# purge` deletes it, and then pip and hf cannot reach the internet at all:
+# the first provisioning job died this way, every pypi.org connection timing
+# out (checked 2026-12-09). Save every *_proxy variable, purge, load, restore.
+SAVED_PROXY=$(env | grep -iE '^(http|https|ftp|no|all)_proxy=' || true)
 module purge
 module load "$PYTHON_MODULE" "$CUDA_MODULE"
+while IFS= read -r kv; do
+    # (an `if`, not `[ ] && export`: under set -e a false test as the loop's
+    # last command could end the script when no proxy is set)
+    if [ -n "$kv" ]; then export "$kv"; fi
+done <<< "$SAVED_PROXY"
+if [ -z "${https_proxy:-}${HTTPS_PROXY:-}" ]; then
+    echo "WARNING: no https_proxy set; downloads will fail if this node needs a proxy"
+fi
 
 # ---------------------------------------------------------------- 1. venv
 # A venv counts as built only when its marker file exists, written as the very
@@ -134,31 +151,38 @@ hf download "$AGENT_REPO" "${AGENT_FILES[@]}" \
 echo "$AGENT_REVISION" > "$AGENT_DIR/.pinned_revision"
 
 # ---------------------------------------------------------------- 4. judge
-echo "[4/4] judge model: $JUDGE_REPO @ ${JUDGE_REVISION:0:10} (about 55 GB, gated)"
-logged_in() {
-    [ -s "$HF_HOME/token" ] || [ -n "${HF_TOKEN:-}" ] || hf auth whoami > /dev/null 2>&1
-}
-if ! logged_in; then
-    cat <<MSG
+if [ "$DOWNLOAD_JUDGE" != yes ]; then
+    echo "[4/4] judge model: skipped (runs_judge is false in owner.yaml: you do not judge)"
+else
+    echo "[4/4] judge model: $JUDGE_REPO @ ${JUDGE_REVISION:0:10} (about 55 GB, gated)"
+    logged_in() {
+        [ -s "$HF_HOME/token" ] || [ -n "${HF_TOKEN:-}" ] || hf auth whoami > /dev/null 2>&1
+    }
+    if ! logged_in; then
+        cat <<MSG
 STOP: not logged in to Hugging Face, and the judge repo is gated.
   1. Accept the licence at https://huggingface.co/$JUDGE_REPO (signed in).
   2. Create a READ token at https://huggingface.co/settings/tokens
-  3. On a LOGIN node (logging in is light work), run these three lines:
+  3. On a LOGIN node (logging in is light work), run these four lines. The
+     module comes first: the venv's python needs its library files.
+       module load $PYTHON_MODULE
        source $SCRATCH_ROOT/venv/bin/activate
        export HF_HOME=$SCRATCH_ROOT/hf_cache
        hf auth login            (paste the token when asked; answer n to git credentials)
   4. Resubmit the provisioning job. The venv and agent download are kept.
 MSG
-    exit 1
+        exit 1
+    fi
+    [ -f "$HF_HOME/token" ] && chmod 600 "$HF_HOME/token"
+    hf download "$JUDGE_REPO" --revision "$JUDGE_REVISION" --local-dir "$JUDGE_DIR"
+    echo "$JUDGE_REVISION" > "$JUDGE_DIR/.pinned_revision"
 fi
-[ -f "$HF_HOME/token" ] && chmod 600 "$HF_HOME/token"
-hf download "$JUDGE_REPO" --revision "$JUDGE_REVISION" --local-dir "$JUDGE_DIR"
-echo "$JUDGE_REVISION" > "$JUDGE_DIR/.pinned_revision"
 
 # ---------------------------------------------------------------- summary
 echo
 echo "=== verifying ==="
 for d in "$AGENT_DIR" "$JUDGE_DIR"; do
+    [ -d "$d" ] || continue                       # the judge is not downloaded by everyone
     n=$(find "$d" -name '*.safetensors' | wc -l | tr -d ' ')
     echo "ok  $(basename "$d"): $n safetensors, $(du -sh "$d" | cut -f1), revision $(cut -c1-10 "$d/.pinned_revision")"
 done

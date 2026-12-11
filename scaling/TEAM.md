@@ -33,10 +33,11 @@ orchestration/aggregate.py   how n predictions become one
 orchestration/runner.py      what each agent sees on an edge, the cell's
                              answer, checkpoints, retries and counts
 config/experiment.yaml       model, seed, temperature, caps
+config/dev_papers.txt        the 10 dev papers (the other 87 stay sealed)
 ```
 
-That is six files. `orchestration/runner.py` was added on 2026-12-09: it
-decides what crosses each edge and what the cell's answer is, so two different
+That is seven files. `orchestration/runner.py` and `config/dev_papers.txt` were added on 2026-12-09.
+The runner decides what crosses each edge and what the cell's answer is, so two different
 copies would give different numbers under the same prompt. Everything else —
 logging, helpers, file organisation, your own plots, your own scratch layout —
 you write however you like. Those cannot reach the numbers.
@@ -95,7 +96,9 @@ Phase A ends when all of these are true:
 - the real agent replaces the mock and everything is wired
 - `scripts/preflight.py` prints READY for all three of you
 - the n=1 anchor agent has been evaluated on the 10 dev papers
-- the judge has been calibrated on the dev set (self-consistency measured)
+- the judge has been calibrated on the dev set (probe + self-consistency) —
+  run by Uzayr on Uzayr's account. No human labels: judge-vs-human agreement
+  is out of scope for this study (decided 2026-12-11)
 - the repo is tagged `core-v1` and all three `core_sha256` values match
 
 Realistically a few days to a week. Everyone is busy throughout.

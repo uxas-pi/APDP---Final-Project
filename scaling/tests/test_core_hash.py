@@ -46,7 +46,7 @@ def test_every_file_that_says_shared_set_is_hashed():
 
 
 def test_team_md_lists_exactly_the_hashed_files():
-    listed = set(re.findall(r"^(\S+\.(?:py|yaml))\s", (ROOT / "TEAM.md").read_text(encoding="utf-8"), re.M))
+    listed = set(re.findall(r"^(\S+\.(?:py|yaml|txt))\s", (ROOT / "TEAM.md").read_text(encoding="utf-8"), re.M))
     assert set(core_hash_module(ROOT).SHARED_FILES) <= listed
 
 

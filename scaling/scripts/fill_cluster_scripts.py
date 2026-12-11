@@ -13,6 +13,8 @@ Run it ON THE CLUSTER (a login node), from ~/glp1r-scaling. It reads
 
 and writes
 
+    scripts/filled/build_context.sbatch sbatch scripts/filled/build_context.sbatch
+                                        (builds the 97 context files on the cluster)
     scripts/filled/provision.sbatch     sbatch scripts/filled/provision.sbatch
     scripts/filled/provision_cluster.sh (run by provision.sbatch, on a compute node)
     scripts/filled/sweep.sbatch         sbatch scripts/filled/sweep.sbatch
@@ -45,6 +47,7 @@ TEMPLATES = {
     "judge.sbatch": ROOT / "scripts" / "slurm" / "judge.sbatch",
     "provision.sbatch": ROOT / "scripts" / "slurm" / "provision.sbatch",
     "provision_cluster.sh": ROOT / "scripts" / "provision_cluster.sh",
+    "build_context.sbatch": ROOT / "scripts" / "slurm" / "build_context.sbatch",
 }
 PLACEHOLDER = re.compile(r"<([A-Z_]+)>")
 # Values go into shell scripts inside double quotes or #SBATCH lines, so they
@@ -103,6 +106,12 @@ def values(owner: dict, experiment: dict) -> tuple[dict[str, str], dict[str, str
     if tasks < 1 or not 1 <= running <= tasks:
         raise FillError(f"max_array_tasks={tasks}, max_running_tasks={running} is not a valid array")
     v["ARRAY"] = f"0-{tasks - 1}" + (f"%{running}" if running < tasks else "")
+
+    # Only the person who judges (Uzayr) downloads the judge model.
+    runs_judge = owner.get("runs_judge", False)
+    if not isinstance(runs_judge, bool):
+        raise FillError(f"runs_judge must be true or false, got {runs_judge!r}")
+    v["DOWNLOAD_JUDGE"] = "yes" if runs_judge else "no"
 
     rows = [owner.get("topology"), *(owner.get("extra_rows") or [])]
     v["TOPOLOGY"] = _safe("topology", "+".join(str(r) for r in rows if r))

@@ -12,12 +12,12 @@ Course Track B — Many Agents. The named source of difficulty is **scale**.
 
 | | |
 |---|---|
-| `CLAUDE.md` | project context; Claude Code reads it automatically |
+| `CLAUDE.md` | project context and CURRENT STATE; Claude Code reads it automatically |
+| `HPC_WORKFLOW.md` | **the runbook**: setup and runs on Explorer, exactly as everyone must do them |
 | `TEAM.md` | **who owns what, and which files must stay identical** |
 | `core/types.py` | the integration contract — read it as a group, hour one |
 | `PIPELINE_SPEC.md` | what to build, grouped by owner |
-| `HPC_WORKFLOW.md` | cluster deployment, resources, resumability |
-| `kickoff/<YOUR_NAME>.md` | the prompt to paste into Claude Code |
+| `kickoff/<YOUR_NAME>.md` | the original day-one brief (historical; the runbook supersedes it) |
 
 ---
 
@@ -43,7 +43,8 @@ python scripts/core_hash.py                      # note the digest
 python scripts/preflight.py                      # expect NOT READY at first
 ```
 
-Then open Claude Code in this directory and paste your kickoff prompt.
+Then open Claude Code in this directory: it reads `CLAUDE.md`, whose CURRENT
+STATE points it to the runbook (`HPC_WORKFLOW.md`).
 
 ---
 
@@ -52,7 +53,8 @@ Then open Claude Code in this directory and paste your kickoff prompt.
 **A — build the core, in parallel.** All three of you start day one, behind the
 interfaces in `core/types.py`. Write your mocks first so nobody blocks anybody.
 Ends at the `core-v1` tag, with preflight READY, the anchor agent evaluated on
-10 dev papers, and the judge calibrated.
+10 dev papers, and the judge calibrated (probe + self-consistency; no human
+labels in this study -- see `HPC_WORKFLOW.md`).
 
 **B — sweeps, independent.** Your topology, your allocation, your schedule.
 Dev sweep of 10 papers first, post the numbers, then the full 97.

@@ -7,6 +7,9 @@ topology: chain                   # chain | star | tree
 # Uzayr only: also runs the shared n=1 row and the independent control row.
 extra_rows: [independent]         # [] for Vrishab and Banu
 
+# Uzayr judges everyone's predictions, so only he needs the judge model.
+runs_judge: false                 # true for Uzayr only
+
 cluster:
   user: <USER>
   login_host: <LOGIN_HOST>

@@ -59,10 +59,12 @@ def run(tmp_path, **kw):
 # ------------------------------------------------------------- templates
 
 ALLOWED = {"ARRAY", "GRES", "PARTITION", "CPU_PARTITION", "ACCOUNT", "SCRATCH", "HOME_ROOT", "EXPERIMENT_ID",
-           "TOPOLOGY", "PYTHON_MODULE", "CUDA_MODULE", "AGENT_SERVED_NAME", "JUDGE_SERVED_NAME"}
+           "TOPOLOGY", "PYTHON_MODULE", "CUDA_MODULE", "AGENT_SERVED_NAME", "JUDGE_SERVED_NAME",
+           "DOWNLOAD_JUDGE"}
 
 
-@pytest.mark.parametrize("name", ["sweep.sbatch", "judge.sbatch", "provision.sbatch", "provision_cluster.sh"])
+@pytest.mark.parametrize("name", ["sweep.sbatch", "judge.sbatch", "provision.sbatch", "provision_cluster.sh",
+                                  "build_context.sbatch"])
 def test_templates_use_only_placeholders_the_filler_knows(name):
     text = filler().TEMPLATES[name].read_text(encoding="utf-8")
     assert set(re.findall(r"<([A-Z_]+)>", text)) <= ALLOWED
@@ -370,3 +372,76 @@ def test_the_sync_rules_create_logs_and_never_delete_cluster_only_files(tmp_path
     (laptop / "requirements.lock").write_text("team lock")
     sync(laptop)
     assert (cluster / "requirements.lock").read_text() == "team lock"   # committed lock uploads
+
+
+# ------------------------------------------------------------ the web proxy
+# On Explorer the proxy is set by a module loaded at login, so `module purge`
+# deletes it (checked 2026-12-09: the first provisioning job could not reach
+# pypi.org). These run the scripts' real lines with a `module` stand-in that
+# behaves the same way.
+
+PROXY = "http://10.99.0.130:3128"
+EXPLORER_MODULE = 'module() { if [ "$1" = purge ]; then unset http_proxy https_proxy ftp_proxy; fi; }\n'
+CHANGED_SITE_MODULE = "module() { :; }\n"     # a site where purge leaves the proxy alone
+
+
+def _bash(script, env_extra):
+    from tests.test_sweep_startup import _BASH_OK
+    if not _BASH_OK:
+        pytest.skip("bash cannot run here")
+    env = {k: v for k, v in os.environ.items() if not k.lower().endswith("_proxy")}
+    env.update(env_extra)
+    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, env=env)
+
+
+def _block(name, start, end):
+    text = filler().TEMPLATES[name].read_text(encoding="utf-8")
+    a = text.index(start)
+    b = text.index(end, a) + len(end)
+    return text[a:b]
+
+
+def _provision_proxy_block():
+    return _block("provision_cluster.sh", "SAVED_PROXY=", 'downloads will fail if this node needs a proxy"\nfi')
+
+
+SHOW = '\necho "https_proxy=${https_proxy:-NONE} http_proxy=${http_proxy:-NONE} no_proxy=${no_proxy:-NONE}"\n'
+
+
+def test_provisioning_keeps_the_proxy_across_module_purge():
+    script = "set -euo pipefail\nPYTHON_MODULE=p\nCUDA_MODULE=c\n" + EXPLORER_MODULE + _provision_proxy_block() + SHOW
+    r = _bash(script, {"https_proxy": PROXY, "http_proxy": PROXY, "ftp_proxy": PROXY})
+    assert r.returncode == 0, r.stderr
+    assert f"https_proxy={PROXY} http_proxy={PROXY}" in r.stdout
+    assert "WARNING" not in r.stdout
+
+
+def test_without_the_fix_module_purge_would_drop_the_proxy():
+    """The failure itself, reproduced: what the first provisioning job saw."""
+    script = "set -euo pipefail\n" + EXPLORER_MODULE + "module purge\nmodule load p c\n" + SHOW
+    r = _bash(script, {"https_proxy": PROXY})
+    assert "https_proxy=NONE" in r.stdout
+
+
+def test_provisioning_with_no_proxy_at_all_warns_and_carries_on():
+    script = "set -euo pipefail\nPYTHON_MODULE=p\nCUDA_MODULE=c\n" + EXPLORER_MODULE + _provision_proxy_block() + SHOW
+    r = _bash(script, {})
+    assert r.returncode == 0, r.stderr                 # set -e must not end the script
+    assert "WARNING: no https_proxy set" in r.stdout and "https_proxy=NONE" in r.stdout
+
+
+@pytest.mark.parametrize("name", ["sweep.sbatch", "judge.sbatch"])
+@pytest.mark.parametrize("module_fn", [EXPLORER_MODULE, CHANGED_SITE_MODULE])
+def test_inference_and_judging_jobs_never_send_localhost_through_a_proxy(tmp_path, name, module_fn):
+    """Agents and the judge talk to vLLM at http://localhost; a proxy cannot see
+    the node's localhost. Even if a site stopped `module purge` removing the
+    proxy, these jobs must clear it."""
+    venv = tmp_path / "venv" / "bin"
+    venv.mkdir(parents=True)
+    (venv / "activate").write_text("")
+    block = _block(name, "module purge", "export no_proxy=localhost,127.0.0.1 NO_PROXY=localhost,127.0.0.1")
+    script = f'set -euo pipefail\nSCRATCH_ROOT="{tmp_path}"\n' + module_fn + block + SHOW
+    r = _bash(script, {"https_proxy": PROXY, "http_proxy": PROXY})
+    assert r.returncode == 0, r.stderr
+    assert "https_proxy=NONE http_proxy=NONE" in r.stdout
+    assert "no_proxy=localhost,127.0.0.1" in r.stdout
