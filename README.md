@@ -1,115 +1,86 @@
-# GLP-1R small-molecule prediction benchmark
+# Does Using More Agents Improve Results? A Scaling Study of Multi-Agent Reconstruction of Incomplete and Withheld Research Papers.
 
-A dataset for testing whether **more AI agents predict a paper's findings more accurately**
-(group sizes 1, 4, 16, 64, 128).
+## System Architecture
 
-Each paper is split in two. Agents see the **setup** — what the researchers set out to do and
-how they did it. The **findings** are held back and used to score the prediction.
+Each agent reads only the introduction and methods of a published paper, with the findings
+removed, and predicts what the authors found. We vary the number of agents (n = 1, 4, 16, 64, 128)
+and how they communicate (independent, chain, star, tree), and measure whether larger groups
+predict better and what that costs.
 
-**Read this file before changing anything in the dataset.** Two rules matter most:
-`dataset/context/` and `dataset/answers/` must never be loaded together, and nothing under
-`dataset/` is edited by hand — it is all generated, so you change an input and rebuild.
+- **Dataset:** 97 open-access papers on small molecules targeting the GLP-1 receptor, from Europe
+  PMC. Each paper is split into an agent-visible context and a hidden six-slot answer key. 291
+  outcome-revealing sentences were removed from the context.
+- **Agents:** Mistral-Small-3.2-24B served by vLLM on H200 GPUs. Agents exchange only their
+  predictions, through critic/actor rounds (at most 3 per edge).
+- **Aggregation:** fixed rules with no LLM: voting, list support and free-text clustering.
+- **Scoring:** exact match, list F1, and a Gemma-3-27B judge for free text, averaged to 0–100.
 
-## First time setup
+![System architecture](figures/architecture.png)
 
-```
+## Results
+
+Mean score (0–100) by topology and number of agents:
+
+| n | Independent | Chain | Star | Tree |
+|---:|---:|---:|---:|---:|
+| 1   | 60 | 60 | 60 | 60 |
+| 4   | 63 | 62 | 65 | 64 |
+| 16  | 66 | 65 | 69 | 68 |
+| 64  | 67 | 64 | **71** | 70 |
+| 128 | 67 | 62 | 70 | **71** |
+
+- More agents help up to about n = 16; after that, only star and tree keep improving.
+- The best score is 71: star at n = 64 and tree at n = 128. Star gets there with about half the
+  compute.
+- Chain gets worse as it grows longer, and independent voting levels off at 67.
+
+
+## Quick start
+
+```bash
 git clone https://github.com/uxas-pi/APDP---Final-Project.git
 cd APDP---Final-Project
 pip install -r requirements.txt
-```
 
-Run every command below from the repository root (the folder containing `README.md`).
-
-**This repository holds the text of 61 of the 97 papers.** That is expected — see
-[Why 61 papers of text, not 97](#why-61-papers-of-text-not-97). To get all 97:
-
-```
+# Rebuild the full 97-paper dataset (36 papers are fetched from Europe PMC; see below)
 python -m glp1r_bench.download --only config/restricted_licence_papers.txt
 python -m glp1r_bench.build_dataset
-python -m glp1r_bench.build_dataset --verify        # must print VERIFY: OK
+python -m glp1r_bench.build_dataset --verify     # must print VERIFY: OK
+
+# Run the test suite (Python 3.12+, Linux or macOS)
+cd scaling
+pip install pyyaml==6.0.4 networkx==3.7 pytest==9.2.0 openai==2.32.0
+python -m pytest -q
 ```
 
-The download takes a few minutes and needs no account. After it, `dataset/context/` holds
-97 files instead of 61.
+Cluster runs (provisioning, sweeps, judging, merging) are described step by step in
+[`scaling/HPC_WORKFLOW.md`](scaling/HPC_WORKFLOW.md).
 
-## Contents
+## Repository layout
 
-```
-dataset/
-  corpus_frozen.json        all 97 papers: IDs, title, category, tier, licence,
-                            pull date, sha256 of the raw file, selection reason
-  corpus_frozen.sha256
-  raw/<PMCID>.xml           original article, untouched
-  context/<PMCID>.json      AGENTS READ THIS  — introduction + methods, redacted
-  answers/<PMCID>.json      SCORING READS THIS — results + discussion + conclusions
-  audit/<PMCID>.log         what was cut from that paper, and why
+| Path | Contents |
+|---|---|
+| `glp1r_bench/`, `config/`, `data/` | dataset pipeline, paper selection rules, redaction records |
+| `dataset/` | generated corpus: `context/` (what agents see), `answers/` (the key) |
+| `scaling/agents/`, `scaling/topologies/` | agent, prompt, schema; independent, chain, star, tree |
+| `scaling/orchestration/` | graph runner, critic/actor exchange, cache, aggregation |
+| `scaling/scoring/`, `scaling/metrics/` | scoring and LLM judge; per-run cost and latency manifest |
+| `scaling/scripts/` | sweep, judge, merge, preflight and SLURM job scripts |
+| `scaling/tests/` | test suite, including the leakage guard |
 
-glp1r_bench/                the pipeline that produced all of the above
-config/                     selection rules and the reason each paper is included
-data/paper_records.jsonl    one line per paper: the three context fields and
-                            every leaking sentence that was removed
-data/manifest_dataset.jsonl where each paper came from (needed to re-download)
-```
+## Notes on the data
 
-`context/` and `answers/` are separate directories on purpose. **Never load both into the same
-script, prompt or data structure.** Give the agent code a loader that can reach `context/`
-only, and scoring a separate one. If the two ever meet, every run is contaminated and nothing
-in the output will look wrong — you will not catch it later.
+- **Only 61 of the 97 papers' text is in this repository.** The other 36 have licences that don't
+  allow redistributing modified text, so the quick start rebuilds them locally.
+- **Never load `dataset/context/` and `dataset/answers/` together**, and don't edit `dataset/` by
+  hand: it is generated, so change an input and rebuild.
 
-## The corpus
+## Team
 
-**97 papers** on small molecules acting on the GLP-1 receptor, from Europe PMC.
-63 act at the receptor itself; 34 act elsewhere in the GLP-1 system.
-By evidence type: 36 animal, 31 cell/biochemical, 25 clinical, 5 structural. Published 2008–2026.
+| Member | Main contributions |
+|---|---|
+| Mohammed Uzayr Mohammed Siddiq Bombaywala | loader and anchor agent, prompt and schema, chain and independent topologies, cluster environment, judging |
+| Vrishabh Leleti | dataset pipeline, orchestrator, aggregator, star topology |
+| Banu Teja Maram | metrics and manifest, scoring and judge, calibration and merge scripts, tree topology |
 
-291 sentences that revealed a paper's own findings were removed from the agent-visible text
-after an independent review of all 97 papers. Every removal is listed in
-`data/paper_records.jsonl` and in that paper's `audit/` log.
 
-**The answer slots are filled — by a model, not a human.** All 97 keys now carry the six
-structured fields (`primary_finding`, `direction_of_effect`, `primary_outcome_met`,
-`mechanism_proposed`, `null_or_negative_results`, `authors_stated_limitation`), written from
-each paper's own results, discussion and conclusions. Every record records this plainly:
-
-```
-"annotator": "claude-opus-5 (MODEL DRAFT, not human-verified; see CLAUDE.md rule 5)",
-"agreement_checked": false
-```
-
-Treat the draft as a head start on annotation, not as ground truth. Scoring model predictions
-against a model-written key measures a model against itself. Two independent human annotators
-still need to review it so that inter-annotator agreement can be measured; until then
-`agreement_checked` stays `false`.
-
-The slots live in `data/annotations.jsonl` and the build copies them into `answers/`. To
-correct one, edit that file and rebuild — never edit `answers/` directly.
-
-## Why 61 papers of text, not 97
-
-Article text is published here for the **61 papers licensed CC BY**. The other 36 are
-CC BY-NC-ND, CC BY-NC, or have no licence recorded. `context/` and `answers/` are derivative
-works, and a no-derivatives licence does not permit redistributing those. Their IDs are in
-`config/restricted_licence_papers.txt`; all 97 are listed in `corpus_frozen.json`.
-
-To rebuild the complete 97-paper dataset locally:
-
-```
-python -m glp1r_bench.download --only config/restricted_licence_papers.txt
-python -m glp1r_bench.build_dataset
-python -m glp1r_bench.build_dataset --verify      # must print VERIFY: OK
-```
-
-The result is identical to the full dataset: every derived file is regenerated
-deterministically from the raw XML plus the configs and review records in this repository.
-
-Requirements: Python 3.12, `requests`, `lxml`. Optional `tiktoken` for exact token counts;
-without it `token_count` is an estimate (characters ÷ 4) and says so.
-
-## Verifying what you have
-
-```
-python -m glp1r_bench.build_dataset --verify
-```
-
-Checks file hashes against `corpus_frozen.json`, that the file sets match, that the JSON keys
-are exactly right, and that no answer content has leaked into a context file.
