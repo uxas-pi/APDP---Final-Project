@@ -1,0 +1,31 @@
+# Copy to config/owner.yaml and edit. That file is gitignored -- it is the only
+# config that differs between the three of us, and it is NOT part of the hash.
+
+owner: uzayr                      # uzayr | vrishab | banu
+topology: chain                   # chain | star | tree
+
+# Uzayr only: also runs the shared n=1 row and the independent control row.
+extra_rows: [independent]         # [] for Vrishab and Banu
+
+# Uzayr judges everyone's predictions, so only he needs the judge model.
+runs_judge: false                 # true for Uzayr only
+
+cluster:
+  user: <USER>
+  login_host: <LOGIN_HOST>
+  scratch: <SCRATCH>/glp1r
+  home_root: ~/glp1r-scaling
+  partition: <PARTITION>
+  account: <ACCOUNT>              # delete if your site has none
+  python_module: <PYTHON_MODULE>  # module avail python  (vllm 0.19.1 needs 3.10-3.13)
+  cuda_module: <CUDA_MODULE>      # module avail cuda    (torch 2.10 is a CUDA 12.8 build;
+                                  # nvidia-smi must show CUDA Version 12.8 or higher)
+  cpu_partition: short            # CPU-only partition for provisioning (no GPU needed)
+  gpu_type: <GPU_TYPE>            # e.g. h200; requested as --gres=gpu:<type>:1.
+                                  # Delete to accept any GPU (risky: may be too small)
+  gpu_memory_gb: 40               # 24 -> drop orchestration.concurrency to 8-12
+  max_array_tasks: 16             # array tasks SUBMITTED at once (site limit)
+  max_running_tasks: 16           # array tasks RUNNING at once (site limit)
+
+# Then, on the cluster:  python3 scripts/fill_cluster_scripts.py
+# writes scripts/filled/ (gitignored) from this file.

@@ -1,0 +1,29 @@
+# THE 10 DEV PAPERS. Shared set: hashed into core_sha256, the same for all
+# three of us. Every dev sweep (scripts/build_cell_list.py, split: dev) and the
+# judge calibration (scripts/calibrate_judge.py --papers config/dev_papers.txt)
+# use exactly these. The other 87 stay sealed until all three dev sweeps are
+# done and the pipeline is frozen (experiment.split: final).
+#
+# Chosen 2026-12-09 by seeded random draw within each category, allocated in
+# proportion to the corpus (36 in_vivo, 31 cell_mech, 25 clinical, 5 structural
+# of 97), so nobody picked papers by hand:
+#     ids = sorted(papers in category); random.Random(f"glp1r-dev-split-20261208-{category}").shuffle(ids)
+#     take the first 3 in_vivo, 3 cell_mech, 3 clinical, 1 structural
+# 20261208 is experiment.seed.
+#
+# Result: 6 core / 4 adjacent (corpus ~65/35); estimated prompt length 1,101 to
+# 4,913 tokens, median 3,027 (corpus median 3,585). Known limits: none of the
+# 9 papers longer than 8,192 tokens is in the dev set, and all 10 answer keys
+# have primary_outcome_met = yes (as do 92 of 97 in the corpus). 4 of the 10
+# are restricted-licence papers, so all 97 must be rebuilt before a dev sweep.
+
+PMC6158035    # in_vivo     adjacent
+PMC9917294    # in_vivo     adjacent
+PMC9723222    # in_vivo     adjacent
+PMC8160450    # cell_mech   adjacent
+PMC4266362    # cell_mech   core      (restricted licence)
+PMC5916221    # cell_mech   core
+PMC13453602   # clinical    core      (restricted licence)
+PMC12863000   # clinical    core      (restricted licence)
+PMC10107991   # clinical    core      (restricted licence)
+PMC8213797    # structural  core
